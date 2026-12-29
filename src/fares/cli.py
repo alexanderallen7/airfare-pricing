@@ -12,6 +12,7 @@
   simulate                 sell one made-up flight three ways
   rivals                   compare fares where an airline came or left, and where Spirit stopped flying
   planner                  work out how many routes and weeks a price test needs
+  workbook                 write the Excel workbook, and compare its formulas with Python (needs desktop Excel)
   results                  write RESULTS.md and README.md from the registry
   check                    check saved forecasts against their records, and the pages against the registry
 """
@@ -161,6 +162,24 @@ def plan(a) -> None:
     r.save()
 
 
+def book(a) -> None:
+    from . import exceltools, workbook
+    d = pd.read_parquet(config.TABLES / "normal.parquet")
+    r = Results.load()
+    r.drop("workbook.")
+    fares, routes = workbook.rows(d, report.NAMES)
+    workbook.register(r, fares, routes)
+    new = workbook.PATH.with_name("new.xlsx")                                                     # the published copy stays until the new one passes
+    workbook.write(new, fares, routes, r)
+    done, proof = exceltools.finish(new), exceltools.prove(new, fares, routes, a.routes)
+    if done["problems"] or proof["failed"] or not done["checks"].startswith("Pass"):
+        sys.exit("\n".join([done["checks"], *done["problems"][:20], *proof["failed"][:20]]))
+    workbook.register_proof(r, done, proof)
+    new.replace(workbook.PATH)
+    r.save()
+    print(done["checks"], f"{proof['numbers']:,} numbers on {proof['routes']} routes match Python, furthest apart {proof['worst']:.1g}")
+
+
 def flight(a) -> None:
     r = Results.load()
     r.drop("sim.")
@@ -195,7 +214,7 @@ def check(a) -> None:
 def main() -> None:
     p = argparse.ArgumentParser(prog="python -m fares", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(required=True)
-    for name, f in (("fetch", fetch), ("tables", build), ("test", test), ("forecast", forecast), ("grade", grades), ("stamp", stamps), ("rehearse", rehearse), ("normal", similar), ("demand", response), ("simulate", flight), ("rivals", comings), ("planner", plan), ("results", results), ("check", check)):
+    for name, f in (("fetch", fetch), ("tables", build), ("test", test), ("forecast", forecast), ("grade", grades), ("stamp", stamps), ("rehearse", rehearse), ("normal", similar), ("demand", response), ("simulate", flight), ("rivals", comings), ("planner", plan), ("workbook", book), ("results", results), ("check", check)):
         s = sub.add_parser(name)
         s.set_defaults(run=f)
         if name == "fetch":
@@ -206,6 +225,8 @@ def main() -> None:
             s.add_argument("--name", help="the folder's name, if it is not the month's")
             s.add_argument("--table", choices=("first", "clean"), default="clean")
             s.add_argument("--why", default="The month's forecast.")
+        if name == "workbook":
+            s.add_argument("--routes", type=int, default=400, help="how many routes to compare with Python")
         if name == "rehearse":
             s.add_argument("month", type=int)
     a = p.parse_args()

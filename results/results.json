@@ -6766,5 +6766,203 @@
   "source": "report.flight_settings",
   "text": "128",
   "value": 128
+ },
+ "workbook.Alaska.passengers": {
+  "note": "Alaska, July to September 2026",
+  "source": "workbook.rows",
+  "text": "5,221,810",
+  "value": 5221810.0
+ },
+ "workbook.Alaska.revenue": {
+  "note": "Alaska, July to September 2026",
+  "source": "workbook.rows",
+  "text": "$1,410 million",
+  "value": 1410087634.89
+ },
+ "workbook.Allegiant.passengers": {
+  "note": "Allegiant, July to September 2026",
+  "source": "workbook.rows",
+  "text": "2,658,338",
+  "value": 2658337.5
+ },
+ "workbook.Allegiant.revenue": {
+  "note": "Allegiant, July to September 2026",
+  "source": "workbook.rows",
+  "text": "$233 million",
+  "value": 232588185.27
+ },
+ "workbook.American.passengers": {
+  "note": "American, July to September 2026",
+  "source": "workbook.rows",
+  "text": "9,949,440",
+  "value": 9949440.0
+ },
+ "workbook.American.revenue": {
+  "note": "American, July to September 2026",
+  "source": "workbook.rows",
+  "text": "$3,037 million",
+  "value": 3037094599.85
+ },
+ "workbook.Avelo.passengers": {
+  "note": "Avelo, July to September 2026",
+  "source": "workbook.rows",
+  "text": "339,435",
+  "value": 339435.0
+ },
+ "workbook.Avelo.revenue": {
+  "note": "Avelo, July to September 2026",
+  "source": "workbook.rows",
+  "text": "$38 million",
+  "value": 37787257.43
+ },
+ "workbook.Breeze.passengers": {
+  "note": "Breeze, July to September 2026",
+  "source": "workbook.rows",
+  "text": "1,337,293",
+  "value": 1337292.5
+ },
+ "workbook.Breeze.revenue": {
+  "note": "Breeze, July to September 2026",
+  "source": "workbook.rows",
+  "text": "$172 million",
+  "value": 172411241.38
+ },
+ "workbook.Delta.passengers": {
+  "note": "Delta, July to September 2026",
+  "source": "workbook.rows",
+  "text": "10,533,323",
+  "value": 10533322.5
+ },
+ "workbook.Delta.revenue": {
+  "note": "Delta, July to September 2026",
+  "source": "workbook.rows",
+  "text": "$3,369 million",
+  "value": 3368761770.75
+ },
+ "workbook.Frontier.passengers": {
+  "note": "Frontier, July to September 2026",
+  "source": "workbook.rows",
+  "text": "4,556,518",
+  "value": 4556517.5
+ },
+ "workbook.Frontier.revenue": {
+  "note": "Frontier, July to September 2026",
+  "source": "workbook.rows",
+  "text": "$631 million",
+  "value": 630566439.98
+ },
+ "workbook.JetBlue.passengers": {
+  "note": "JetBlue, July to September 2026",
+  "source": "workbook.rows",
+  "text": "3,501,533",
+  "value": 3501532.5
+ },
+ "workbook.JetBlue.revenue": {
+  "note": "JetBlue, July to September 2026",
+  "source": "workbook.rows",
+  "text": "$858 million",
+  "value": 857984885.64
+ },
+ "workbook.Southwest.passengers": {
+  "note": "Southwest, July to September 2026",
+  "source": "workbook.rows",
+  "text": "11,375,698",
+  "value": 11375697.5
+ },
+ "workbook.Southwest.revenue": {
+  "note": "Southwest, July to September 2026",
+  "source": "workbook.rows",
+  "text": "$2,739 million",
+  "value": 2738768544.97
+ },
+ "workbook.Sun Country.passengers": {
+  "note": "Sun Country, July to September 2026",
+  "source": "workbook.rows",
+  "text": "539,955",
+  "value": 539955.0
+ },
+ "workbook.Sun Country.revenue": {
+  "note": "Sun Country, July to September 2026",
+  "source": "workbook.rows",
+  "text": "$91 million",
+  "value": 90856916.68
+ },
+ "workbook.United.passengers": {
+  "note": "United, July to September 2026",
+  "source": "workbook.rows",
+  "text": "9,692,808",
+  "value": 9692807.5
+ },
+ "workbook.United.revenue": {
+  "note": "United, July to September 2026",
+  "source": "workbook.rows",
+  "text": "$3,010 million",
+  "value": 3010452298.73
+ },
+ "workbook.checks": {
+  "note": "checks on the Checks sheet, all passing",
+  "source": "exceltools.finish",
+  "text": "37",
+  "value": 37
+ },
+ "workbook.compared": {
+  "note": "numbers the workbook's formulas gave that match Python",
+  "source": "exceltools.prove",
+  "text": "9,296",
+  "value": 9296
+ },
+ "workbook.compared_routes": {
+  "note": "airline routes picked in Excel to compare them",
+  "source": "exceltools.prove",
+  "text": "396",
+  "value": 396
+ },
+ "workbook.marked": {
+  "note": "routes marked worth a look",
+  "source": "workbook.rows",
+  "text": "275",
+  "value": 275
+ },
+ "workbook.normal": {
+  "note": "what normal fares would have come to",
+  "source": "workbook.rows",
+  "text": "$15.49 billion",
+  "value": 15485774243.33
+ },
+ "workbook.passengers": {
+  "note": "estimated passengers, July to September 2026",
+  "source": "workbook.rows",
+  "text": "59,706,148",
+  "value": 59706147.5
+ },
+ "workbook.price_effect": {
+  "note": "of the change in revenue that came from fares",
+  "source": "workbook.rows",
+  "text": "$2.43 billion",
+  "value": 2433103290.68
+ },
+ "workbook.revenue": {
+  "note": "what they paid, taxes included",
+  "source": "workbook.rows",
+  "text": "$15.59 billion",
+  "value": 15587359775.58
+ },
+ "workbook.revenue_ago": {
+  "note": "a year earlier, in windows that can be compared",
+  "source": "workbook.rows",
+  "text": "$12.80 billion",
+  "value": 12795294410.07
+ },
+ "workbook.routes": {
+  "note": "airline routes in the workbook",
+  "source": "workbook.rows",
+  "text": "4,538",
+  "value": 4538
+ },
+ "workbook.rows": {
+  "note": "fares by airline, route and window",
+  "source": "workbook.rows",
+  "text": "12,518",
+  "value": 12518
  }
 }

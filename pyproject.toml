@@ -22,7 +22,8 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest", "PyYAML"]
+dev = ["pytest", "PyYAML", "xlsxwriter", "openpyxl"]
+excel = ["xlsxwriter", "pywin32"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

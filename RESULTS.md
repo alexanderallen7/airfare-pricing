@@ -238,6 +238,77 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `data.unknown_window` | 4,515 | `report.register_data` | an unknown booking window |
 | `data.unknown_window_share` | 0.002% | `report.register_data` | an unknown booking window |
 
+## demand
+
+| Key | Shown as | Made by | Note |
+|---|---|---|---|
+| `demand.early.both` | 3.21 | `demand.fit` | percent change in passengers for a 1% higher fare. 23,116 changes on 1,928 routes |
+| `demand.early.both.F` | 15.0 | `demand.fit` | strength of the instrument. The plan asks for 10 |
+| `demand.early.both.interval` | 2.04 to 4.38 | `demand.fit` | 95% |
+| `demand.early.changes` | 23,116 | `demand.fit` | changes from one month to the next |
+| `demand.early.fuel` | -0.50 | `demand.fit` | percent change in passengers for a 1% higher fare. 23,116 changes on 1,928 routes |
+| `demand.early.fuel.F` | 0.04 | `demand.fit` | strength of the instrument. The plan asks for 10 |
+| `demand.early.fuel.interval` | -49.65 to 48.65 | `demand.fit` | 95% |
+| `demand.early.plain` | 0.34 | `demand.fit` | percent change in passengers for a 1% higher fare. 23,116 changes on 1,928 routes |
+| `demand.early.plain.interval` | 0.09 to 0.59 | `demand.fit` | 95% |
+| `demand.early.rivals` | 3.21 | `demand.fit` | percent change in passengers for a 1% higher fare. 23,116 changes on 1,928 routes |
+| `demand.early.rivals.F` | 30.1 | `demand.fit` | strength of the instrument. The plan asks for 10 |
+| `demand.early.rivals.interval` | 2.04 to 4.38 | `demand.fit` | 95% |
+| `demand.early.share` | 2.70 | `demand.fit` | percent change in passengers for a 1% higher fare. 23,080 changes on 1,910 routes |
+| `demand.early.share.F` | 0.06 | `demand.fit` | strength of the instrument. The plan asks for 10 |
+| `demand.early.share.interval` | -22.68 to 28.08 | `demand.fit` | 95% |
+| `demand.early.share.used` | no | `demand.verdict` | added after the first result; the instrument is weak; the interval is wider than the published range |
+| `demand.early.used` | no | `demand.verdict` | the instrument is weak; the interval is wider than the published range |
+| `demand.early.year` | -0.54 | `demand.fit` | percent change in passengers for a 1% higher fare. 5,416 changes on 1,564 routes |
+| `demand.early.year.F` | 21.8 | `demand.fit` | strength of the instrument. The plan asks for 10 |
+| `demand.early.year.interval` | -1.57 to 0.48 | `demand.fit` | 95% |
+| `demand.early.year.used` | no | `demand.verdict` | added after the first result; the interval is wider than the published range |
+| `demand.fuel.202601` | $2.03 | `outside.wide` | jet fuel, a gallon |
+| `demand.fuel.202604` | $3.93 | `outside.wide` | jet fuel, a gallon |
+| `demand.late.both` | 1.96 | `demand.fit` | percent change in passengers for a 1% higher fare. 56,898 changes on 3,456 routes |
+| `demand.late.both.F` | 1.6 | `demand.fit` | strength of the instrument. The plan asks for 10 |
+| `demand.late.both.interval` | 0.06 to 3.86 | `demand.fit` | 95% |
+| `demand.late.changes` | 56,898 | `demand.fit` | changes from one month to the next |
+| `demand.late.fuel` | 1.96 | `demand.fit` | percent change in passengers for a 1% higher fare. 56,898 changes on 3,456 routes |
+| `demand.late.fuel.F` | 3.2 | `demand.fit` | strength of the instrument. The plan asks for 10 |
+| `demand.late.fuel.interval` | 0.06 to 3.87 | `demand.fit` | 95% |
+| `demand.late.plain` | -0.21 | `demand.fit` | percent change in passengers for a 1% higher fare. 56,898 changes on 3,456 routes |
+| `demand.late.plain.interval` | -0.33 to -0.08 | `demand.fit` | 95% |
+| `demand.late.rivals` | 135 | `demand.fit` | percent change in passengers for a 1% higher fare. 56,898 changes on 3,456 routes |
+| `demand.late.rivals.F` | 0.00 | `demand.fit` | strength of the instrument. The plan asks for 10 |
+| `demand.late.rivals.interval` | -4,269 to 4,540 | `demand.fit` | 95% |
+| `demand.late.share` | 1.51 | `demand.fit` | percent change in passengers for a 1% higher fare. 56,524 changes on 3,353 routes |
+| `demand.late.share.F` | 3.0 | `demand.fit` | strength of the instrument. The plan asks for 10 |
+| `demand.late.share.interval` | -0.47 to 3.50 | `demand.fit` | 95% |
+| `demand.late.share.used` | no | `demand.verdict` | added after the first result; the instrument is weak; the interval is wider than the published range |
+| `demand.late.used` | no | `demand.verdict` | the instrument is weak; the interval is wider than the published range |
+| `demand.late.year` | -2.01 | `demand.fit` | percent change in passengers for a 1% higher fare. 11,373 changes on 2,954 routes |
+| `demand.late.year.F` | 37.9 | `demand.fit` | strength of the instrument. The plan asks for 10 |
+| `demand.late.year.interval` | -3.54 to -0.48 | `demand.fit` | 95% |
+| `demand.late.year.used` | no | `demand.verdict` | added after the first result; the interval is wider than the published range |
+| `demand.middle.both` | 2.15 | `demand.fit` | percent change in passengers for a 1% higher fare. 55,017 changes on 3,370 routes |
+| `demand.middle.both.F` | 18.5 | `demand.fit` | strength of the instrument. The plan asks for 10 |
+| `demand.middle.both.interval` | 0.91 to 3.38 | `demand.fit` | 95% |
+| `demand.middle.changes` | 55,017 | `demand.fit` | changes from one month to the next |
+| `demand.middle.fuel` | -4.04 | `demand.fit` | percent change in passengers for a 1% higher fare. 55,017 changes on 3,370 routes |
+| `demand.middle.fuel.F` | 0.09 | `demand.fit` | strength of the instrument. The plan asks for 10 |
+| `demand.middle.fuel.interval` | -43.81 to 35.73 | `demand.fit` | 95% |
+| `demand.middle.plain` | -0.07 | `demand.fit` | percent change in passengers for a 1% higher fare. 55,017 changes on 3,370 routes |
+| `demand.middle.plain.interval` | -0.26 to 0.12 | `demand.fit` | 95% |
+| `demand.middle.rivals` | 2.26 | `demand.fit` | percent change in passengers for a 1% higher fare. 55,017 changes on 3,370 routes |
+| `demand.middle.rivals.F` | 20.5 | `demand.fit` | strength of the instrument. The plan asks for 10 |
+| `demand.middle.rivals.interval` | 0.85 to 3.68 | `demand.fit` | 95% |
+| `demand.middle.share` | 13.72 | `demand.fit` | percent change in passengers for a 1% higher fare. 54,681 changes on 3,269 routes |
+| `demand.middle.share.F` | 0.01 | `demand.fit` | strength of the instrument. The plan asks for 10 |
+| `demand.middle.share.interval` | -247 to 275 | `demand.fit` | 95% |
+| `demand.middle.share.used` | no | `demand.verdict` | added after the first result; the instrument is weak; the interval is wider than the published range |
+| `demand.middle.used` | no | `demand.verdict` | the instrument is weak; the interval is wider than the published range |
+| `demand.middle.year` | -0.89 | `demand.fit` | percent change in passengers for a 1% higher fare. 11,003 changes on 2,839 routes |
+| `demand.middle.year.F` | 5.4 | `demand.fit` | strength of the instrument. The plan asks for 10 |
+| `demand.middle.year.interval` | -4.76 to 2.99 | `demand.fit` | 95% |
+| `demand.middle.year.used` | no | `demand.verdict` | added after the first result; the instrument is weak; the interval is wider than the published range |
+| `demand.windows_used` | 0 | `demand.verdict` | of three windows |
+
 ## first
 
 | Key | Shown as | Made by | Note |
@@ -540,6 +611,91 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `normal.routes` | 3,646 | `normal.compare` | airport pairs |
 | `normal.trees` | 11.7% | `normal.miss` | average miss on unseen routes, January to September 2026 |
 
+## planner
+
+| Key | Shown as | Made by | Note |
+|---|---|---|---|
+| `planner.AA.drop` | 1.9% | `planner.routes_needed` | fewer passengers expected from a $5 higher price, on an average fare of $292 |
+| `planner.AA.fare.month` | 7% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
+| `planner.AA.passengers.month` | 24% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
+| `planner.AA.revenue.month` | 24% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
+| `planner.AA.routes` | 845 | `planner.routes_needed` | routes with at least 100 sampled passengers in a month, July to September 2026 |
+| `planner.AA.split` | 5,862 | `planner.routes_needed` | routes for a plain split, 12 weeks before and 12 during |
+| `planner.AA.switch` | 188 | `planner.routes_needed` | routes for a switchback over 12 weeks |
+| `planner.AS.drop` | 2.3% | `planner.routes_needed` | fewer passengers expected from a $5 higher price, on an average fare of $252 |
+| `planner.AS.fare.month` | 8% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
+| `planner.AS.passengers.month` | 26% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
+| `planner.AS.revenue.month` | 26% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
+| `planner.AS.routes` | 299 | `planner.routes_needed` | routes with at least 100 sampled passengers in a month, July to September 2026 |
+| `planner.AS.split` | 4,980 | `planner.routes_needed` | routes for a plain split, 12 weeks before and 12 during |
+| `planner.AS.switch` | 152 | `planner.routes_needed` | routes for a switchback over 12 weeks |
+| `planner.B6.drop` | 2.5% | `planner.routes_needed` | fewer passengers expected from a $5 higher price, on an average fare of $231 |
+| `planner.B6.fare.month` | 11% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
+| `planner.B6.passengers.month` | 35% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
+| `planner.B6.revenue.month` | 38% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
+| `planner.B6.routes` | 179 | `planner.routes_needed` | routes with at least 100 sampled passengers in a month, July to September 2026 |
+| `planner.B6.split` | 6,192 | `planner.routes_needed` | routes for a plain split, 12 weeks before and 12 during |
+| `planner.B6.switch` | 246 | `planner.routes_needed` | routes for a switchback over 12 weeks |
+| `planner.DL.drop` | 1.8% | `planner.routes_needed` | fewer passengers expected from a $5 higher price, on an average fare of $312 |
+| `planner.DL.fare.month` | 7% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
+| `planner.DL.passengers.month` | 21% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
+| `planner.DL.revenue.month` | 22% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
+| `planner.DL.routes` | 694 | `planner.routes_needed` | routes with at least 100 sampled passengers in a month, July to September 2026 |
+| `planner.DL.split` | 5,148 | `planner.routes_needed` | routes for a plain split, 12 weeks before and 12 during |
+| `planner.DL.switch` | 158 | `planner.routes_needed` | routes for a switchback over 12 weeks |
+| `planner.F9.drop` | 4.4% | `planner.routes_needed` | fewer passengers expected from a $5 higher price, on an average fare of $124 |
+| `planner.F9.fare.month` | 15% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
+| `planner.F9.passengers.month` | 41% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
+| `planner.F9.revenue.month` | 43% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
+| `planner.F9.routes` | 274 | `planner.routes_needed` | routes with at least 100 sampled passengers in a month, July to September 2026 |
+| `planner.F9.split` | 2,414 | `planner.routes_needed` | routes for a plain split, 12 weeks before and 12 during |
+| `planner.F9.switch` | 102 | `planner.routes_needed` | routes for a switchback over 12 weeks |
+| `planner.G4.drop` | 5.6% | `planner.routes_needed` | fewer passengers expected from a $5 higher price, on an average fare of $93 |
+| `planner.G4.fare.month` | 18% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
+| `planner.G4.passengers.month` | 30% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
+| `planner.G4.revenue.month` | 36% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
+| `planner.G4.routes` | 497 | `planner.routes_needed` | routes with at least 100 sampled passengers in a month, July to September 2026 |
+| `planner.G4.split` | 810 | `planner.routes_needed` | routes for a plain split, 12 weeks before and 12 during |
+| `planner.G4.switch` | 32 | `planner.routes_needed` | routes for a switchback over 12 weeks |
+| `planner.MX.drop` | 4.4% | `planner.routes_needed` | fewer passengers expected from a $5 higher price, on an average fare of $128 |
+| `planner.MX.fare.month` | 14% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
+| `planner.MX.passengers.month` | 23% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
+| `planner.MX.revenue.month` | 28% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
+| `planner.MX.routes` | 285 | `planner.routes_needed` | routes with at least 100 sampled passengers in a month, July to September 2026 |
+| `planner.MX.split` | 982 | `planner.routes_needed` | routes for a plain split, 12 weeks before and 12 during |
+| `planner.MX.switch` | 30 | `planner.routes_needed` | routes for a switchback over 12 weeks |
+| `planner.SY.drop` | 3.5% | `planner.routes_needed` | fewer passengers expected from a $5 higher price, on an average fare of $166 |
+| `planner.SY.fare.month` | 11% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
+| `planner.SY.passengers.month` | 59% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
+| `planner.SY.revenue.month` | 62% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
+| `planner.SY.routes` | 60 | `planner.routes_needed` | routes with at least 100 sampled passengers in a month, July to September 2026 |
+| `planner.SY.split` | 15,862 | `planner.routes_needed` | routes for a plain split, 12 weeks before and 12 during |
+| `planner.SY.switch` | 298 | `planner.routes_needed` | routes for a switchback over 12 weeks |
+| `planner.UA.drop` | 1.9% | `planner.routes_needed` | fewer passengers expected from a $5 higher price, on an average fare of $297 |
+| `planner.UA.fare.month` | 7% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
+| `planner.UA.passengers.month` | 24% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
+| `planner.UA.revenue.month` | 25% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
+| `planner.UA.routes` | 653 | `planner.routes_needed` | routes with at least 100 sampled passengers in a month, July to September 2026 |
+| `planner.UA.split` | 7,052 | `planner.routes_needed` | routes for a plain split, 12 weeks before and 12 during |
+| `planner.UA.switch` | 208 | `planner.routes_needed` | routes for a switchback over 12 weeks |
+| `planner.WN.drop` | 2.4% | `planner.routes_needed` | fewer passengers expected from a $5 higher price, on an average fare of $234 |
+| `planner.WN.fare.month` | 8% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
+| `planner.WN.passengers.month` | 27% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
+| `planner.WN.revenue.month` | 27% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
+| `planner.WN.routes` | 813 | `planner.routes_needed` | routes with at least 100 sampled passengers in a month, July to September 2026 |
+| `planner.WN.split` | 4,694 | `planner.routes_needed` | routes for a plain split, 12 weeks before and 12 during |
+| `planner.WN.switch` | 142 | `planner.routes_needed` | routes for a switchback over 12 weeks |
+| `planner.XP.drop` | 5.7% | `planner.routes_needed` | fewer passengers expected from a $5 higher price, on an average fare of $100 |
+| `planner.XP.fare.month` | 13% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
+| `planner.XP.passengers.month` | 30% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
+| `planner.XP.revenue.month` | 33% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
+| `planner.XP.routes` | 51 | `planner.routes_needed` | routes with at least 100 sampled passengers in a month, July to September 2026 |
+| `planner.XP.split` | 820 | `planner.routes_needed` | routes for a plain split, 12 weeks before and 12 during |
+| `planner.XP.switch` | 34 | `planner.routes_needed` | routes for a switchback over 12 weeks |
+| `planner.airlines` | 11 | `planner.routes_needed` | airlines in the planner |
+| `planner.split_possible` | 0 | `planner.routes_needed` | of those, with enough routes for the plain split |
+| `planner.switch_possible` | 9 | `planner.routes_needed` | of those, with enough routes for the switchback |
+
 ## rehearsal
 
 | Key | Shown as | Made by | Note |
@@ -684,3 +840,351 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `review.same_side` | 89% | `report.register_normal` | listed routes on the same side of normal in the same months of 2025, of those with a number then |
 | `review.top_dollars` | 100 | `report.register_normal` | routes furthest from normal in dollars, over every airline |
 | `review.top_dollars_marked` | 16 | `report.register_normal` | of those, also on the percentage list |
+
+## rivals
+
+| Key | Shown as | Made by | Note |
+|---|---|---|---|
+| `rivals.count.entry.new` | 348 | `rivals.find_events` | October 2025 to July 2026, before routes with too few passengers drop out |
+| `rivals.count.entry.seasonal` | 672 | `rivals.find_events` | October 2025 to July 2026, before routes with too few passengers drop out |
+| `rivals.count.exit.lasting` | 468 | `rivals.find_events` | October 2025 to July 2026, before routes with too few passengers drop out |
+| `rivals.count.exit.seasonal` | 321 | `rivals.find_events` | October 2025 to July 2026, before routes with too few passengers drop out |
+| `rivals.entry.early` | +3.8% | `rivals.average` | beyond the comparison routes. 144 rows on 107 routes, against 1,408 |
+| `rivals.entry.early.clear` | yes | `rivals.average` | the interval leaves out zero |
+| `rivals.entry.early.earlier` | -0.5% | `rivals.average` | the same gap before the change. 65 rows on 51 routes, against 812 |
+| `rivals.entry.early.earlier.interval` | -3.7% to +2.6% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.entry.early.earlier.together` | yes | `rivals.average` | the groups moved together before the change |
+| `rivals.entry.early.interval` | +0.8% to +6.7% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.entry.early.routes` | 107 | `rivals.average` | routes that changed |
+| `rivals.entry.late` | -0.9% | `rivals.average` | beyond the comparison routes. 258 rows on 186 routes, against 2,737 |
+| `rivals.entry.late.clear` | no | `rivals.average` | the interval leaves out zero |
+| `rivals.entry.late.earlier` | +0.2% | `rivals.average` | the same gap before the change. 154 rows on 118 routes, against 2,367 |
+| `rivals.entry.late.earlier.interval` | -1.6% to +1.8% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.entry.late.earlier.together` | yes | `rivals.average` | the groups moved together before the change |
+| `rivals.entry.late.interval` | -3.0% to +1.6% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.entry.late.routes` | 186 | `rivals.average` | routes that changed |
+| `rivals.entry.middle` | +0.4% | `rivals.average` | beyond the comparison routes. 255 rows on 184 routes, against 2,656 |
+| `rivals.entry.middle.clear` | no | `rivals.average` | the interval leaves out zero |
+| `rivals.entry.middle.earlier` | -0.9% | `rivals.average` | the same gap before the change. 149 rows on 114 routes, against 2,220 |
+| `rivals.entry.middle.earlier.interval` | -3.3% to +0.9% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.entry.middle.earlier.together` | yes | `rivals.average` | the groups moved together before the change |
+| `rivals.entry.middle.interval` | -3.4% to +3.5% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.entry.middle.routes` | 184 | `rivals.average` | routes that changed |
+| `rivals.exit.early` | -3.1% | `rivals.average` | beyond the comparison routes. 216 rows on 140 routes, against 1,408 |
+| `rivals.exit.early.clear` | yes | `rivals.average` | the interval leaves out zero |
+| `rivals.exit.early.earlier` | +0.3% | `rivals.average` | the same gap before the change. 164 rows on 107 routes, against 812 |
+| `rivals.exit.early.earlier.interval` | -2.6% to +3.6% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.exit.early.earlier.together` | yes | `rivals.average` | the groups moved together before the change |
+| `rivals.exit.early.interval` | -5.7% to -0.9% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.exit.early.routes` | 140 | `rivals.average` | routes that changed |
+| `rivals.exit.late` | +1.4% | `rivals.average` | beyond the comparison routes. 343 rows on 215 routes, against 2,737 |
+| `rivals.exit.late.clear` | no | `rivals.average` | the interval leaves out zero |
+| `rivals.exit.late.earlier` | +2.5% | `rivals.average` | the same gap before the change. 251 rows on 154 routes, against 2,367 |
+| `rivals.exit.late.earlier.interval` | +0.6% to +4.5% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.exit.late.earlier.together` | no | `rivals.average` | the groups moved together before the change |
+| `rivals.exit.late.interval` | -0.3% to +3.3% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.exit.late.routes` | 215 | `rivals.average` | routes that changed |
+| `rivals.exit.middle` | -1.2% | `rivals.average` | beyond the comparison routes. 340 rows on 216 routes, against 2,656 |
+| `rivals.exit.middle.clear` | no | `rivals.average` | the interval leaves out zero |
+| `rivals.exit.middle.earlier` | -0.4% | `rivals.average` | the same gap before the change. 254 rows on 156 routes, against 2,220 |
+| `rivals.exit.middle.earlier.interval` | -2.7% to +2.3% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.exit.middle.earlier.together` | yes | `rivals.average` | the groups moved together before the change |
+| `rivals.exit.middle.interval` | -3.3% to +1.1% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.exit.middle.routes` | 216 | `rivals.average` | routes that changed |
+| `rivals.lasting_exit.early` | -1.1% | `rivals.average` | beyond the comparison routes. 160 rows on 100 routes, against 1,408 |
+| `rivals.lasting_exit.early.clear` | no | `rivals.average` | the interval leaves out zero |
+| `rivals.lasting_exit.early.earlier` | +0.8% | `rivals.average` | the same gap before the change. 126 rows on 79 routes, against 812 |
+| `rivals.lasting_exit.early.earlier.interval` | -2.4% to +4.1% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.lasting_exit.early.earlier.together` | yes | `rivals.average` | the groups moved together before the change |
+| `rivals.lasting_exit.early.interval` | -3.7% to +1.2% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.lasting_exit.early.routes` | 100 | `rivals.average` | routes that changed |
+| `rivals.lasting_exit.late` | +2.3% | `rivals.average` | beyond the comparison routes. 243 rows on 147 routes, against 2,737 |
+| `rivals.lasting_exit.late.clear` | yes | `rivals.average` | the interval leaves out zero |
+| `rivals.lasting_exit.late.earlier` | +2.5% | `rivals.average` | the same gap before the change. 187 rows on 112 routes, against 2,367 |
+| `rivals.lasting_exit.late.earlier.interval` | +0.4% to +5.0% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.lasting_exit.late.earlier.together` | no | `rivals.average` | the groups moved together before the change |
+| `rivals.lasting_exit.late.interval` | +0.5% to +4.7% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.lasting_exit.late.routes` | 147 | `rivals.average` | routes that changed |
+| `rivals.lasting_exit.middle` | +0.0% | `rivals.average` | beyond the comparison routes. 243 rows on 148 routes, against 2,656 |
+| `rivals.lasting_exit.middle.clear` | no | `rivals.average` | the interval leaves out zero |
+| `rivals.lasting_exit.middle.earlier` | -0.9% | `rivals.average` | the same gap before the change. 189 rows on 113 routes, against 2,220 |
+| `rivals.lasting_exit.middle.earlier.interval` | -3.5% to +1.3% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.lasting_exit.middle.earlier.together` | yes | `rivals.average` | the groups moved together before the change |
+| `rivals.lasting_exit.middle.interval` | -2.5% to +2.8% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.lasting_exit.middle.routes` | 148 | `rivals.average` | routes that changed |
+| `rivals.new_entry.early` | -0.3% | `rivals.average` | beyond the comparison routes. 60 rows on 46 routes, against 1,408 |
+| `rivals.new_entry.early.clear` | no | `rivals.average` | the interval leaves out zero |
+| `rivals.new_entry.early.earlier` | -2.8% | `rivals.average` | the same gap before the change. 24 rows on 21 routes, against 812 |
+| `rivals.new_entry.early.earlier.interval` | -7.0% to +1.3% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.new_entry.early.earlier.together` | yes | `rivals.average` | the groups moved together before the change |
+| `rivals.new_entry.early.interval` | -2.7% to +1.9% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.new_entry.early.routes` | 46 | `rivals.average` | routes that changed |
+| `rivals.new_entry.late` | -4.5% | `rivals.average` | beyond the comparison routes. 98 rows on 71 routes, against 2,737 |
+| `rivals.new_entry.late.clear` | yes | `rivals.average` | the interval leaves out zero |
+| `rivals.new_entry.late.earlier` | -0.6% | `rivals.average` | the same gap before the change. 45 rows on 36 routes, against 2,367 |
+| `rivals.new_entry.late.earlier.interval` | -3.4% to +2.2% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.new_entry.late.earlier.together` | yes | `rivals.average` | the groups moved together before the change |
+| `rivals.new_entry.late.interval` | -7.0% to -2.0% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.new_entry.late.routes` | 71 | `rivals.average` | routes that changed |
+| `rivals.new_entry.late_less_early` | -0.2 points | `rivals.gap` | late buyers' difference less that of everyone who bought 22 or more days ahead, in log points |
+| `rivals.new_entry.late_less_early.clear` | no | `rivals.gap` | the interval leaves out zero |
+| `rivals.new_entry.late_less_early.interval` | -3.0 to +2.4 points | `rivals.gap` | 95% |
+| `rivals.new_entry.middle` | -4.9% | `rivals.average` | beyond the comparison routes. 97 rows on 71 routes, against 2,656 |
+| `rivals.new_entry.middle.clear` | yes | `rivals.average` | the interval leaves out zero |
+| `rivals.new_entry.middle.earlier` | +0.9% | `rivals.average` | the same gap before the change. 44 rows on 35 routes, against 2,220 |
+| `rivals.new_entry.middle.earlier.interval` | -1.7% to +3.0% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.new_entry.middle.earlier.together` | yes | `rivals.average` | the groups moved together before the change |
+| `rivals.new_entry.middle.interval` | -7.0% to -2.8% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.new_entry.middle.routes` | 71 | `rivals.average` | routes that changed |
+| `rivals.raw.early.other_routes` | +17% | `rivals.spirit_rows` | other airlines' fares, July to September 2026 against a year earlier, with nothing taken out |
+| `rivals.raw.early.spirit_routes` | +20% | `rivals.spirit_rows` | other airlines' fares, July to September 2026 against a year earlier, with nothing taken out |
+| `rivals.raw.late.other_routes` | +20% | `rivals.spirit_rows` | other airlines' fares, July to September 2026 against a year earlier, with nothing taken out |
+| `rivals.raw.late.spirit_routes` | +24% | `rivals.spirit_rows` | other airlines' fares, July to September 2026 against a year earlier, with nothing taken out |
+| `rivals.raw.middle.other_routes` | +25% | `rivals.spirit_rows` | other airlines' fares, July to September 2026 against a year earlier, with nothing taken out |
+| `rivals.raw.middle.spirit_routes` | +29% | `rivals.spirit_rows` | other airlines' fares, July to September 2026 against a year earlier, with nothing taken out |
+| `rivals.seasonal_entry.early` | +5.9% | `rivals.average` | beyond the comparison routes. 84 rows on 63 routes, against 1,408 |
+| `rivals.seasonal_entry.early.clear` | yes | `rivals.average` | the interval leaves out zero |
+| `rivals.seasonal_entry.early.earlier` | +0.4% | `rivals.average` | the same gap before the change. 41 rows on 31 routes, against 812 |
+| `rivals.seasonal_entry.early.earlier.interval` | -3.7% to +3.9% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.seasonal_entry.early.earlier.together` | yes | `rivals.average` | the groups moved together before the change |
+| `rivals.seasonal_entry.early.interval` | +1.0% to +10.0% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.seasonal_entry.early.routes` | 63 | `rivals.average` | routes that changed |
+| `rivals.seasonal_entry.late` | +1.7% | `rivals.average` | beyond the comparison routes. 160 rows on 118 routes, against 2,737 |
+| `rivals.seasonal_entry.late.clear` | no | `rivals.average` | the interval leaves out zero |
+| `rivals.seasonal_entry.late.earlier` | +0.6% | `rivals.average` | the same gap before the change. 109 rows on 83 routes, against 2,367 |
+| `rivals.seasonal_entry.late.earlier.interval` | -1.3% to +3.2% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.seasonal_entry.late.earlier.together` | yes | `rivals.average` | the groups moved together before the change |
+| `rivals.seasonal_entry.late.interval` | -1.3% to +4.8% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.seasonal_entry.late.routes` | 118 | `rivals.average` | routes that changed |
+| `rivals.seasonal_entry.middle` | +3.8% | `rivals.average` | beyond the comparison routes. 158 rows on 116 routes, against 2,656 |
+| `rivals.seasonal_entry.middle.clear` | no | `rivals.average` | the interval leaves out zero |
+| `rivals.seasonal_entry.middle.earlier` | -1.7% | `rivals.average` | the same gap before the change. 105 rows on 80 routes, against 2,220 |
+| `rivals.seasonal_entry.middle.earlier.interval` | -4.3% to +0.9% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.seasonal_entry.middle.earlier.together` | yes | `rivals.average` | the groups moved together before the change |
+| `rivals.seasonal_entry.middle.interval` | -1.0% to +7.8% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.seasonal_entry.middle.routes` | 116 | `rivals.average` | routes that changed |
+| `rivals.seasonal_exit.early` | -9.5% | `rivals.average` | beyond the comparison routes. 56 rows on 41 routes, against 1,403 |
+| `rivals.seasonal_exit.early.clear` | yes | `rivals.average` | the interval leaves out zero |
+| `rivals.seasonal_exit.early.earlier` | -1.7% | `rivals.average` | the same gap before the change. 38 rows on 29 routes, against 810 |
+| `rivals.seasonal_exit.early.earlier.interval` | -7.2% to +2.4% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.seasonal_exit.early.earlier.together` | yes | `rivals.average` | the groups moved together before the change |
+| `rivals.seasonal_exit.early.interval` | -12.8% to -5.5% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.seasonal_exit.early.routes` | 41 | `rivals.average` | routes that changed |
+| `rivals.seasonal_exit.late` | -1.6% | `rivals.average` | beyond the comparison routes. 100 rows on 71 routes, against 2,737 |
+| `rivals.seasonal_exit.late.clear` | no | `rivals.average` | the interval leaves out zero |
+| `rivals.seasonal_exit.late.earlier` | +2.3% | `rivals.average` | the same gap before the change. 64 rows on 43 routes, against 2,367 |
+| `rivals.seasonal_exit.late.earlier.interval` | -0.5% to +4.7% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.seasonal_exit.late.earlier.together` | yes | `rivals.average` | the groups moved together before the change |
+| `rivals.seasonal_exit.late.interval` | -3.5% to +0.8% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.seasonal_exit.late.routes` | 71 | `rivals.average` | routes that changed |
+| `rivals.seasonal_exit.middle` | -5.2% | `rivals.average` | beyond the comparison routes. 97 rows on 71 routes, against 2,656 |
+| `rivals.seasonal_exit.middle.clear` | yes | `rivals.average` | the interval leaves out zero |
+| `rivals.seasonal_exit.middle.earlier` | +1.6% | `rivals.average` | the same gap before the change. 65 rows on 44 routes, against 2,220 |
+| `rivals.seasonal_exit.middle.earlier.interval` | -4.2% to +8.8% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.seasonal_exit.middle.earlier.together` | yes | `rivals.average` | the groups moved together before the change |
+| `rivals.seasonal_exit.middle.interval` | -8.2% to -1.8% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.seasonal_exit.middle.routes` | 71 | `rivals.average` | routes that changed |
+| `rivals.spirit.ahead` | +2.2% | `rivals.average` | beyond the comparison routes. 371 rows on 108 routes, against 1,897 |
+| `rivals.spirit.ahead.clear` | no | `rivals.average` | the interval leaves out zero |
+| `rivals.spirit.ahead.earlier` | +7.1% | `rivals.average` | the same gap before the change. 353 rows on 108 routes, against 1,655 |
+| `rivals.spirit.ahead.earlier.interval` | +3.3% to +10.6% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.spirit.ahead.earlier.together` | no | `rivals.average` | the groups moved together before the change |
+| `rivals.spirit.ahead.interval` | -1.8% to +6.1% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.spirit.ahead.routes` | 108 | `rivals.average` | routes that changed |
+| `rivals.spirit.ahead.september` | +2.8% | `rivals.average` | September 2026 alone, against September 2025. 109 routes |
+| `rivals.spirit.ahead.september.interval` | -1.5% to +6.6% | `rivals.average` | 95% |
+| `rivals.spirit.early` | -1.0% | `rivals.average` | beyond the comparison routes. 172 rows on 105 routes, against 968 |
+| `rivals.spirit.early.clear` | no | `rivals.average` | the interval leaves out zero |
+| `rivals.spirit.early.earlier` | +7.0% | `rivals.average` | the same gap before the change. 154 rows on 99 routes, against 525 |
+| `rivals.spirit.early.earlier.interval` | +3.6% to +10.6% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.spirit.early.earlier.together` | no | `rivals.average` | the groups moved together before the change |
+| `rivals.spirit.early.interval` | -4.1% to +2.4% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.spirit.early.routes` | 105 | `rivals.average` | routes that changed |
+| `rivals.spirit.early.september` | -2.1% | `rivals.average` | September 2026 alone, against September 2025. 105 routes |
+| `rivals.spirit.early.september.interval` | -5.6% to +1.7% | `rivals.average` | 95% |
+| `rivals.spirit.late` | +1.3% | `rivals.average` | beyond the comparison routes. 198 rows on 108 routes, against 1,968 |
+| `rivals.spirit.late.clear` | no | `rivals.average` | the interval leaves out zero |
+| `rivals.spirit.late.earlier` | -1.8% | `rivals.average` | the same gap before the change. 199 rows on 108 routes, against 1,787 |
+| `rivals.spirit.late.earlier.interval` | -4.9% to +1.0% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.spirit.late.earlier.together` | yes | `rivals.average` | the groups moved together before the change |
+| `rivals.spirit.late.interval` | -2.9% to +5.5% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.spirit.late.routes` | 108 | `rivals.average` | routes that changed |
+| `rivals.spirit.late.september` | +2.4% | `rivals.average` | September 2026 alone, against September 2025. 108 routes |
+| `rivals.spirit.late.september.interval` | -3.2% to +7.2% | `rivals.average` | 95% |
+| `rivals.spirit.late_less_early` | -0.9 points | `rivals.gap` | late buyers' difference less that of everyone who bought 22 or more days ahead, in log points |
+| `rivals.spirit.late_less_early.clear` | no | `rivals.gap` | the interval leaves out zero |
+| `rivals.spirit.late_less_early.interval` | -4.2 to +2.1 points | `rivals.gap` | 95% |
+| `rivals.spirit.middle` | +2.9% | `rivals.average` | beyond the comparison routes. 199 rows on 108 routes, against 1,893 |
+| `rivals.spirit.middle.clear` | no | `rivals.average` | the interval leaves out zero |
+| `rivals.spirit.middle.earlier` | +7.2% | `rivals.average` | the same gap before the change. 199 rows on 108 routes, against 1,653 |
+| `rivals.spirit.middle.earlier.interval` | +3.6% to +10.9% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.spirit.middle.earlier.together` | no | `rivals.average` | the groups moved together before the change |
+| `rivals.spirit.middle.interval` | -1.4% to +7.4% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.spirit.middle.routes` | 108 | `rivals.average` | routes that changed |
+| `rivals.spirit.middle.september` | +3.9% | `rivals.average` | September 2026 alone, against September 2025. 109 routes |
+| `rivals.spirit.middle.september.interval` | -0.9% to +8.2% | `rivals.average` | 95% |
+| `rivals.spirit_low_fares.early` | -3.8% | `rivals.average` | beyond the comparison routes. 172 rows on 105 routes, against 968 |
+| `rivals.spirit_low_fares.early.clear` | no | `rivals.average` | the interval leaves out zero |
+| `rivals.spirit_low_fares.early.earlier` | +2.1% | `rivals.average` | the same gap before the change. 154 rows on 99 routes, against 525 |
+| `rivals.spirit_low_fares.early.earlier.interval` | -1.6% to +5.8% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.spirit_low_fares.early.earlier.together` | yes | `rivals.average` | the groups moved together before the change |
+| `rivals.spirit_low_fares.early.interval` | -8.9% to +1.6% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.spirit_low_fares.early.routes` | 105 | `rivals.average` | routes that changed |
+| `rivals.spirit_low_fares.late` | +5.0% | `rivals.average` | beyond the comparison routes. 198 rows on 108 routes, against 1,968 |
+| `rivals.spirit_low_fares.late.clear` | no | `rivals.average` | the interval leaves out zero |
+| `rivals.spirit_low_fares.late.earlier` | -0.2% | `rivals.average` | the same gap before the change. 199 rows on 108 routes, against 1,787 |
+| `rivals.spirit_low_fares.late.earlier.interval` | -4.6% to +3.3% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.spirit_low_fares.late.earlier.together` | yes | `rivals.average` | the groups moved together before the change |
+| `rivals.spirit_low_fares.late.interval` | -1.6% to +11.2% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.spirit_low_fares.late.routes` | 108 | `rivals.average` | routes that changed |
+| `rivals.spirit_low_fares.middle` | +0.5% | `rivals.average` | beyond the comparison routes. 199 rows on 108 routes, against 1,893 |
+| `rivals.spirit_low_fares.middle.clear` | no | `rivals.average` | the interval leaves out zero |
+| `rivals.spirit_low_fares.middle.earlier` | +0.9% | `rivals.average` | the same gap before the change. 199 rows on 108 routes, against 1,653 |
+| `rivals.spirit_low_fares.middle.earlier.interval` | -3.0% to +4.7% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.spirit_low_fares.middle.earlier.together` | yes | `rivals.average` | the groups moved together before the change |
+| `rivals.spirit_low_fares.middle.interval` | -4.8% to +6.5% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.spirit_low_fares.middle.routes` | 108 | `rivals.average` | routes that changed |
+| `rivals.spirit_route.early` | +2.0% | `rivals.average` | beyond the comparison routes. 107 rows on 107 routes, against 1,004 |
+| `rivals.spirit_route.early.clear` | no | `rivals.average` | the interval leaves out zero |
+| `rivals.spirit_route.early.earlier` | +9.1% | `rivals.average` | the same gap before the change. 105 rows on 105 routes, against 566 |
+| `rivals.spirit_route.early.earlier.interval` | +5.8% to +12.7% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.spirit_route.early.earlier.together` | no | `rivals.average` | the groups moved together before the change |
+| `rivals.spirit_route.early.interval` | -1.1% to +5.5% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.spirit_route.early.routes` | 107 | `rivals.average` | routes that changed |
+| `rivals.spirit_route.late` | +11.0% | `rivals.average` | beyond the comparison routes. 118 rows on 118 routes, against 1,974 |
+| `rivals.spirit_route.late.clear` | yes | `rivals.average` | the interval leaves out zero |
+| `rivals.spirit_route.late.earlier` | -9.7% | `rivals.average` | the same gap before the change. 123 rows on 123 routes, against 1,792 |
+| `rivals.spirit_route.late.earlier.interval` | -12.2% to -7.0% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.spirit_route.late.earlier.together` | no | `rivals.average` | the groups moved together before the change |
+| `rivals.spirit_route.late.interval` | +6.4% to +16.0% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.spirit_route.late.routes` | 118 | `rivals.average` | routes that changed |
+| `rivals.spirit_route.middle` | +10.0% | `rivals.average` | beyond the comparison routes. 118 rows on 118 routes, against 1,894 |
+| `rivals.spirit_route.middle.clear` | yes | `rivals.average` | the interval leaves out zero |
+| `rivals.spirit_route.middle.earlier` | +1.9% | `rivals.average` | the same gap before the change. 122 rows on 122 routes, against 1,656 |
+| `rivals.spirit_route.middle.earlier.interval` | -0.9% to +4.8% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.spirit_route.middle.earlier.together` | yes | `rivals.average` | the groups moved together before the change |
+| `rivals.spirit_route.middle.interval` | +5.2% to +14.2% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.spirit_route.middle.routes` | 118 | `rivals.average` | routes that changed |
+| `rivals.spirit_travelers.early` | +2.8% | `rivals.average` | beyond the comparison routes. 107 rows on 107 routes, against 1,004 |
+| `rivals.spirit_travelers.early.clear` | no | `rivals.average` | the interval leaves out zero |
+| `rivals.spirit_travelers.early.earlier` | +84.0% | `rivals.average` | the same gap before the change. 105 rows on 105 routes, against 566 |
+| `rivals.spirit_travelers.early.earlier.interval` | +62.8% to +106.1% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.spirit_travelers.early.earlier.together` | no | `rivals.average` | the groups moved together before the change |
+| `rivals.spirit_travelers.early.interval` | -4.8% to +10.2% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.spirit_travelers.early.routes` | 107 | `rivals.average` | routes that changed |
+| `rivals.spirit_travelers.late` | -12.6% | `rivals.average` | beyond the comparison routes. 118 rows on 118 routes, against 1,974 |
+| `rivals.spirit_travelers.late.clear` | yes | `rivals.average` | the interval leaves out zero |
+| `rivals.spirit_travelers.late.earlier` | +19.8% | `rivals.average` | the same gap before the change. 123 rows on 123 routes, against 1,792 |
+| `rivals.spirit_travelers.late.earlier.interval` | +14.3% to +26.0% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.spirit_travelers.late.earlier.together` | no | `rivals.average` | the groups moved together before the change |
+| `rivals.spirit_travelers.late.interval` | -16.9% to -7.9% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.spirit_travelers.late.routes` | 118 | `rivals.average` | routes that changed |
+| `rivals.spirit_travelers.middle` | -5.2% | `rivals.average` | beyond the comparison routes. 118 rows on 118 routes, against 1,894 |
+| `rivals.spirit_travelers.middle.clear` | yes | `rivals.average` | the interval leaves out zero |
+| `rivals.spirit_travelers.middle.earlier` | +50.7% | `rivals.average` | the same gap before the change. 122 rows on 122 routes, against 1,656 |
+| `rivals.spirit_travelers.middle.earlier.interval` | +40.5% to +60.6% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.spirit_travelers.middle.earlier.together` | no | `rivals.average` | the groups moved together before the change |
+| `rivals.spirit_travelers.middle.interval` | -9.2% to -0.5% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.spirit_travelers.middle.routes` | 118 | `rivals.average` | routes that changed |
+
+## sim
+
+| Key | Shown as | Made by | Note |
+|---|---|---|---|
+| `sim.early.fare` | $230 | `report.flight_settings` | average fare paid in the window |
+| `sim.early.mix` | 9% | `report.flight_settings` | share of passengers in the window |
+| `sim.full` | 79% | `report.flight_settings` | of seats filled on the average domestic flight |
+| `sim.high.fixed.fares` | $230 | `simulate.solve` | early, middle and late |
+| `sim.high.fixed.full` | 83% | `simulate.solve` | simulated: average share of seats sold |
+| `sim.high.fixed.range` | $17,250 to $29,440 | `simulate.play` | simulated: the middle 80% of 20,000 flights |
+| `sim.high.fixed.revenue` | $24,510 | `simulate.solve` | simulated: average revenue from one flight |
+| `sim.high.fixed.sold_out` | 26% | `simulate.play` | simulated: flights that sold every seat |
+| `sim.high.ladder.fares` | $210, $210, $270 | `simulate.solve` | early, middle and late |
+| `sim.high.ladder.full` | 81% | `simulate.solve` | simulated: average share of seats sold |
+| `sim.high.ladder.range` | $17,460 to $30,300 | `simulate.play` | simulated: the middle 80% of 20,000 flights |
+| `sim.high.ladder.revenue` | $24,849 | `simulate.solve` | simulated: average revenue from one flight |
+| `sim.high.ladder.sold_out` | 22% | `simulate.play` | simulated: flights that sold every seat |
+| `sim.high.ladder_over_fixed` | +1.4% | `simulate.solve` | simulated: average revenue |
+| `sim.high.seats.full` | 94% | `simulate.solve` | simulated: average share of seats sold |
+| `sim.high.seats.range` | $19,100 to $31,580 | `simulate.play` | simulated: the middle 80% of 20,000 flights |
+| `sim.high.seats.revenue` | $26,056 | `simulate.solve` | simulated: average revenue from one flight |
+| `sim.high.seats.sold_out` | 32% | `simulate.play` | simulated: flights that sold every seat |
+| `sim.high.seats_over_fixed` | +6.3% | `simulate.solve` | simulated: average revenue |
+| `sim.high.seats_over_ladder` | +4.9% | `simulate.solve` | simulated: average revenue |
+| `sim.late.fare` | $284 | `report.flight_settings` | average fare paid in the window |
+| `sim.late.mix` | 47% | `report.flight_settings` | share of passengers in the window |
+| `sim.low.fixed.fares` | $360 | `simulate.solve` | early, middle and late |
+| `sim.low.fixed.full` | 57% | `simulate.solve` | simulated: average share of seats sold |
+| `sim.low.fixed.range` | $17,640 to $34,920 | `simulate.play` | simulated: the middle 80% of 20,000 flights |
+| `sim.low.fixed.revenue` | $26,262 | `simulate.solve` | simulated: average revenue from one flight |
+| `sim.low.fixed.sold_out` | 0% | `simulate.play` | simulated: flights that sold every seat |
+| `sim.low.ladder.fares` | $270, $270, $480 | `simulate.solve` | early, middle and late |
+| `sim.low.ladder.full` | 59% | `simulate.solve` | simulated: average share of seats sold |
+| `sim.low.ladder.range` | $18,330 to $36,570 | `simulate.play` | simulated: the middle 80% of 20,000 flights |
+| `sim.low.ladder.revenue` | $27,356 | `simulate.solve` | simulated: average revenue from one flight |
+| `sim.low.ladder.sold_out` | 0% | `simulate.play` | simulated: flights that sold every seat |
+| `sim.low.ladder_over_fixed` | +4.2% | `simulate.solve` | simulated: average revenue |
+| `sim.low.seats.full` | 60% | `simulate.solve` | simulated: average share of seats sold |
+| `sim.low.seats.range` | $18,350 to $36,641 | `simulate.play` | simulated: the middle 80% of 20,000 flights |
+| `sim.low.seats.revenue` | $27,365 | `simulate.solve` | simulated: average revenue from one flight |
+| `sim.low.seats.sold_out` | 0% | `simulate.play` | simulated: flights that sold every seat |
+| `sim.low.seats_over_fixed` | +4.2% | `simulate.solve` | simulated: average revenue |
+| `sim.low.seats_over_ladder` | +0.0% | `simulate.solve` | simulated: average revenue |
+| `sim.middle.fare` | $208 | `report.flight_settings` | average fare paid in the window |
+| `sim.middle.fixed.fares` | $250 | `simulate.solve` | early, middle and late |
+| `sim.middle.fixed.full` | 75% | `simulate.solve` | simulated: average share of seats sold |
+| `sim.middle.fixed.range` | $16,500 to $32,000 | `simulate.play` | simulated: the middle 80% of 20,000 flights |
+| `sim.middle.fixed.revenue` | $24,095 | `simulate.solve` | simulated: average revenue from one flight |
+| `sim.middle.fixed.sold_out` | 12% | `simulate.play` | simulated: flights that sold every seat |
+| `sim.middle.ladder.fares` | $210, $210, $350 | `simulate.solve` | early, middle and late |
+| `sim.middle.ladder.full` | 73% | `simulate.solve` | simulated: average share of seats sold |
+| `sim.middle.ladder.range` | $17,150 to $33,180 | `simulate.play` | simulated: the middle 80% of 20,000 flights |
+| `sim.middle.ladder.revenue` | $25,190 | `simulate.solve` | simulated: average revenue from one flight |
+| `sim.middle.ladder.sold_out` | 8% | `simulate.play` | simulated: flights that sold every seat |
+| `sim.middle.ladder_over_fixed` | +4.5% | `simulate.solve` | simulated: average revenue |
+| `sim.middle.mix` | 43% | `report.flight_settings` | share of passengers in the window |
+| `sim.middle.seats.full` | 85% | `simulate.solve` | simulated: average share of seats sold |
+| `sim.middle.seats.range` | $17,480 to $32,710 | `simulate.play` | simulated: the middle 80% of 20,000 flights |
+| `sim.middle.seats.revenue` | $25,471 | `simulate.solve` | simulated: average revenue from one flight |
+| `sim.middle.seats.sold_out` | 15% | `simulate.play` | simulated: flights that sold every seat |
+| `sim.middle.seats_over_fixed` | +5.7% | `simulate.solve` | simulated: average revenue |
+| `sim.middle.seats_over_ladder` | +1.1% | `simulate.solve` | simulated: average revenue |
+| `sim.seats` | 128 | `report.flight_settings` | average seats on a domestic flight, 202510 to 202609 |
+
+## workbook
+
+| Key | Shown as | Made by | Note |
+|---|---|---|---|
+| `workbook.Alaska.passengers` | 5,221,810 | `workbook.rows` | Alaska, July to September 2026 |
+| `workbook.Alaska.revenue` | $1,410 million | `workbook.rows` | Alaska, July to September 2026 |
+| `workbook.Allegiant.passengers` | 2,658,338 | `workbook.rows` | Allegiant, July to September 2026 |
+| `workbook.Allegiant.revenue` | $233 million | `workbook.rows` | Allegiant, July to September 2026 |
+| `workbook.American.passengers` | 9,949,440 | `workbook.rows` | American, July to September 2026 |
+| `workbook.American.revenue` | $3,037 million | `workbook.rows` | American, July to September 2026 |
+| `workbook.Avelo.passengers` | 339,435 | `workbook.rows` | Avelo, July to September 2026 |
+| `workbook.Avelo.revenue` | $38 million | `workbook.rows` | Avelo, July to September 2026 |
+| `workbook.Breeze.passengers` | 1,337,293 | `workbook.rows` | Breeze, July to September 2026 |
+| `workbook.Breeze.revenue` | $172 million | `workbook.rows` | Breeze, July to September 2026 |
+| `workbook.Delta.passengers` | 10,533,323 | `workbook.rows` | Delta, July to September 2026 |
+| `workbook.Delta.revenue` | $3,369 million | `workbook.rows` | Delta, July to September 2026 |
+| `workbook.Frontier.passengers` | 4,556,518 | `workbook.rows` | Frontier, July to September 2026 |
+| `workbook.Frontier.revenue` | $631 million | `workbook.rows` | Frontier, July to September 2026 |
+| `workbook.JetBlue.passengers` | 3,501,533 | `workbook.rows` | JetBlue, July to September 2026 |
+| `workbook.JetBlue.revenue` | $858 million | `workbook.rows` | JetBlue, July to September 2026 |
+| `workbook.Southwest.passengers` | 11,375,698 | `workbook.rows` | Southwest, July to September 2026 |
+| `workbook.Southwest.revenue` | $2,739 million | `workbook.rows` | Southwest, July to September 2026 |
+| `workbook.Sun Country.passengers` | 539,955 | `workbook.rows` | Sun Country, July to September 2026 |
+| `workbook.Sun Country.revenue` | $91 million | `workbook.rows` | Sun Country, July to September 2026 |
+| `workbook.United.passengers` | 9,692,808 | `workbook.rows` | United, July to September 2026 |
+| `workbook.United.revenue` | $3,010 million | `workbook.rows` | United, July to September 2026 |
+| `workbook.checks` | 37 | `exceltools.finish` | checks on the Checks sheet, all passing |
+| `workbook.compared` | 9,296 | `exceltools.prove` | numbers the workbook's formulas gave that match Python |
+| `workbook.compared_routes` | 396 | `exceltools.prove` | airline routes picked in Excel to compare them |
+| `workbook.marked` | 275 | `workbook.rows` | routes marked worth a look |
+| `workbook.normal` | $15.49 billion | `workbook.rows` | what normal fares would have come to |
+| `workbook.passengers` | 59,706,148 | `workbook.rows` | estimated passengers, July to September 2026 |
+| `workbook.price_effect` | $2.43 billion | `workbook.rows` | of the change in revenue that came from fares |
+| `workbook.revenue` | $15.59 billion | `workbook.rows` | what they paid, taxes included |
+| `workbook.revenue_ago` | $12.80 billion | `workbook.rows` | a year earlier, in windows that can be compared |
+| `workbook.routes` | 4,538 | `workbook.rows` | airline routes in the workbook |
+| `workbook.rows` | 12,518 | `workbook.rows` | fares by airline, route and window |
