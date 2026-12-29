@@ -16,8 +16,8 @@ function fill(keep) {
 }
 
 function table(months, x) {
-  const t = el('table'), head = t.createTHead().insertRow(), body = t.createTBody(), rows = months.map((m, i) => [`${NAMES[(m % 100) - 1]} ${Math.floor(m / 100)}`, ...x.f.map((f) => (f[i] == null ? '' : `$${f[i]}`))]);
-  if (x.c) rows.push([`${NAMES[(d.forecast % 100) - 1]} ${Math.floor(d.forecast / 100)} forecast`, ...x.c.map((c) => (c ? `$${c[0]} ($${c[1]} to $${c[2]})` : ''))]);
+  const t = el('table'), head = t.createTHead().insertRow(), body = t.createTBody(), rows = months.map((m, i) => [`${NAMES[(m % 100) - 1]} ${Math.floor(m / 100)}`, ...x.f.map((f) => (f[i] == null ? '' : format.usd(f[i])))]);
+  if (x.c) rows.push([`${NAMES[(d.forecast % 100) - 1]} ${Math.floor(d.forecast / 100)} forecast`, ...x.c.map((c) => (c ? `${format.usd(c[0])} (${format.usd(c[1])} to ${format.usd(c[2])})` : ''))]);
   for (const h of ['Month', '0 to 21 days', '22 to 90 days', '91 days or more']) { const th = el('th', h === 'Month' ? 'l' : '', h); th.scope = 'col'; head.append(th); }
   for (const r of rows) { const tr = body.insertRow(); r.forEach((c, i) => { tr.insertCell().textContent = c; if (!i) tr.cells[0].className = 'l'; }); }
   const wrap = el('div', 'scroll'), details = el('details');
@@ -38,7 +38,7 @@ function show() {
   for (const [k, x] of [...flying, ...gone]) {
     const card = el('section'), chart = el('div', 'chart'), bits = [];
     if (x.p) bits.push(`About ${format.int(Math.round(x.p / 100) * 100)} passengers in ${month}.`);
-    if (x.n) bits.push(`Average fare in July to September 2026: $${x.n[0]}. Normal for a route like this: $${x.n[1]}.`);
+    if (x.n) bits.push(`Average fare in July to September 2026: ${format.usd(x.n[0])}. Normal for a route like this: ${format.usd(x.n[1])}.`);
     card.append(el('h2', '', d.names[k]), el('p', 'quiet', bits.join(' ') || 'No longer enough tickets to show.'), chart);
     box.append(card);
     lines(chart, {

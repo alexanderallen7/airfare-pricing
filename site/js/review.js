@@ -11,7 +11,7 @@ function show() {
     body.append(r);
   }
   const who = airline.value ? ` at ${airline.selectedOptions[0].text}` : '';
-  count.textContent = by === 'p' ? `${n} routes${who || ', 25 at each airline'}, furthest from normal in percent first.` : n ? `${n} of the 100 routes furthest from normal in dollars${who && `, those${who}`}.` : `None of the 100 routes furthest from normal in dollars are${who}.`;
+  count.textContent = by === 'p' ? `${n} routes${who || ', 25 at each airline'}, furthest from normal in percent first.` : n === 100 ? 'The 100 routes furthest from normal in dollars, over every airline.' : n ? `${n} of the 100 routes furthest from normal in dollars${who && `, those${who}`}.` : `None of the 100 routes furthest from normal in dollars are${who}.`;
 }
 airline.addEventListener('change', show);
 for (const [k, b] of Object.entries(buttons)) b.addEventListener('click', () => { by = k; for (const [j, x] of Object.entries(buttons)) x.setAttribute('aria-pressed', j === k); show(); });

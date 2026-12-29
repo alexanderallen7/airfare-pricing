@@ -18,7 +18,7 @@ def test_no_result_is_typed_into_the_readme_by_hand():
     """Outside the slots, a percentage, a dollar amount or a number with a comma or a decimal has to be on this list."""
     typed = SLOT.sub("", cli.TEMPLATE.read_text(encoding="utf-8"))
     typed = re.sub(r"\(https?://[^)]*\)|```.*?```", "", typed, flags=re.S)
-    allowed = {"$15", "$1", "$5", "95%", "80%", "40%", "10%", "3.11", "2,000", "2.5"}      # definitions from the plan, not results
+    allowed = {"$15", "$1", "$5", "0.7", "0.3", "0.5", "95%", "80%", "40%", "10%", "3.11", "2,000", "2.5"}      # definitions from the plan, not results
     found = set(re.findall(r"\$\d[\d,.]*\d|\$\d|\d[\d,.]*%|\d+,\d{3}|\d+\.\d+", typed))
     assert found <= allowed, found - allowed
 

@@ -1,9 +1,9 @@
 title: Flight simulator
-about: Sell one made-up flight three ways, with one fare, a fare for each booking window, or fares that follow the seats left.
+about: Sell one made-up flight at today's average fares, with one fare for everyone, a fare for each booking window, or fares that follow the seats left.
 scripts: simulator.js
 ---
 <h1>Sell one flight three ways</h1>
-<p class="short"><b>In short.</b> On a made-up average flight, charging late buyers more earned {{ up sim.middle.ladder_over_fixed }} more than one fare for everyone. Letting the fare follow the seats left added another {{ up sim.middle.seats_over_ladder }}, and how much either helps depends on how sensitive people are to price.</p>
+<p class="short"><b>In short.</b> On a made-up average flight, the best fare for each booking window earned {{ up sim.middle.ladder_over_today }} more than today's average fares, and fares that follow the seats left earned {{ up sim.middle.seats_over_today }} more. One fare for everyone earned {{ down sim.middle.fixed_over_today }} less.</p>
 
 <form class="pick" id="settings" autocomplete="off">
 <label for="case">How sensitive buyers are<select id="case"><option value="low">Less sensitive</option><option value="middle" selected>Middle</option><option value="high">More sensitive</option></select></label>
@@ -31,9 +31,11 @@ scripts: simulator.js
 <li>Late buyers care less about price than early ones. The three cases cover the range in published studies.</li>
 <li>It leaves out rivals, connections, refunds, overbooking, cabins and people who wait for a better price.</li>
 </ul>
-<p>The first two ways are the best possible version of each: I tried every fare on a $10 grid. The third is worked out day by day, backward from departure. A real airline can't know its demand this well, so real gains would be smaller. The controls play 2,000 flights and the table above plays 20,000, so their last two columns can differ by a point. Otherwise this page gives the same answers as the Python version, and a test checks that.</p>
+<p>Today's fares are the averages above, charged in each window. The next two are the best possible version of each: I tried every fare on a $10 grid, as long as it never fell as the date got closer. The last is worked out day by day, backward from departure. A real airline can't know its demand this well, so real gains would be smaller. The controls play 2,000 flights and the table above plays 20,000, so their last two columns can differ by a point. Otherwise this page gives the same answers as the Python version, and a test checks that.</p>
+
+<p>When buyers are less sensitive, even one flat fare beats today's by {{ up sim.low.fixed_over_today }}. That case says every fare should go up, which is a sign that one airline's buyers are more sensitive than that. The studies behind these cases look at a whole market. If one airline raises its fares and its rivals don't, it will lose more passengers than they say.</p>
 
 <h2>I tried to measure how people respond to price, and couldn't</h2>
-<p>The plan was to use jet fuel. When fuel gets expensive, long routes should get pricier than short ones for reasons that have nothing to do with demand. Fuel nearly doubled in early 2026, but fares barely followed it that way from one month to the next, so the estimates are useless:</p>
+<p>The plan was to use jet fuel. When fuel gets expensive, long routes should get pricier than short ones for reasons that have nothing to do with demand. Fuel nearly doubled in early 2026, but fares barely followed it that way from one month to the next, so the first three estimates below are useless. I also planned to use rivals' seats: when other airlines add seats to a route, fares there should move.</p>
 [[ demand_table ]]
-<p>Each estimate is the percent change in passengers for a 1% higher fare. The intervals are far too wide, two of the three have the wrong sign or a size nobody would believe, and none meets the strength I set in advance. So the simulator uses ranges from <a href="https://www.iata.org/en/iata-repository/publications/economic-reports/estimating-air-travel-demand-elasticities---by-intervistas">published studies</a> instead.</p>
+<p>Each estimate is the percent change in passengers for a 1% higher fare. I'd set two bars in advance, a strength of at least 10 and an interval no wider than the published range. Fuel never reaches the first from one month to the next. Rivals' seats reach it for tickets bought 22 days or more ahead, but they say more people buy when fares go up. That's wrong, and it probably comes from airlines adding seats where demand is growing. The last three rows are a check I added after seeing the others. They have the right sign, and none of them clears both bars. So the simulator uses ranges from <a href="https://www.iata.org/en/iata-repository/publications/economic-reports/estimating-air-travel-demand-elasticities---by-intervistas">published studies</a> instead.</p>

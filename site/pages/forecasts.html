@@ -6,14 +6,17 @@ about: The current airfare forecast by booking window, and the score of every pa
 
 <h2>The forecast for {{ current.month_name }}</h2>
 [[ current_table ]]
-<p>Averages use {{ current.last_month_short }}'s passengers. The file has {{ current.groups }} fares on {{ current.routes }} routes, each for one airline, one route and one booking window, with a range around it. {{ current.when }}</p>
+<p>Averages use {{ current.last_month_short }}'s passengers. The file has {{ current.groups }} fares on {{ current.routes }} routes, each for one airline, one route and one booking window, with a range around it. They cover all {{ current.airlines }} airline codes with enough tickets, including small operators this site doesn't name. {{ current.when }}</p>
+<p>The overall change is less certain than it looks. In the test below, the model's average over all tickets was off by {{ clean.scores.level }} in a typical month, though by {{ clean.scores.level_recent }} or less in the last three.</p>
 <p>[[ downloads_current ]]. To look up one route, use the <a href="routes.html">Routes page</a>.</p>
 
 <h2>How the scores look so far</h2>
 <p>{{ scores.note }} Until several have been graded, the best guide is a test I ran on January to September 2026. Each month was forecast using only what was public before its tickets came out.</p>
 [[ last_grade ]]
 [[ past_scores ]]
-<p>Two simple rules set the bar. The first says every fare stays where it was last month. The second moves last month's fare by what the airline's fares did at the same time a year earlier, which only works once there's a year of data. The model beat the first by {{ clean.decision.last_month.gap }} on average and the second by {{ clean.decision.moved.gap }}. A perfect forecast would still miss by about {{ clean.scores.unavoidable }}, because each published fare is an average over a sample of tickets.</p>
+<p>Two simple rules set the bar. The first says every fare stays where it was last month. The second moves last month's fare by what the airline's fares did at the same time a year earlier, which only works once there's a year of data. The model beat the first by {{ clean.decision.last_month.gap }} on average and the second by {{ clean.decision.moved.gap }}. The win over the first rule holds up when each month counts as a single observation: a lead of {{ clean.months.last_month.lead }}, with a 95% interval of {{ clean.months.last_month.interval }}. A perfect forecast would still miss by about {{ clean.scores.unavoidable }}, because each published fare is an average over a sample of tickets.</p>
+<p><b>The win over the second rule isn't settled.</b> It rests on August and September, and I'd seen how the simple rules did in those two months before I wrote the plan. The leads were {{ clean.months.moved.202608 }} and {{ clean.months.moved.202609 }}. Two of the model's settings also only matter in those months, so I set them by judgment and no earlier month could check them. With other settings I tried afterward, the model missed by {{ clean.weights.no_route_past }} to {{ clean.weights.all }}, and the worst two lose to the rule's {{ clean.test.second.moved }}. Grading the saved forecasts is the real test.</p>
+<p>The test uses the ticket files and price indexes as they stand now. Some were revised after they first came out, so it's a little cleaner than forecasting at the time would have been.</p>
 <p>The model did slightly worse than last month's fare in April. January was its worst month. It called fares {{ up clean.test.202601.signed }} too high on average, because fares dropped after the holidays and there was no earlier January to learn from.</p>
 
 <h2>Every saved forecast</h2>

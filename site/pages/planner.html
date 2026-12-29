@@ -22,7 +22,8 @@ scripts: planner-page.js
 <li><b>Plain split.</b> Half the routes get the new price. Each route is compared with as many weeks before the test, so 12 weeks of testing also needs the 12 weeks before. Running it longer doesn't keep helping, because routes drift apart over time for their own reasons.</li>
 <li><b>Switchback.</b> Every route turns the new price on one week and off the next, and half of them start with it on. A route is compared with itself, so most of its noise drops out.</li>
 </ul>
-<p>The switchback has a catch. It assumes one week's price doesn't change the next week's sales. If people who see the higher price come back a week later, it will get the answer wrong, and I'd run it in blocks longer than a week.</p>
+<p>The switchback has a catch. It assumes one week's price doesn't change the next week's sales. If people who see the higher price come back a week later, it will get the answer wrong, and I'd run it in blocks longer than a week. A price is also set for a flight weeks or months away, so one week's price changes bookings for many later months. An airline would have to count bookings by the day they were made. This file only shows people who flew, by month.</p>
+<p>Two more things an airline would do differently. It would usually test revenue and not only passengers. And the sensitivity here comes from studies of whole markets, so if rivals don't match a higher price, more people would leave than this expects and the test could be smaller.</p>
 
 <h2>A $5 higher price over 12 weeks, at each airline</h2>
 [[ planner_table ]]

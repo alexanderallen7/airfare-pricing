@@ -38,6 +38,9 @@ function key(series) {
   return list;
 }
 
+// The whole number in an input, kept inside its limits. Something that isn't a number counts as the usual value.
+export const inside = (input, usual) => { const v = Math.round(parseFloat(input.value)); return Number.isFinite(v) ? Math.max(+input.min, Math.min(+input.max, v)) : usual; };
+
 const redraw = new Map();
 const watch = new ResizeObserver((seen) => { for (const x of seen) redraw.get(x.target)?.(); });
 function fit(el, draw) {
@@ -63,7 +66,7 @@ export function lines(el, spec) {
   const f = format[spec.format], ft = format[spec.tip || spec.format], n = spec.labels.length;
   fit(el, (W) => {
     el.replaceChildren();
-    const extra = spec.series.some((s) => s.open) ? [{ name: spec.openName || 'Forecast', dot: true }] : [];
+    const extra = spec.series.some((s) => s.open?.some((i) => s.values[i] != null)) ? [{ name: spec.openName || 'Forecast', dot: true }] : [];
     if (spec.legend !== false) el.append(key([...spec.series, ...extra]));
     const H = spec.height || Math.max(230, Math.min(360, W * 0.42)), m = { l: spec.format === 'usd' ? 46 : 44, r: 14, t: 24 + (spec.side ? 16 : 0), b: 30 + (spec.below ? 20 : 0) };
     const every = spec.series.flatMap((s) => [...s.values, ...(s.low || []), ...(s.high || [])]).filter((v) => v != null);
@@ -138,9 +141,9 @@ export function intervals(el, spec) {
     }
     let at = top;
     spec.rows.forEach((r, i) => {
-      if (r.value == null) { svg.append(make('text', { x: narrow ? left : 0, y: at + 23, class: 'strong' }, r.label)); at += tall[i]; return; }
+      if (r.value == null) { svg.append(make('text', { x: narrow ? left : 0, y: at + 23, class: 'strong halo' }, r.label)); at += tall[i]; return; }
       const cy = at + (narrow ? 32 : step / 2), clear = !r.note && (r.low > 0 || r.high < 0);
-      svg.append(make('text', { x: narrow ? left : 14, y: narrow ? at + 16 : cy + 4.5 }, r.label));
+      svg.append(make('text', { x: narrow ? left : 14, y: narrow ? at + 16 : cy + 4.5, class: 'halo' }, r.label));
       svg.append(make('line', { x1: x(r.low), x2: x(r.high), y1: cy, y2: cy, stroke: clear ? COLOR.middle : COLOR.context, 'stroke-width': 3, 'stroke-linecap': 'round' }));
       svg.append(make('circle', { cx: x(r.value), cy, r: 6, fill: clear ? COLOR.middle : '#fff', stroke: clear ? '#fff' : COLOR.context, 'stroke-width': clear ? 1.5 : 2.5 }));
       svg.append(make('text', { x: W, y: cy + 4.5, 'text-anchor': 'end', class: 'strong' }, f(r.value)));

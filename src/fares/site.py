@@ -28,12 +28,29 @@ esc = html.escape
 
 
 # --------------------------------------------------------------------------------------------- small pieces
-def table(heads: list[str], rows: list[list], left: tuple[int, ...] = (0,), attrs: list[str] | None = None, new: tuple[int, ...] = (), label: str = "") -> str:
-    """A table. Cells are text already in the shape they're shown, and may hold markup."""
+def table(heads: list[str], rows: list[list], left: tuple[int, ...] = (0,), attrs: list[str] | None = None, new: tuple[int, ...] = (), label: str = "", stack: tuple[int, ...] = ()) -> str:
+    """A table. Cells are text already in the shape they're shown, and may hold markup. With `stack`, a phone gets one
+    block for each row: those columns across the top, and every other number under its own heading."""
+    if stack:
+        return _stacked(_heads(heads, left), heads, rows, left, attrs, label, stack)
     cls = lambda i, extra="": (f' class="{" ".join(x for x in ("l" if i in left else "", extra) if x)}"' if i in left or extra else "")          # noqa: E731
     head = "".join(f'<th scope="col"{cls(i)}>{h}</th>' for i, h in enumerate(heads))
     body = "\n".join(f"<tr{' ' + attrs[n] if attrs else ''}>" + "".join(f"<td{cls(i, 'new' if i in new else '')}>{'' if c is None else c}</td>" for i, c in enumerate(row)) + "</tr>" for n, row in enumerate(rows))
     return f'<div class="scroll"><table{f" aria-label={chr(34)}{esc(label)}{chr(34)}" if label else ""}><thead><tr>{head}</tr></thead><tbody>\n{body}\n</tbody></table></div>'
+
+
+def _heads(heads: list[str], left: tuple[int, ...]) -> str:
+    return "".join(f'<th scope="col" role="columnheader" class="{"l" if i in left else "r"}">{h}</th>' for i, h in enumerate(heads))
+
+
+def _stacked(th: str, heads: list[str], rows: list[list], left: tuple[int, ...], attrs: list[str] | None, label: str, stack: tuple[int, ...]) -> str:
+    """The roles are written out because a phone's layout takes the table's own away."""
+    body = []
+    for n, row in enumerate(rows):
+        cells = "".join(f'<td role="cell" class="{"l" if i in left else "r"}{" top" if i in stack else ""}" data-head="{esc(heads[i])}">{"" if c is None else c}</td>' for i, c in enumerate(row))
+        body.append(f'<tr role="row"{" " + attrs[n] if attrs else ""}>{cells}</tr>')
+    lines = "\n".join(body)
+    return f'<div class="scroll"><table class="stack" role="table" aria-label="{esc(label)}"><thead role="rowgroup"><tr role="row">{th}</tr></thead><tbody role="rowgroup">\n{lines}\n</tbody></table></div>'
 
 
 def chart(name: str, kind: str, spec: dict) -> str:
@@ -54,6 +71,11 @@ def short_day(iso: str) -> str:
     """Dec 28, 2026, kept on one line."""
     name, rest = sitedata.day(iso).split(" ", 1)
     return f"{name[:3]} {rest}".replace(" ", "&nbsp;")
+
+
+def signed_dollars(v: float) -> str:
+    """+$18.7 million, or -$40,000 for something under a tenth of a million."""
+    return ("+" if v > 0 else "-") + (f"${abs(v) / 1e6:.1f} million" if abs(v) >= 95_000 else f"${round(abs(v), -3):,.0f}")
 
 
 def place(code: str, city: dict[str, str]) -> str:
@@ -141,7 +163,7 @@ class Blocks:
             rows.append([short_month(e["month"]), "Main" if e["status"] == "main" else "Superseded", short_day(d["saved_at"]), fmt_int(d["groups"]),
                          fmt_pct(miss["forecast"], 2) if g else f"due {short_day(d['expected_release'])}", fmt_pct(miss["fare_last_month"], 2) if g else "", fmt_pct(miss["rule_last_month_moved"], 2) if "rule_last_month_moved" in miss else "",
                          fmt_pct(g["first_release"]["ranges_held"], 0) if g else "", files])
-        return table(["Month", "Status", "Saved", "Fares", "Model's miss", "Last month's fare", "Moved by last year's change", "Ranges held", "Files"], rows, (0, 1, 2, 8), label="Every saved forecast")
+        return table(["Month", "Status", "Saved", "Fares", "Model's miss", "Last month's fare", "Moved by last year's change", "Ranges held", "Files"], rows, (0, 1, 2, 8), label="Every saved forecast", stack=(0, 1))
 
     def airline_scores(self) -> str:
         rows = [[report.NAMES[a], self.t(f"clean.airline.{a}.model"), self.t(f"clean.airline.{a}.last_month")] for a in report.NAMES if f"clean.airline.{a}.model" in self.r.entries]
@@ -163,10 +185,10 @@ class Blocks:
         for x in far.itertuples():
             k = (x.airline, x.airport_1, x.airport_2)
             rows.append([report.NAMES[x.airline], f'<a href="routes.html#{x.airport_1}-{x.airport_2}">{place(x.airport_1, self.city)} to {place(x.airport_2, self.city)}</a>', fmt_usd(x.fare), fmt_usd(x.normal_fare), fmt_signed(x.gap, 0),
-                         "new" if pd.isna(x.gap_year_ago) else fmt_signed(x.gap_year_ago, 0), f"{'+' if x.dollars_from_normal > 0 else '-'}${abs(x.dollars_from_normal) / 1e6:.1f} million"])
+                         "new" if pd.isna(x.gap_year_ago) else fmt_signed(x.gap_year_ago, 0), signed_dollars(x.dollars_from_normal)])
             attrs.append(f'data-a="{x.airline}" data-p="{int(bool(x.worth_a_look))}" data-d="{at.get(k, "")}"' + ("" if k in key(listed) else " hidden"))
         assert len(top) == len(big)
-        return table(["Airline", "Route", "Fare", "Normal", "Gap", "Gap a year earlier", "Dollars from normal"], rows, (0, 1), attrs, label="Routes worth a look")
+        return table(["Airline", "Route", "Fare", "Normal", "Gap", "Gap a year earlier", "Dollars from normal"], rows, (0, 1), attrs, label="Routes worth a look", stack=(0, 1))
 
     def airline_options(self) -> str:
         have = pd.read_csv(report.ROUTES).airline.unique()
@@ -174,7 +196,7 @@ class Blocks:
 
     # -------------------------------------------------- rivals
     def rivals_chart(self) -> str:
-        parts = (("new_entry", "A new airline started flying the route"), ("lasting_exit", "An airline stopped flying it for good"), ("spirit", "Spirit stopped flying it"))
+        parts = (("new_entry", "An airline new to the route started flying it"), ("seasonal_entry", "An airline came back for the season"), ("lasting_exit", "An airline stopped flying it for good"), ("spirit", "Spirit stopped flying it"))
         rows, shown = [], []
         for k, words in parts:
             rows.append({"label": words, "value": None})
@@ -203,19 +225,22 @@ class Blocks:
                 f'<details><summary>Show the numbers</summary>{table(["Month", "0 to 21 days", "95% interval", "22 to 90 days", "95% interval", "Routes"], rows)}</details></figure>')
 
     def spirit_table(self) -> str:
-        rows = [[n, self.t(f"rivals.raw.{w}.spirit_routes"), self.t(f"rivals.raw.{w}.other_routes"), self.t(f"rivals.spirit.{w}"), self.t(f"rivals.spirit.{w}.interval"), self.t(f"rivals.spirit_route.{w}"), self.t(f"rivals.spirit_route.{w}.interval")] for w, n in WINDOWS.items()]
-        return table(["Bought before the trip", "Other airlines, Spirit routes", "Other airlines, elsewhere", "Difference, like for like", "95% interval", "Average paid on the route, Spirit counted", "95% interval"], rows, label="Fares after Spirit stopped flying")
+        star = lambda k: "" if self.v(f"{k}.earlier.together") else "*"                                      # noqa: E731
+        rows = [[n, self.t(f"rivals.raw.{w}.spirit_routes"), self.t(f"rivals.raw.{w}.other_routes"), self.t(f"rivals.spirit.{w}") + star(f"rivals.spirit.{w}"), self.t(f"rivals.spirit.{w}.interval"), self.t(f"rivals.spirit_route.{w}") + star(f"rivals.spirit_route.{w}"), self.t(f"rivals.spirit_route.{w}.interval")] for w, n in WINDOWS.items()]
+        return (table(["Bought before the trip", "Other airlines, Spirit routes", "Other airlines, elsewhere", "Difference, like for like", "95% interval", "Average paid on the route, Spirit counted", "95% interval"], rows, label="Fares after Spirit stopped flying")
+                + '<p class="source">* These routes were already moving differently the winter before, so the number doesn\'t show an effect of Spirit leaving. The last two columns are also next to similar routes.</p>')
 
     # -------------------------------------------------- simulator, planner, methods
     def sim_table(self) -> str:
-        words = {"fixed": "One fare the whole time", "ladder": "A fare for each window", "seats": "Fares that follow the seats left"}
+        words = {"today": "Today's average fares", "fixed": "One fare the whole time", "ladder": "A fare for each window", "seats": "Fares that follow the seats left"}
         case = {"low": "Less sensitive", "middle": "Middle", "high": "More sensitive"}
         rows = [[case[c], words[k], self.t(f"sim.{c}.{k}.revenue"), self.t(f"sim.{c}.{k}.full"), self.t(f"sim.{c}.{k}.sold_out"), self.t(f"sim.{c}.{k}.range")] for c in case for k in words]
         return table(["Buyers", "How the fare is set", "Average revenue", "Seats sold", "Flights that sell out", "Middle 80% of flights"], rows, (0, 1), label="The simulated flight in three cases")
 
     def demand_table(self) -> str:
-        rows = [[n, self.t(f"demand.{w}.fuel"), self.t(f"demand.{w}.fuel.interval"), self.t(f"demand.{w}.fuel.F")] for w, n in WINDOWS.items()]
-        return table(["Bought before the trip", "Estimate", "95% interval", "Strength (needs 10)"], rows, label="The attempt to measure the response to price")
+        ways = {"fuel": "Fuel, month to month", "rivals": "Rivals' seats", "both": "Both together", "year": "Fuel, against a year earlier (added later)"}
+        rows = [[words, n, *(self.t(f"demand.{w}.{k}{x}") for x in ("", ".interval", ".F"))] for k, words in ways.items() for w, n in WINDOWS.items()]
+        return table(["What moved the fares", "Bought before the trip", "Estimate", "95% interval", "Strength (needs 10)"], rows, (0, 1), label="The attempts to measure the response to price")
 
     def planner_table(self) -> str:
         d = json.loads(report.PLANNER.read_text(encoding="utf-8"))["airlines"]
@@ -272,7 +297,19 @@ ICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width=
 
 # What the pages say in words, as something the numbers have to keep saying.
 CLAIMS = (("windows.early_over_middle", lambda v: abs(v) < 0.03, "buying 91 days or more ahead costs about the same as 22 to 90"),
-          ("windows.G4.late_over_middle", lambda v: v < 0, "Allegiant's late buyers pay less"),
+          ("late.G4.gap", lambda v: v < 0, "Allegiant's late buyers pay less"),
+          ("windows.G4.early_over_middle", lambda v: v > 0.05, "Allegiant's earliest buyers pay the most"),
+          *((f"rivals.entry.{w}.clear", lambda v: not v, "no clear change over every entry together") for w in ("late", "middle")),
+          ("rivals.entry.early.clear", bool, "fares for the earliest buyers rose over every entry together"),
+          ("rivals.seasonal_entry.early.clear", bool, "fares for the earliest buyers rose when an airline came back for the season"),
+          *((f"rivals.seasonal_exit.{w}.clear", bool, "early fares fell when an airline left for the season") for w in ("middle", "early")),
+          *((f"rivals.lasting_exit.{w}.clear", lambda v: not v, "no clear change ahead of time when an airline left for good") for w in ("middle", "early")),
+          ("rivals.spirit.late_less_early.clear", lambda v: not v, "can't tell whether late buyers were hit harder"),
+          ("rivals.spirit_route.middle.earlier.together", bool, "routes Spirit flew moved like the others before, 22 to 90 days ahead"),
+          ("clean.months.last_month.interval", lambda v: v[0] > 0, "the lead over last month's fare holds with each month as one observation"),
+          ("clean.weights.none", lambda v: v > 0.0701, "with neither weight the model loses to the moved fare"),
+          ("sim.middle.fixed_over_today", lambda v: v < 0, "one fare earns less than today's average fares"),
+          ("sim.low.fixed_over_today", lambda v: v > 0, "with less sensitive buyers even one fare beats today's"),
           ("clean.decision.last_month.interval", lambda v: v[1] < 0, "the model beat last month's fare in the test"),
           ("clean.decision.moved.interval", lambda v: v[1] < 0, "the model beat the moved fare in the test"),
           ("rivals.new_entry.late.clear", bool, "late fares clearly fell when an airline arrived"),

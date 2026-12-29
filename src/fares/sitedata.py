@@ -12,7 +12,7 @@ import pandas as pd
 
 from . import ahead as A
 from . import airports, config, grading, saved
-from .results import Results, fmt_int, fmt_pct, fmt_usd
+from .results import Results, fmt_int, fmt_pct, fmt_signed, fmt_usd
 
 ROUTES = config.ROOT / "results" / "routes.json"
 BY_MONTH = config.ROOT / "results" / "fares_by_month.json"
@@ -103,7 +103,7 @@ def register(r: Results, proof: str | None) -> None:
     r.add("current.which", graded, f"The latest one was for {month_name(month)}, and it has been graded." if graded else f"The current one is for {month_name(month)}, with the real fares expected around {day(d['expected_release'])}.", src)
     r.add("current.when", graded, "The real fares are out." if graded else f"The real fares should be out around {day(d['expected_release'])}.", src)
     for k, v in list(r.entries.items()):
-        if k.startswith(f"forecast.{e['name']}.") and k.split(".")[2] in ("groups", "routes", "all", "late", "middle", "early"):
+        if k.startswith(f"forecast.{e['name']}.") and k.split(".")[2] in ("groups", "routes", "airlines", "all", "late", "middle", "early"):
             r.add("current." + k.split(".", 2)[2], v["value"], v["text"], src, v["note"])
     for m, x in json.loads(BY_MONTH.read_text(encoding="utf-8")).items():
         for w, v in x.items():
@@ -134,22 +134,31 @@ def scores_markdown() -> str:
     return "\n".join(rows)
 
 
-def register_same_route(r: Results, fares: pd.DataFrame, names: dict[str, str]) -> None:
-    """The three windows on the same airline, route and month, weighted by the passengers who bought 91 or more days ahead."""
+def register_same_route(r: Results, fares: pd.DataFrame) -> None:
+    """The three windows on the same airline, route and month.
+
+    The answer depends on whose routes count most, so it's worked out four ways: weighted by the passengers in each
+    window, and by all of them. The page gives the lowest and the highest.
+    """
     src = "sitedata.register_same_route"
     f = fares[(fares.pax >= A.MIN_LAST) & (fares.a != fares.b)]
-    p = f.pivot(index=["month", "airline", "a", "b"], columns="win", values=["fare", "pax"]).dropna()
-    d = pd.DataFrame({WINDOWS[w]: p.fare[w].astype(float) for w in WINDOWS} | {"w": p.pax["91UP"].astype(float)}).reset_index()
-    mean = lambda q, w: float(np.average(q[w], weights=q.w))                                                  # noqa: E731
-    for w in WINDOWS.values():
-        r.add(f"windows.{w}.fare", mean(d, w), fmt_usd(mean(d, w)), src, f"same airline, route and month in all three windows, {len(d):,} of them")
-    over = lambda q, w: mean(q, w) / mean(q, "middle") - 1                                                    # noqa: E731
-    r.add("windows.late_over_middle", over(d, "late"), fmt_pct(over(d, "late"), 0), src, "how much more, bought 0 to 21 days ahead against 22 to 90")
-    months = d.groupby("month")[["late", "middle", "early", "w"]].apply(lambda q: over(q, "early"))
-    r.add("windows.early_over_middle", over(d, "early"), fmt_pct(abs(over(d, "early"))), src, "gap between 91 or more days ahead and 22 to 90, either way")
-    r.add("windows.early_over_middle.most", float(months.abs().max()), fmt_pct(months.abs().max(), 0), src, "the largest gap in any month, either way")
-    for a, q in d.groupby("airline"):
-        if a in names and len(q) >= 100:
-            for w in ("early", "late"):
-                v = over(q, w)
-                r.add(f"windows.{a}.{w}_over_middle", v, f"{'+' if v >= 0 else ''}{v * 100:.0f}%", src, f"{len(q):,} routes and months")
+    p = f.pivot(index=["month", "airline", "a", "b"], columns="win", values=["fare", "pax"]).dropna().astype(float)
+    weights = {name: p.pax[w] for w, name in WINDOWS.items()} | {"all": p.pax.sum(axis=1)}
+    code = {name: w for w, name in WINDOWS.items()}
+
+    def over(name: str, w: pd.Series, d: pd.DataFrame = p) -> float:
+        w = w.loc[d.index]
+        return float(np.average(d.fare[code[name]], weights=w) / np.average(d.fare["2290"], weights=w) - 1)
+
+    for name in WINDOWS.values():
+        v = float(np.average(p.fare[code[name]], weights=weights["all"]))
+        r.add(f"windows.{name}.fare", v, fmt_usd(v), src, f"same airline, route and month in all three windows, {len(p):,} of them, weighted by everyone who flew")
+    late, early = ({k: over(n, w) for k, w in weights.items()} for n in ("late", "early"))
+    r.add("windows.late_over_middle", late["all"], fmt_pct(late["all"], 0), src, "how much more, bought 0 to 21 days ahead against 22 to 90, weighted by everyone who flew")
+    r.add("windows.late_over_middle.least", min(late.values()), fmt_pct(min(late.values()), 0), src, "the lowest of four weightings")
+    r.add("windows.late_over_middle.most", max(late.values()), fmt_pct(max(late.values()), 0), src, "the highest of four weightings")
+    far = max(early.values(), key=abs)
+    r.add("windows.early_over_middle", far, fmt_pct(abs(far)), src, "gap between 91 or more days ahead and 22 to 90, either way. The largest of four weightings")
+    g4 = p[p.index.get_level_values("airline") == "G4"]
+    v = over("early", weights["all"], g4)
+    r.add("windows.G4.early_over_middle", v, fmt_signed(v, 0), src, f"Allegiant, bought 91 or more days ahead against 22 to 90. {len(g4):,} routes and months, weighted by everyone who flew")

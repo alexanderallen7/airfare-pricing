@@ -9,7 +9,7 @@ from fares.results import SLOT, Results, fill
 
 NUMBER = re.compile(r"[+-]?\$\d[\d,.]*|\d[\d,.]*%|\d+,\d{3}|\d+\.\d+")
 # Settings and definitions, which are not results.
-FIXED = {"index": set(), "forecasts": set(), "routes": set(), "review": set(), "rivals": {"95%"}, "simulator": {"$10", "1%", "2,000", "20,000"}, "planner": {"$5", "80%", "5%", "40%"}, "methods": {"1%"}}
+FIXED = {"index": set(), "forecasts": {"95%"}, "routes": set(), "review": {"$15", "$30"}, "rivals": {"95%"}, "simulator": {"$10", "1%", "2,000", "20,000"}, "planner": {"$5", "80%", "5%", "40%"}, "methods": {"1%"}}
 
 
 @pytest.fixture(scope="module")
@@ -77,3 +77,25 @@ def test_the_routes_file_has_nothing_built_on_a_few_tickets(built):
 def test_the_command_line_lists_every_command():
     listed = set(re.findall(r"^  ([a-z]+) ", cli.__doc__, re.M))
     assert {"update", "site", "routes", "results", "check"} <= listed
+
+
+def test_small_dollar_gaps_are_not_shown_as_zero():
+    assert [site.signed_dollars(v) for v in (18_732_000, -41_300, 94_999, 95_000)] == ["+$18.7 million", "-$41,000", "+$95,000", "+$0.1 million"]
+
+
+def test_the_review_page_and_the_registry_round_the_same_way(built):
+    r, page = Results.load(), (built / "review.html").read_text(encoding="utf-8")
+    for a in ("AA", "UA", "DL", "WN", "B6", "G4"):
+        x, y = r.entries[f"review.{a}.first.route"]["value"].split("-")
+        row = next(t for t in re.findall(r"<tr role=.*?</tr>", page) if f"#{x}-{y}" in t and f'data-a="{a}"' in t)
+        cells = re.findall(r"<td[^>]*>(.*?)</td>", row)
+        assert cells[2:5] == [r.text(f"review.{a}.first.{k}") for k in ("fare", "normal", "gap")]
+        assert cells[5].replace("new", "none") == r.text(f"review.{a}.first.year_ago")
+
+
+def test_a_number_that_failed_the_check_before_has_a_star(built):
+    r, page = Results.load(), (built / "rivals.html").read_text(encoding="utf-8")
+    for k in ("spirit", "spirit_route"):
+        for w in ("late", "middle", "early"):
+            star = "" if r.entries[f"rivals.{k}.{w}.earlier.together"]["value"] else "*"
+            assert f"<td>{r.text(f'rivals.{k}.{w}')}{star}</td>" in page

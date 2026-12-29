@@ -2,7 +2,7 @@ title: Methods, limits and downloads
 about: How the airfare forecasts and comparisons work, what they leave out, and the files behind them.
 ---
 <h1>How it works, and what to download</h1>
-<p class="short"><b>In short.</b> The fares here come from {{ tickets.kept }} real tickets the government released for [[ month_range ]]. I wrote down the rules before looking at results, and every change since is logged with whether I'd already seen a result.</p>
+<p class="short"><b>In short.</b> The fares here come from {{ tickets.kept }} real tickets the government released for [[ month_range ]]. I wrote the rules down before any analysis code, and every change since is logged with whether I'd already seen a result.</p>
 
 <h2>Downloads</h2>
 <ul>
@@ -24,7 +24,7 @@ about: How the airfare forecasts and comparisons work, what they leave out, and 
 
 <h2>The forecast</h2>
 <p>A forecast covers one airline, one route and one booking window for one month. The change from last month has two parts. One is the airline's: what its fares did a year earlier, and what two government price indexes say about the month. Those indexes come out before the tickets do. The other is the route's own, from a regression on ten inputs such as how full its flights ran at this time in past years.</p>
-<p>I picked that model on late 2025, before scoring any month of 2026. Two other methods are saved in each forecast file and get graded too.</p>
+<p>I picked that model on September to December 2025, before scoring any month of 2026. Without the two price indexes it would have missed by {{ clean.no_index.all }} over the nine test months, against {{ clean.test.all.regression }} with them. Two other methods are saved in each forecast file and get graded too.</p>
 
 <h2>How the numbers are checked</h2>
 <ul>
@@ -37,7 +37,9 @@ about: How the airfare forecasts and comparisons work, what they leave out, and 
 <h2>Limits</h2>
 <ul>
 <li>Fares are what people paid, taxes included, without bag or seat fees. That makes Allegiant, Frontier and Breeze look cheaper than a trip with bags would be.</li>
-<li>Only nonstop trips on one airline count: one-way tickets, and half of each round trip.</li>
+<li>Only nonstop trips on one airline count: one-way tickets, and half of each round trip. {{ data.connections_share }} of tickets involve a connection or a second airline, so passengers and revenue here are lower than a route's totals.</li>
+<li>Half a round trip isn't priced like a one-way ticket. The extra cost of buying late shows up in both: {{ late.kind.one_way }} for one-way tickets and {{ late.kind.round_trip }} for round trips, leaving out Allegiant.</li>
+<li>The last booking window is 21 days wide, so a jump at 14 or 7 days can't be seen.</li>
 <li>Award tickets, passes and a small group of very expensive tickets the government marks are left out.</li>
 <li>The file has no travel day, time, cabin or flight number. It can't show how a single flight's price changed.</li>
 <li>The data starts in July 2025, so the model has seen most months of the year only once.</li>
@@ -45,4 +47,4 @@ about: How the airfare forecasts and comparisons work, what they leave out, and 
 </ul>
 
 <h2>Who did related work first</h2>
-<p><a href="https://doi.org/10.2139/ssrn.7166900">Alexander Luttmann</a> used these same tickets to show how fares rise as a trip gets closer. <a href="https://dx.doi.org/10.2139/ssrn.7191701">Donna and Guler</a> studied Spirit's shutdown. The simulator's third method goes back to Gallego and van Ryzin (1994), and the closest real study of it is by <a href="https://cowles.yale.edu/sites/default/files/2022-09/d2103-r.pdf">Kevin Williams</a>. The ranges for how people respond to price come from Gillen, Morrison and Stewart, as reported by InterVISTAS for the International Air Transport Association.</p>
+<p><a href="https://doi.org/10.2139/ssrn.7166900">Alexander Luttmann</a> used these same tickets to show how fares rise as a trip gets closer. <a href="https://dx.doi.org/10.2139/ssrn.7191701">Donna and Guler</a> studied routes Spirit left before it shut down, and <a href="https://zenodo.org/records/24044514">DJ Bracken</a> has a working paper on the shutdown. The simulator's third method goes back to Gallego and van Ryzin (1994), and the closest real study of it is by <a href="https://cowles.yale.edu/sites/default/files/2022-09/d2103-r.pdf">Kevin Williams</a>. The ranges for how people respond to price come from Gillen, Morrison and Stewart, as reported by InterVISTAS for the International Air Transport Association.</p>

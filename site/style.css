@@ -61,6 +61,10 @@ details { margin: .55rem 0 0; }
 summary { cursor: pointer; color: var(--cobalt); font-size: .9375rem; width: fit-content; }
 
 .scroll { overflow-x: auto; margin: 1rem 0 1.4rem; }
+/* a shadow on the side a wide table runs off, set by page.js */
+.scroll.more-right { box-shadow: inset -.9rem 0 .8rem -.8rem rgb(16 27 51 / .35); }
+.scroll.more-left { box-shadow: inset .9rem 0 .8rem -.8rem rgb(16 27 51 / .35); }
+.scroll.more-left.more-right { box-shadow: inset .9rem 0 .8rem -.8rem rgb(16 27 51 / .35), inset -.9rem 0 .8rem -.8rem rgb(16 27 51 / .35); }
 table { border-collapse: collapse; font-size: .9844rem; font-variant-numeric: tabular-nums; min-width: min(100%, 26rem); }
 th, td { text-align: right; padding: .42rem .9rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
 th:first-child, td:first-child { padding-left: 0; }
@@ -93,6 +97,8 @@ footer { border-top: 1px solid var(--rule); margin-top: 4rem; padding: 1.4rem 0 
 footer p { margin-bottom: .5rem; max-width: 52rem; }
 code { font-size: .9em; overflow-wrap: anywhere; }
 
+.scroll + .source { margin: -.7rem 0 1.4rem; }
+.halo { paint-order: stroke; stroke: var(--paper); stroke-width: 6px; stroke-linejoin: round; }
 @media (max-width: 52rem) {
   .finding { grid-template-columns: 1fr; }
   .panels { grid-template-columns: 1fr; }
@@ -109,6 +115,15 @@ code { font-size: .9em; overflow-wrap: anywhere; }
   form.pick label, .field { width: 100%; }
   select, input[type=range] { width: 100%; }
   th, td { padding: .4rem .55rem; }
+  table.stack, .stack tbody { display: block; }
+  .stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .stack tr { display: grid; grid-template-columns: repeat(3, 1fr); gap: .3rem .8rem; border-bottom: 1px solid var(--rule); padding: .7rem 0; }
+  .stack tr[hidden] { display: none; }
+  .stack td, .stack td:first-child { border: 0; padding: 0; text-align: left; }
+  .stack td:not(.top)::before { content: attr(data-head); display: block; color: var(--quiet); font-size: .8125rem; line-height: 1.25; }
+  .stack td:empty { display: none; }
+  .stack td.top { grid-column: 1 / -1; }
+  .stack td.top:first-child { font-weight: 600; }
   .bars { grid-template-columns: 1fr; gap: .15rem; }
   .bars > div:nth-child(even) { margin-bottom: .7rem; }
 }
