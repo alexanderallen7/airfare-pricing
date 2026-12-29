@@ -1,0 +1,13 @@
+{
+ "month": 202605,
+ "number": 1,
+ "date": "2026-08-20",
+ "file": "DB1C.PUBLIC.202605.REL01.20AUG2026.zip",
+ "url": "https://ostrapeispubdownloadprod.blob.core.windows.net/ostrapeis-pub-download-prod/ond40/products/db1c_public/DB1C.PUBLIC.202605.REL01.20AUG2026.zip",
+ "zip_bytes": 1006189281,
+ "server_date": "Thu, 20 Aug 2026 15:25:44 GMT",
+ "parquet_bytes": 312388397,
+ "downloaded_bytes": 245677683,
+ "parquet_sha256": "b648ecf23493a1120ed0b5efa5cf0604f354c47fc01efe4a08698cf9d0809c9c",
+ "downloaded_at": "2026-12-29T00:02:58+00:00"
+}
