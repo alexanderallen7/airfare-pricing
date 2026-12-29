@@ -1313,8 +1313,8 @@
  "current.proof": {
   "note": "",
   "source": "sitedata.register",
-  "text": "waiting for a Bitcoin block",
-  "value": "waiting for a Bitcoin block"
+  "text": "in Bitcoin block 982,091",
+  "value": "in Bitcoin block 982,091"
  },
  "current.routes": {
   "note": "airport pairs",

@@ -10,7 +10,7 @@ About ten weeks after each month ends, the U.S. government publishes 40% of the 
 | 22 to 90 days | $215 | $226 | +5.0% |
 | 91 days or more | $233 | $236 | +1.2% |
 
-Averages use September's passengers. The [forecast](forecasts/2026-10-clean/forecast.csv) has a range for each fare, and its [record](forecasts/2026-10-clean/record.json) lists the files it was made from. The [proof](forecasts/2026-10-clean/forecast.csv.ots) is an [OpenTimestamps](https://opentimestamps.org/) file, which ties the forecast to a Bitcoin block from around the time I saved it. Right now it's waiting for a Bitcoin block. The forecast's SHA-256 is `cd869b88f31588d2ea4a8b8bf67a8c2c2d667096ce8ad98d1c737b8593a982f5`.
+Averages use September's passengers. The [forecast](forecasts/2026-10-clean/forecast.csv) has a range for each fare, and its [record](forecasts/2026-10-clean/record.json) lists the files it was made from. The [proof](forecasts/2026-10-clean/forecast.csv.ots) is an [OpenTimestamps](https://opentimestamps.org/) file, which ties the forecast to a Bitcoin block from around the time I saved it. Right now it's in Bitcoin block 982,091. The forecast's SHA-256 is `cd869b88f31588d2ea4a8b8bf67a8c2c2d667096ce8ad98d1c737b8593a982f5`.
 
 ## Every saved forecast
 
