@@ -1,41 +1,43 @@
 # Airfare forecasts
 
-About ten weeks after each month ends, the U.S. government publishes 40% of the tickets people flew on that month. I forecast the average fares in that file before it comes out, and save the forecast with its date so anyone can grade it.
+About ten weeks after each month ends, the U.S. government publishes 40% of the tickets people flew on that month. I forecast the average fares in that file before it comes out, and save the forecast with proof of its date so it can be graded.
 
-**The first forecast is for October 2026.** I saved it on December 28, 2026, and the government should publish October's tickets around January 15, 2027. It has 9,712 fares on 2,904 routes, each for one airline, one route and one booking window. I expect them to average $272 each way, up from $262 in September (+3.6%).
+**The first forecast is for October 2026.** I saved and timestamped it on December 28, 2026, and the government should publish October's tickets around January 15, 2027. It has 9,707 fares on 2,904 routes, each for one airline, one route and one booking window. I expect them to average $274 each way, up from $265 in September (+3.6%).
 
 | Bought | September | October forecast | Change |
 |---|---|---|---|
-| 0 to 21 days before the trip | $310 | $320 | +3.0% |
-| 22 to 90 days | $215 | $225 | +5.0% |
-| 91 days or more | $233 | $236 | +1.3% |
+| 0 to 21 days before the trip | $316 | $326 | +3.0% |
+| 22 to 90 days | $215 | $226 | +5.0% |
+| 91 days or more | $233 | $236 | +1.2% |
 
-Averages use September's passengers. The [forecast](forecasts/2026-10/forecast.csv) has a range for each fare, and its [record](forecasts/2026-10/record.json) lists the files it was made from. The forecast's SHA-256 is `7c6bf9cba09ff9cc87b249212e318581f31ea39f4019ab5050d6930d425cb61e`.
+Averages use September's passengers. The [forecast](forecasts/2026-10-clean/forecast.csv) has a range for each fare, and its [record](forecasts/2026-10-clean/record.json) lists the files it was made from. The [proof](forecasts/2026-10-clean/forecast.csv.ots) is an [OpenTimestamps](https://opentimestamps.org/) file, which ties the forecast to a Bitcoin block from around the time I saved it. The forecast's SHA-256 is `cd869b88f31588d2ea4a8b8bf67a8c2c2d667096ce8ad98d1c737b8593a982f5`.
+
+**There are two October forecasts, and this is the main one.** I saved the [first one](forecasts/2026-10/forecast.csv) earlier the same day. Then I found that its table of fares counted tickets that aren't fares, mostly Frontier's flight pass, which books a flight for a cent plus taxes. Those were 20% of Frontier's late tickets in September. The first forecast has Frontier's late fares at $131, and this one has them at $158. The first is marked superseded and still gets graded, on the table it was made from.
 
 ## How well it did in the test
 
-**The model beat both simple rules, by a small amount.** I forecast January to September 2026 one month at a time. Each forecast used only the tickets from earlier months and price indexes that come out before that month's tickets do. The model missed by 8.86% on average. Guessing last month's fare missed by 9.70%. In dollars that's $18.93 a ticket against $20.53.
+**The model beat both simple rules, by a small amount.** I forecast January to September 2026 one month at a time. Each forecast used only the tickets from earlier months and price indexes that come out before that month's tickets do. The model missed by 8.85% on average. Guessing last month's fare missed by 9.69%. In dollars that's $19.04 a ticket against $20.66.
 
-The harder rule takes last month's fare and moves it by what the airline's fares did at the same time a year earlier. The data starts in July 2025, so that rule only works for August and September. There it missed by 7.06%, and the model missed by 6.62%.
+The harder rule takes last month's fare and moves it by what the airline's fares did at the same time a year earlier. The data starts in July 2025, so that rule only works for August and September. There it missed by 7.01%, and the model missed by 6.59%.
 
-| 2026 | Last month's fare | Moved by last year's change | Model | Fares graded |
+| 2026 | Last month's fare | Moved by last year's change | Model | Model, first table |
 |---|---|---|---|---|
-| January | 14.19% |  | 14.10% | 10,006 |
-| February | 10.46% |  | 9.85% | 8,943 |
-| March | 12.21% |  | 10.46% | 9,382 |
-| April | 10.02% |  | 10.07% | 9,801 |
-| May | 9.82% |  | 8.84% | 9,554 |
-| June | 9.06% |  | 8.34% | 9,970 |
-| July | 6.06% |  | 5.87% | 10,775 |
-| August | 8.88% | 6.59% | 6.45% | 10,789 |
-| September | 7.53% | 7.55% | 6.79% | 9,795 |
-| All nine | 9.70% | | **8.86%** | 89,015 |
+| January | 14.15% |  | 14.04% | 14.10% |
+| February | 10.40% |  | 9.78% | 9.85% |
+| March | 12.17% |  | 10.41% | 10.46% |
+| April | 10.00% |  | 10.06% | 10.07% |
+| May | 9.82% |  | 8.84% | 8.84% |
+| June | 9.17% |  | 8.44% | 8.34% |
+| July | 6.12% |  | 5.89% | 5.87% |
+| August | 8.74% | 6.50% | 6.37% | 6.45% |
+| September | 7.53% | 7.56% | 6.81% | 6.79% |
+| All nine | 9.69% | | **8.85%** | 8.86% |
 
-These are average misses in percent, weighted by passengers. The model's lead is 0.84 points over last month's fare (95% interval 0.57 to 1.14 points) and 0.44 points over the moved fare (0.17 to 0.73 points). A perfect forecast would still miss by about 1.1%, because each published fare is an average over a sample.
+These are average misses in percent, weighted by passengers, over 89,064 fares. **The clean table came second:** I had already run the test on the first table when I made it, so its scores confirm the first ones and aren't a fresh test. The model passed on both. Its lead on the clean table is 0.84 points over last month's fare (95% interval 0.57 to 1.14 points) and 0.43 points over the moved fare (0.15 to 0.71 points). On the first table those leads were 0.84 points and 0.44 points. A perfect forecast would still miss by about 1.1%, because each published fare is an average over a sample.
 
-- **January was the worst month.** Fares dropped after the holidays, there was no earlier January to learn from, and the model called fares too high (+11.1% on average). It did worse than last month's fare in April.
+- **January was the worst month.** Fares dropped after the holidays, there was no earlier January to learn from, and the model called fares too high (+10.9% on average). It did worse than last month's fare in April.
 - **The ranges are uneven.** They're meant to hold the real fare 80% of the time. They held 83% overall, and 66% in January.
-- **Some airlines are harder.** The average miss was 6.9% at American and 19.9% at Allegiant.
+- **Some airlines are harder.** The average miss was 6.9% at American and 19.8% at Allegiant.
 - **Two of the nine months weren't a surprise.** I had seen how the simple rules did in August and September before I wrote the plan. October is the first clean test.
 
 ## What should a seat cost?
@@ -58,6 +60,16 @@ The [full table](results/routes_against_normal.csv) compares 4,538 airline route
 | Sun Country | Austin to Minneapolis | $128 | $183 | -30% | -14% |
 | United | Guam to Honolulu | $1,513 | $737 | +105% | +126% |
 
+**By dollars, the list looks different.** A [second view](results/routes_by_dollars.csv) has the 100 routes furthest from normal in dollars, and only 16 of them are on the percentage list. The top five:
+
+| Airline | Route | Fare | Normal | Gap | Dollars from normal, July to September |
+|---|---|---|---|---|---|
+| Delta | New York JFK to Los Angeles | $549 | $434 | +26% | +$16.9 million |
+| American | New York JFK to Los Angeles | $562 | $387 | +45% | +$15.1 million |
+| United | Newark to San Francisco | $519 | $442 | +17% | +$13.5 million |
+| Delta | New York JFK to San Francisco | $541 | $424 | +28% | +$11.8 million |
+| American | New York JFK to San Francisco | $562 | $377 | +49% | +$8.1 million |
+
 **A big gap doesn't mean a price is wrong.** The file doesn't show the cabin, the day or the time of a flight. A route with a lot of first class seats will look high, and a new route on an opening sale will look low. 89% of the marked routes that also flew a year earlier were on the same side of normal then, so these gaps tend to last.
 
 ### Allegiant charges late buyers less
@@ -76,11 +88,12 @@ The gap almost closes in November and December (-5% and -4%) and is widest in Au
 
 The change from last month is split in two. The first part is the airline's: what its fares did in that booking window a year earlier, and what the government's two airfare price indexes say about the month. Those indexes come out before the tickets do. The second part is the route's own, from a regression on ten inputs such as how full its flights ran at that time in past years.
 
-I picked the regression over gradient boosting and a blend of the two from its score on late 2025, before I scored any month of 2026. The blend ended up slightly ahead of it in 2026 (8.82%). I kept the regression, because switching now would be choosing after the fact. The saved forecast holds all three, so they all get graded.
+I picked the regression over gradient boosting and a blend of the two from its score on late 2025, before I scored any month of 2026. The blend ended up slightly ahead of it in 2026 (8.81%). I kept the regression, because switching now would be choosing after the fact. The saved forecast holds all three, so they all get graded.
 
 ## How the numbers are checked
 
 - I wrote the [plan](docs/plan.md) before any analysis code. It has the definitions, the rule for deciding whether the model adds anything, and a log of every change since, marked if I'd seen a result first.
+- The grading was tried on September. A forecast made from what was public before that month's tickets came out, graded by the command October will use, missed by 6.81% on the clean table and 6.79% on the first, the same as the test.
 - One test replaces everything after a forecast's cutoff with random numbers and makes sure no forecast changes. Another does that to a route's own fares and makes sure its normal fare doesn't move.
 - Every result on this page comes from [RESULTS.md](RESULTS.md), which the code writes. A test fails if they don't match.
 - The government reissues old months. For 6 months I compared an earlier release with the newest one, and even in the month that changed most, fares moved by an average of 0.06%.
@@ -89,8 +102,8 @@ I picked the regression over gradient boosting and a blend of the two from its s
 
 - These are fares people paid, taxes included, without bag or seat fees. Nothing here predicts the price of one flight.
 - Only nonstop trips on one airline count: one-way tickets, and half of each round trip. Tickets under $15 each way are left out too (6.7%), since they're probably award travel.
-- So are the 0.4% of tickets a field in the file marks, which are mostly very expensive. With them, the average fare would be $242 and not $237. After all the cuts, 64.2% of 194 million tickets are left.
-- **The October forecast counts Frontier's flight passes as fares.** Its pass books a flight for a cent plus taxes. Those were 20% of its late tickets in September and pulled that average from $159 down to $131. I found this after saving the forecast, so it stays as it is and gets graded the same way. The normal fares leave them out.
+- So are the 0.4% of tickets a field in the file marks, which are mostly very expensive. With them, the average fare on the first table would be $242 and not $237. After every cut on this list, 123,834,221 of 193,977,326 tickets are left.
+- **Near-zero fares are left out too**, meaning tickets of $15 or more each way where the airline's own part is under $1 and the rest is tax. There were 958,840: 570,143 at Frontier (its flight pass), 274,552 at Delta, 46,596 at Southwest, 23,695 at JetBlue, 22,825 at Allegiant and 10,205 at Alaska. Delta's look like companion tickets, but the file doesn't say.
 - A forecast needs 100 sampled passengers in the last month, so small routes are missing.
 - Fifteen months of data is short. The model has seen most months of the year only once.
 - The test follows today's schedule, one month at a time, and uses the price indexes as they stand now. In early 2026 the tickets came out in batches, and some index values may have been revised since.

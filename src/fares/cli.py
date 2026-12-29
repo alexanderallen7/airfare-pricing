@@ -5,6 +5,7 @@
   test                     run the month-by-month test on both tables of fares and register its numbers
   forecast MONTH RELEASE   save the forecast for MONTH (yyyymm), expected to be published on RELEASE (yyyy-mm-dd)
   grade                    grade every saved forecast whose month is out
+  stamp                    timestamp every saved forecast that has no proof, and finish the proofs that are ready
   rehearse MONTH           make MONTH's forecast from what was public before it, and grade it, without saving either
   normal                   predict every fare from similar routes, write the review list and register its numbers
   results                  write RESULTS.md and README.md from the registry
@@ -99,6 +100,17 @@ def rehearse(a) -> None:
     r.save()
 
 
+def stamps(a) -> None:
+    from . import stamp
+    for e in saved.index():
+        for name in ("forecast.csv", "record.json"):
+            path = saved.folder(e["name"]) / name
+            if not stamp.proof(path).exists():
+                print(e["name"], name, "sent to", len(stamp.stamp(path)), "servers")
+            done = stamp.upgrade(path)
+            print(e["name"], name, "in the blockchain" if done else "waiting for a block")
+
+
 def grades(a) -> None:
     done = grading.grade_all()
     r = Results.load()
@@ -121,6 +133,11 @@ def similar(a) -> None:
 
 
 def results(a) -> None:
+    r = Results.load()
+    r.drop("forecast.")
+    for e in saved.index():
+        report.register_forecast(r, e["name"])
+    r.save()
     for path, text in pages(Results.load()).items():
         config.save_text(path, text)
         print("wrote", path.name)
@@ -128,6 +145,11 @@ def results(a) -> None:
 
 def check(a) -> None:
     bad = [p.name for p in sorted(config.FORECASTS.glob("*")) if p.is_dir() and not saved.check(p.name)]
+    try:
+        from . import stamp
+        bad += [f"{p.parent.name}/{p.name}" for p in sorted(config.FORECASTS.glob("*/*.ots")) if not stamp.matches(p.with_suffix(""))]
+    except ImportError:
+        print("opentimestamps is not installed, so the proofs were not read")
     bad += [p.name for p, text in pages(Results.load()).items() if not p.exists() or p.read_text(encoding="utf-8") != text]
     if bad:
         sys.exit(f"does not match: {', '.join(bad)}")
@@ -137,7 +159,7 @@ def check(a) -> None:
 def main() -> None:
     p = argparse.ArgumentParser(prog="python -m fares", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(required=True)
-    for name, f in (("fetch", fetch), ("tables", build), ("test", test), ("forecast", forecast), ("grade", grades), ("rehearse", rehearse), ("normal", similar), ("results", results), ("check", check)):
+    for name, f in (("fetch", fetch), ("tables", build), ("test", test), ("forecast", forecast), ("grade", grades), ("stamp", stamps), ("rehearse", rehearse), ("normal", similar), ("results", results), ("check", check)):
         s = sub.add_parser(name)
         s.set_defaults(run=f)
         if name == "fetch":

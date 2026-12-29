@@ -376,7 +376,7 @@
  },
  "clean.kept": {
   "note": "tickets in the clean table",
-  "source": "report.register_passes",
+  "source": "report.register_near_zero",
   "text": "123,834,221",
   "value": 123834221
  },
@@ -2369,6 +2369,234 @@
   "text": "6.55%",
   "value": 0.06554685814301861
  },
+ "forecast.2026-10-clean.airlines": {
+  "note": "",
+  "source": "saved.write",
+  "text": "27",
+  "value": 27
+ },
+ "forecast.2026-10-clean.all.change": {
+  "note": "",
+  "source": "saved.write",
+  "text": "+3.6%",
+  "value": 0.0359
+ },
+ "forecast.2026-10-clean.all.fare": {
+  "note": "weighted by last month's passengers",
+  "source": "saved.write",
+  "text": "$274",
+  "value": 274.3
+ },
+ "forecast.2026-10-clean.all.last_month": {
+  "note": "weighted by last month's passengers",
+  "source": "saved.write",
+  "text": "$265",
+  "value": 264.8
+ },
+ "forecast.2026-10-clean.early.change": {
+  "note": "",
+  "source": "saved.write",
+  "text": "+1.2%",
+  "value": 0.0124
+ },
+ "forecast.2026-10-clean.early.fare": {
+  "note": "weighted by last month's passengers",
+  "source": "saved.write",
+  "text": "$236",
+  "value": 235.83
+ },
+ "forecast.2026-10-clean.early.last_month": {
+  "note": "weighted by last month's passengers",
+  "source": "saved.write",
+  "text": "$233",
+  "value": 232.94
+ },
+ "forecast.2026-10-clean.frontier_late": {
+  "note": "Frontier, bought 0 to 21 days ahead",
+  "source": "saved.write",
+  "text": "$158",
+  "value": 158.42810741226214
+ },
+ "forecast.2026-10-clean.groups": {
+  "note": "one airline, one route, one booking window",
+  "source": "saved.write",
+  "text": "9,707",
+  "value": 9707
+ },
+ "forecast.2026-10-clean.late.change": {
+  "note": "",
+  "source": "saved.write",
+  "text": "+3.0%",
+  "value": 0.03
+ },
+ "forecast.2026-10-clean.late.fare": {
+  "note": "weighted by last month's passengers",
+  "source": "saved.write",
+  "text": "$326",
+  "value": 325.61
+ },
+ "forecast.2026-10-clean.late.last_month": {
+  "note": "weighted by last month's passengers",
+  "source": "saved.write",
+  "text": "$316",
+  "value": 316.13
+ },
+ "forecast.2026-10-clean.method": {
+  "note": "",
+  "source": "saved.write",
+  "text": "regression",
+  "value": "regression"
+ },
+ "forecast.2026-10-clean.middle.change": {
+  "note": "",
+  "source": "saved.write",
+  "text": "+5.0%",
+  "value": 0.0497
+ },
+ "forecast.2026-10-clean.middle.fare": {
+  "note": "weighted by last month's passengers",
+  "source": "saved.write",
+  "text": "$226",
+  "value": 225.78
+ },
+ "forecast.2026-10-clean.middle.last_month": {
+  "note": "weighted by last month's passengers",
+  "source": "saved.write",
+  "text": "$215",
+  "value": 215.08
+ },
+ "forecast.2026-10-clean.routes": {
+  "note": "airport pairs",
+  "source": "saved.write",
+  "text": "2,904",
+  "value": 2904
+ },
+ "forecast.2026-10-clean.saved_at": {
+  "note": "",
+  "source": "saved.write",
+  "text": "2026-12-28T20:05:38-06:00",
+  "value": "2026-12-28T20:05:38-06:00"
+ },
+ "forecast.2026-10-clean.sha256": {
+  "note": "",
+  "source": "saved.write",
+  "text": "cd869b88f31588d2ea4a8b8bf67a8c2c2d667096ce8ad98d1c737b8593a982f5",
+  "value": "cd869b88f31588d2ea4a8b8bf67a8c2c2d667096ce8ad98d1c737b8593a982f5"
+ },
+ "forecast.2026-10.airlines": {
+  "note": "",
+  "source": "saved.write",
+  "text": "27",
+  "value": 27
+ },
+ "forecast.2026-10.all.change": {
+  "note": "",
+  "source": "saved.write",
+  "text": "+3.6%",
+  "value": 0.0359
+ },
+ "forecast.2026-10.all.fare": {
+  "note": "weighted by last month's passengers",
+  "source": "saved.write",
+  "text": "$272",
+  "value": 271.7
+ },
+ "forecast.2026-10.all.last_month": {
+  "note": "weighted by last month's passengers",
+  "source": "saved.write",
+  "text": "$262",
+  "value": 262.3
+ },
+ "forecast.2026-10.early.change": {
+  "note": "",
+  "source": "saved.write",
+  "text": "+1.3%",
+  "value": 0.0127
+ },
+ "forecast.2026-10.early.fare": {
+  "note": "weighted by last month's passengers",
+  "source": "saved.write",
+  "text": "$236",
+  "value": 235.57
+ },
+ "forecast.2026-10.early.last_month": {
+  "note": "weighted by last month's passengers",
+  "source": "saved.write",
+  "text": "$233",
+  "value": 232.62
+ },
+ "forecast.2026-10.frontier_late": {
+  "note": "Frontier, bought 0 to 21 days ahead",
+  "source": "saved.write",
+  "text": "$131",
+  "value": 131.02689953985058
+ },
+ "forecast.2026-10.groups": {
+  "note": "one airline, one route, one booking window",
+  "source": "saved.write",
+  "text": "9,712",
+  "value": 9712
+ },
+ "forecast.2026-10.late.change": {
+  "note": "",
+  "source": "saved.write",
+  "text": "+3.0%",
+  "value": 0.03
+ },
+ "forecast.2026-10.late.fare": {
+  "note": "weighted by last month's passengers",
+  "source": "saved.write",
+  "text": "$320",
+  "value": 319.69
+ },
+ "forecast.2026-10.late.last_month": {
+  "note": "weighted by last month's passengers",
+  "source": "saved.write",
+  "text": "$310",
+  "value": 310.38
+ },
+ "forecast.2026-10.method": {
+  "note": "",
+  "source": "saved.write",
+  "text": "regression",
+  "value": "regression"
+ },
+ "forecast.2026-10.middle.change": {
+  "note": "",
+  "source": "saved.write",
+  "text": "+5.0%",
+  "value": 0.0496
+ },
+ "forecast.2026-10.middle.fare": {
+  "note": "weighted by last month's passengers",
+  "source": "saved.write",
+  "text": "$225",
+  "value": 225.42
+ },
+ "forecast.2026-10.middle.last_month": {
+  "note": "weighted by last month's passengers",
+  "source": "saved.write",
+  "text": "$215",
+  "value": 214.76
+ },
+ "forecast.2026-10.routes": {
+  "note": "airport pairs",
+  "source": "saved.write",
+  "text": "2,904",
+  "value": 2904
+ },
+ "forecast.2026-10.saved_at": {
+  "note": "",
+  "source": "saved.write",
+  "text": "2026-12-28T18:29:25-06:00",
+  "value": "2026-12-28T18:29:25-06:00"
+ },
+ "forecast.2026-10.sha256": {
+  "note": "",
+  "source": "saved.write",
+  "text": "7c6bf9cba09ff9cc87b249212e318581f31ea39f4019ab5050d6930d425cb61e",
+  "value": "7c6bf9cba09ff9cc87b249212e318581f31ea39f4019ab5050d6930d425cb61e"
+ },
  "late.AA.gap": {
   "note": "late fares against middle ones on the same 11,350 routes and months",
   "source": "windows.gap",
@@ -2536,6 +2764,180 @@
   "source": "report.register_windows",
   "text": "28%",
   "value": 0.27508958323261457
+ },
+ "near_zero.AA.all": {
+  "note": "American",
+  "source": "report.register_near_zero",
+  "text": "1,226",
+  "value": 1226
+ },
+ "near_zero.AA.new": {
+  "note": "American, above nothing and under $1",
+  "source": "report.register_near_zero",
+  "text": "28",
+  "value": 28
+ },
+ "near_zero.AS.all": {
+  "note": "Alaska",
+  "source": "report.register_near_zero",
+  "text": "10,205",
+  "value": 10205
+ },
+ "near_zero.AS.new": {
+  "note": "Alaska, above nothing and under $1",
+  "source": "report.register_near_zero",
+  "text": "4,101",
+  "value": 4101
+ },
+ "near_zero.B6.all": {
+  "note": "JetBlue",
+  "source": "report.register_near_zero",
+  "text": "23,695",
+  "value": 23695
+ },
+ "near_zero.B6.new": {
+  "note": "JetBlue, above nothing and under $1",
+  "source": "report.register_near_zero",
+  "text": "467",
+  "value": 467
+ },
+ "near_zero.DL.all": {
+  "note": "Delta",
+  "source": "report.register_near_zero",
+  "text": "274,552",
+  "value": 274552
+ },
+ "near_zero.DL.last_month": {
+  "note": "Delta in 202609. Nearly all are round trips that paid every flat tax",
+  "source": "report.register_near_zero",
+  "text": "18,674",
+  "value": 18674
+ },
+ "near_zero.DL.new": {
+  "note": "Delta, above nothing and under $1",
+  "source": "report.register_near_zero",
+  "text": "2",
+  "value": 2
+ },
+ "near_zero.F9.all": {
+  "note": "Frontier",
+  "source": "report.register_near_zero",
+  "text": "570,143",
+  "value": 570143
+ },
+ "near_zero.F9.new": {
+  "note": "Frontier, above nothing and under $1",
+  "source": "report.register_near_zero",
+  "text": "569,173",
+  "value": 569173
+ },
+ "near_zero.G4.all": {
+  "note": "Allegiant",
+  "source": "report.register_near_zero",
+  "text": "22,825",
+  "value": 22825
+ },
+ "near_zero.G4.new": {
+  "note": "Allegiant, above nothing and under $1",
+  "source": "report.register_near_zero",
+  "text": "22,825",
+  "value": 22825
+ },
+ "near_zero.MX.all": {
+  "note": "Breeze",
+  "source": "report.register_near_zero",
+  "text": "437",
+  "value": 437
+ },
+ "near_zero.MX.new": {
+  "note": "Breeze, above nothing and under $1",
+  "source": "report.register_near_zero",
+  "text": "437",
+  "value": 437
+ },
+ "near_zero.NK.all": {
+  "note": "Spirit",
+  "source": "report.register_near_zero",
+  "text": "4,464",
+  "value": 4464
+ },
+ "near_zero.NK.new": {
+  "note": "Spirit, above nothing and under $1",
+  "source": "report.register_near_zero",
+  "text": "4,455",
+  "value": 4455
+ },
+ "near_zero.UA.all": {
+  "note": "United",
+  "source": "report.register_near_zero",
+  "text": "2,795",
+  "value": 2795
+ },
+ "near_zero.UA.new": {
+  "note": "United, above nothing and under $1",
+  "source": "report.register_near_zero",
+  "text": "644",
+  "value": 644
+ },
+ "near_zero.WN.all": {
+  "note": "Southwest",
+  "source": "report.register_near_zero",
+  "text": "46,596",
+  "value": 46596
+ },
+ "near_zero.WN.new": {
+  "note": "Southwest, above nothing and under $1",
+  "source": "report.register_near_zero",
+  "text": "33",
+  "value": 33
+ },
+ "near_zero.XP.all": {
+  "note": "Avelo",
+  "source": "report.register_near_zero",
+  "text": "1,626",
+  "value": 1626
+ },
+ "near_zero.XP.new": {
+  "note": "Avelo, above nothing and under $1",
+  "source": "report.register_near_zero",
+  "text": "915",
+  "value": 915
+ },
+ "near_zero.exactly_zero": {
+  "note": "the airline's own part is nothing. The first table leaves these out too",
+  "source": "report.register_near_zero",
+  "text": "355,716",
+  "value": 355716
+ },
+ "near_zero.frontier_late_fare_with": {
+  "note": "",
+  "source": "report.register_near_zero",
+  "text": "$131",
+  "value": 131.1960393747138
+ },
+ "near_zero.frontier_late_fare_without": {
+  "note": "",
+  "source": "report.register_near_zero",
+  "text": "$159",
+  "value": 158.8964963536525
+ },
+ "near_zero.frontier_late_share": {
+  "note": "of Frontier's late tickets in 202609",
+  "source": "report.register_near_zero",
+  "text": "20%",
+  "value": 0.19522945143910964
+ },
+ "near_zero.new": {
+  "note": "above nothing and under $1. Only the clean table leaves these out",
+  "source": "report.register_near_zero",
+  "text": "603,124",
+  "value": 603124
+ },
+ "near_zero.tickets": {
+  "note": "the airline's own part is under $1 each way, and the whole price is $15 or more",
+  "source": "report.register_near_zero",
+  "text": "958,840",
+  "value": 958840
  },
  "normal.2025.curve": {
   "note": "July to December 2025, used to choose",
@@ -3170,6 +3572,186 @@
   "text": "4,538",
   "value": 4538
  },
+ "review.dollars.1.airline": {
+  "note": "",
+  "source": "normal.review",
+  "text": "Delta",
+  "value": "DL"
+ },
+ "review.dollars.1.dollars": {
+  "note": "estimated, July to September 2026",
+  "source": "normal.review",
+  "text": "+$16.9 million",
+  "value": 16871322.4330426
+ },
+ "review.dollars.1.fare": {
+  "note": "",
+  "source": "normal.review",
+  "text": "$549",
+  "value": 548.5218684219492
+ },
+ "review.dollars.1.gap": {
+  "note": "",
+  "source": "normal.review",
+  "text": "+26%",
+  "value": 0.2639877365146257
+ },
+ "review.dollars.1.normal": {
+  "note": "",
+  "source": "normal.review",
+  "text": "$434",
+  "value": 433.96138473183845
+ },
+ "review.dollars.1.route": {
+  "note": "JFK and LAX",
+  "source": "normal.review",
+  "text": "New York JFK to Los Angeles",
+  "value": "JFK-LAX"
+ },
+ "review.dollars.2.airline": {
+  "note": "",
+  "source": "normal.review",
+  "text": "American",
+  "value": "AA"
+ },
+ "review.dollars.2.dollars": {
+  "note": "estimated, July to September 2026",
+  "source": "normal.review",
+  "text": "+$15.1 million",
+  "value": 15075668.908625595
+ },
+ "review.dollars.2.fare": {
+  "note": "",
+  "source": "normal.review",
+  "text": "$562",
+  "value": 562.1955461256799
+ },
+ "review.dollars.2.gap": {
+  "note": "",
+  "source": "normal.review",
+  "text": "+45%",
+  "value": 0.4529733401947642
+ },
+ "review.dollars.2.normal": {
+  "note": "",
+  "source": "normal.review",
+  "text": "$387",
+  "value": 386.92764042753896
+ },
+ "review.dollars.2.route": {
+  "note": "JFK and LAX",
+  "source": "normal.review",
+  "text": "New York JFK to Los Angeles",
+  "value": "JFK-LAX"
+ },
+ "review.dollars.3.airline": {
+  "note": "",
+  "source": "normal.review",
+  "text": "United",
+  "value": "UA"
+ },
+ "review.dollars.3.dollars": {
+  "note": "estimated, July to September 2026",
+  "source": "normal.review",
+  "text": "+$13.5 million",
+  "value": 13475144.517521346
+ },
+ "review.dollars.3.fare": {
+  "note": "",
+  "source": "normal.review",
+  "text": "$519",
+  "value": 518.8189687991298
+ },
+ "review.dollars.3.gap": {
+  "note": "",
+  "source": "normal.review",
+  "text": "+17%",
+  "value": 0.17252495001837476
+ },
+ "review.dollars.3.normal": {
+  "note": "",
+  "source": "normal.review",
+  "text": "$442",
+  "value": 442.48010994648723
+ },
+ "review.dollars.3.route": {
+  "note": "EWR and SFO",
+  "source": "normal.review",
+  "text": "Newark to San Francisco",
+  "value": "EWR-SFO"
+ },
+ "review.dollars.4.airline": {
+  "note": "",
+  "source": "normal.review",
+  "text": "Delta",
+  "value": "DL"
+ },
+ "review.dollars.4.dollars": {
+  "note": "estimated, July to September 2026",
+  "source": "normal.review",
+  "text": "+$11.8 million",
+  "value": 11784790.626063198
+ },
+ "review.dollars.4.fare": {
+  "note": "",
+  "source": "normal.review",
+  "text": "$541",
+  "value": 540.5594116918851
+ },
+ "review.dollars.4.gap": {
+  "note": "",
+  "source": "normal.review",
+  "text": "+28%",
+  "value": 0.27538326830614124
+ },
+ "review.dollars.4.normal": {
+  "note": "",
+  "source": "normal.review",
+  "text": "$424",
+  "value": 423.8407584018344
+ },
+ "review.dollars.4.route": {
+  "note": "JFK and SFO",
+  "source": "normal.review",
+  "text": "New York JFK to San Francisco",
+  "value": "JFK-SFO"
+ },
+ "review.dollars.5.airline": {
+  "note": "",
+  "source": "normal.review",
+  "text": "American",
+  "value": "AA"
+ },
+ "review.dollars.5.dollars": {
+  "note": "estimated, July to September 2026",
+  "source": "normal.review",
+  "text": "+$8.1 million",
+  "value": 8134671.297232982
+ },
+ "review.dollars.5.fare": {
+  "note": "",
+  "source": "normal.review",
+  "text": "$562",
+  "value": 562.4128567770563
+ },
+ "review.dollars.5.gap": {
+  "note": "",
+  "source": "normal.review",
+  "text": "+49%",
+  "value": 0.4907814141200326
+ },
+ "review.dollars.5.normal": {
+  "note": "",
+  "source": "normal.review",
+  "text": "$377",
+  "value": 377.26044304693266
+ },
+ "review.dollars.5.route": {
+  "note": "JFK and SFO",
+  "source": "normal.review",
+  "text": "New York JFK to San Francisco",
+  "value": "JFK-SFO"
+ },
  "review.listed": {
   "note": "",
   "source": "normal.review",
@@ -3187,5 +3769,17 @@
   "source": "report.register_normal",
   "text": "89%",
   "value": 0.8932038834951457
+ },
+ "review.top_dollars": {
+  "note": "routes furthest from normal in dollars, over every airline",
+  "source": "report.register_normal",
+  "text": "100",
+  "value": 100
+ },
+ "review.top_dollars_marked": {
+  "note": "of those, also on the percentage list",
+  "source": "report.register_normal",
+  "text": "16",
+  "value": 16
  }
 }

@@ -1,41 +1,43 @@
 # Airfare forecasts
 
-About ten weeks after each month ends, the U.S. government publishes 40% of the tickets people flew on that month. I forecast the average fares in that file before it comes out, and save the forecast with its date so anyone can grade it.
+About ten weeks after each month ends, the U.S. government publishes 40% of the tickets people flew on that month. I forecast the average fares in that file before it comes out, and save the forecast with proof of its date so it can be graded.
 
-**The first forecast is for October 2026.** I saved it on December 28, 2026, and the government should publish October's tickets around January 15, 2027. It has {{ forecast.202610.groups }} fares on {{ forecast.202610.routes }} routes, each for one airline, one route and one booking window. I expect them to average {{ forecast.202610.all.fare }} each way, up from {{ forecast.202610.all.last_month }} in September ({{ forecast.202610.all.change }}).
+**The first forecast is for October 2026.** I saved and timestamped it on December 28, 2026, and the government should publish October's tickets around January 15, 2027. It has {{ forecast.2026-10-clean.groups }} fares on {{ forecast.2026-10-clean.routes }} routes, each for one airline, one route and one booking window. I expect them to average {{ forecast.2026-10-clean.all.fare }} each way, up from {{ forecast.2026-10-clean.all.last_month }} in September ({{ forecast.2026-10-clean.all.change }}).
 
 | Bought | September | October forecast | Change |
 |---|---|---|---|
-| 0 to 21 days before the trip | {{ forecast.202610.late.last_month }} | {{ forecast.202610.late.fare }} | {{ forecast.202610.late.change }} |
-| 22 to 90 days | {{ forecast.202610.middle.last_month }} | {{ forecast.202610.middle.fare }} | {{ forecast.202610.middle.change }} |
-| 91 days or more | {{ forecast.202610.early.last_month }} | {{ forecast.202610.early.fare }} | {{ forecast.202610.early.change }} |
+| 0 to 21 days before the trip | {{ forecast.2026-10-clean.late.last_month }} | {{ forecast.2026-10-clean.late.fare }} | {{ forecast.2026-10-clean.late.change }} |
+| 22 to 90 days | {{ forecast.2026-10-clean.middle.last_month }} | {{ forecast.2026-10-clean.middle.fare }} | {{ forecast.2026-10-clean.middle.change }} |
+| 91 days or more | {{ forecast.2026-10-clean.early.last_month }} | {{ forecast.2026-10-clean.early.fare }} | {{ forecast.2026-10-clean.early.change }} |
 
-Averages use September's passengers. The [forecast](forecasts/2026-10/forecast.csv) has a range for each fare, and its [record](forecasts/2026-10/record.json) lists the files it was made from. The forecast's SHA-256 is `{{ forecast.202610.sha256 }}`.
+Averages use September's passengers. The [forecast](forecasts/2026-10-clean/forecast.csv) has a range for each fare, and its [record](forecasts/2026-10-clean/record.json) lists the files it was made from. The [proof](forecasts/2026-10-clean/forecast.csv.ots) is an [OpenTimestamps](https://opentimestamps.org/) file, which ties the forecast to a Bitcoin block from around the time I saved it. The forecast's SHA-256 is `{{ forecast.2026-10-clean.sha256 }}`.
+
+**There are two October forecasts, and this is the main one.** I saved the [first one](forecasts/2026-10/forecast.csv) earlier the same day. Then I found that its table of fares counted tickets that aren't fares, mostly Frontier's flight pass, which books a flight for a cent plus taxes. Those were {{ near_zero.frontier_late_share }} of Frontier's late tickets in September. The first forecast has Frontier's late fares at {{ forecast.2026-10.frontier_late }}, and this one has them at {{ forecast.2026-10-clean.frontier_late }}. The first is marked superseded and still gets graded, on the table it was made from.
 
 ## How well it did in the test
 
-**The model beat both simple rules, by a small amount.** I forecast January to September 2026 one month at a time. Each forecast used only the tickets from earlier months and price indexes that come out before that month's tickets do. The model missed by {{ test.all.regression }} on average. Guessing last month's fare missed by {{ test.all.last_month }}. In dollars that's {{ scores.regression.dollars }} a ticket against {{ scores.last_month.dollars }}.
+**The model beat both simple rules, by a small amount.** I forecast January to September 2026 one month at a time. Each forecast used only the tickets from earlier months and price indexes that come out before that month's tickets do. The model missed by {{ clean.test.all.regression }} on average. Guessing last month's fare missed by {{ clean.test.all.last_month }}. In dollars that's {{ clean.scores.regression.dollars }} a ticket against {{ clean.scores.last_month.dollars }}.
 
-The harder rule takes last month's fare and moves it by what the airline's fares did at the same time a year earlier. The data starts in July 2025, so that rule only works for August and September. There it missed by {{ test.second.moved }}, and the model missed by {{ test.second.regression }}.
+The harder rule takes last month's fare and moves it by what the airline's fares did at the same time a year earlier. The data starts in July 2025, so that rule only works for August and September. There it missed by {{ clean.test.second.moved }}, and the model missed by {{ clean.test.second.regression }}.
 
-| 2026 | Last month's fare | Moved by last year's change | Model | Fares graded |
+| 2026 | Last month's fare | Moved by last year's change | Model | Model, first table |
 |---|---|---|---|---|
-| January | {{ test.202601.last_month }} |  | {{ test.202601.regression }} | {{ test.202601.groups }} |
-| February | {{ test.202602.last_month }} |  | {{ test.202602.regression }} | {{ test.202602.groups }} |
-| March | {{ test.202603.last_month }} |  | {{ test.202603.regression }} | {{ test.202603.groups }} |
-| April | {{ test.202604.last_month }} |  | {{ test.202604.regression }} | {{ test.202604.groups }} |
-| May | {{ test.202605.last_month }} |  | {{ test.202605.regression }} | {{ test.202605.groups }} |
-| June | {{ test.202606.last_month }} |  | {{ test.202606.regression }} | {{ test.202606.groups }} |
-| July | {{ test.202607.last_month }} |  | {{ test.202607.regression }} | {{ test.202607.groups }} |
-| August | {{ test.202608.last_month }} | {{ test.202608.moved }} | {{ test.202608.regression }} | {{ test.202608.groups }} |
-| September | {{ test.202609.last_month }} | {{ test.202609.moved }} | {{ test.202609.regression }} | {{ test.202609.groups }} |
-| All nine | {{ test.all.last_month }} | | **{{ test.all.regression }}** | {{ test.all.groups }} |
+| January | {{ clean.test.202601.last_month }} |  | {{ clean.test.202601.regression }} | {{ first.test.202601.regression }} |
+| February | {{ clean.test.202602.last_month }} |  | {{ clean.test.202602.regression }} | {{ first.test.202602.regression }} |
+| March | {{ clean.test.202603.last_month }} |  | {{ clean.test.202603.regression }} | {{ first.test.202603.regression }} |
+| April | {{ clean.test.202604.last_month }} |  | {{ clean.test.202604.regression }} | {{ first.test.202604.regression }} |
+| May | {{ clean.test.202605.last_month }} |  | {{ clean.test.202605.regression }} | {{ first.test.202605.regression }} |
+| June | {{ clean.test.202606.last_month }} |  | {{ clean.test.202606.regression }} | {{ first.test.202606.regression }} |
+| July | {{ clean.test.202607.last_month }} |  | {{ clean.test.202607.regression }} | {{ first.test.202607.regression }} |
+| August | {{ clean.test.202608.last_month }} | {{ clean.test.202608.moved }} | {{ clean.test.202608.regression }} | {{ first.test.202608.regression }} |
+| September | {{ clean.test.202609.last_month }} | {{ clean.test.202609.moved }} | {{ clean.test.202609.regression }} | {{ first.test.202609.regression }} |
+| All nine | {{ clean.test.all.last_month }} | | **{{ clean.test.all.regression }}** | {{ first.test.all.regression }} |
 
-These are average misses in percent, weighted by passengers. The model's lead is {{ decision.last_month.gap }} over last month's fare (95% interval {{ decision.last_month.interval }}) and {{ decision.moved.gap }} over the moved fare ({{ decision.moved.interval }}). A perfect forecast would still miss by about {{ scores.unavoidable }}, because each published fare is an average over a sample.
+These are average misses in percent, weighted by passengers, over {{ clean.test.all.groups }} fares. **The clean table came second:** I had already run the test on the first table when I made it, so its scores confirm the first ones and aren't a fresh test. The model passed on both. Its lead on the clean table is {{ clean.decision.last_month.gap }} over last month's fare (95% interval {{ clean.decision.last_month.interval }}) and {{ clean.decision.moved.gap }} over the moved fare ({{ clean.decision.moved.interval }}). On the first table those leads were {{ first.decision.last_month.gap }} and {{ first.decision.moved.gap }}. A perfect forecast would still miss by about {{ clean.scores.unavoidable }}, because each published fare is an average over a sample.
 
-- **January was the worst month.** Fares dropped after the holidays, there was no earlier January to learn from, and the model called fares too high ({{ test.202601.signed }} on average). It did worse than last month's fare in April.
-- **The ranges are uneven.** They're meant to hold the real fare 80% of the time. They held {{ ranges.held }} overall, and {{ ranges.202601 }} in January.
-- **Some airlines are harder.** The average miss was {{ airline.AA.model }} at American and {{ airline.G4.model }} at Allegiant.
+- **January was the worst month.** Fares dropped after the holidays, there was no earlier January to learn from, and the model called fares too high ({{ clean.test.202601.signed }} on average). It did worse than last month's fare in April.
+- **The ranges are uneven.** They're meant to hold the real fare 80% of the time. They held {{ clean.ranges.held }} overall, and {{ clean.ranges.202601 }} in January.
+- **Some airlines are harder.** The average miss was {{ clean.airline.AA.model }} at American and {{ clean.airline.G4.model }} at Allegiant.
 - **Two of the nine months weren't a surprise.** I had seen how the simple rules did in August and September before I wrote the plan. October is the first clean test.
 
 ## What should a seat cost?
@@ -58,6 +60,16 @@ The [full table](results/routes_against_normal.csv) compares {{ review.compared 
 | Sun Country | {{ review.SY.first.route }} | {{ review.SY.first.fare }} | {{ review.SY.first.normal }} | {{ review.SY.first.gap }} | {{ review.SY.first.year_ago }} |
 | United | {{ review.UA.first.route }} | {{ review.UA.first.fare }} | {{ review.UA.first.normal }} | {{ review.UA.first.gap }} | {{ review.UA.first.year_ago }} |
 
+**By dollars, the list looks different.** A [second view](results/routes_by_dollars.csv) has the {{ review.top_dollars }} routes furthest from normal in dollars, and only {{ review.top_dollars_marked }} of them are on the percentage list. The top five:
+
+| Airline | Route | Fare | Normal | Gap | Dollars from normal, July to September |
+|---|---|---|---|---|---|
+| {{ review.dollars.1.airline }} | {{ review.dollars.1.route }} | {{ review.dollars.1.fare }} | {{ review.dollars.1.normal }} | {{ review.dollars.1.gap }} | {{ review.dollars.1.dollars }} |
+| {{ review.dollars.2.airline }} | {{ review.dollars.2.route }} | {{ review.dollars.2.fare }} | {{ review.dollars.2.normal }} | {{ review.dollars.2.gap }} | {{ review.dollars.2.dollars }} |
+| {{ review.dollars.3.airline }} | {{ review.dollars.3.route }} | {{ review.dollars.3.fare }} | {{ review.dollars.3.normal }} | {{ review.dollars.3.gap }} | {{ review.dollars.3.dollars }} |
+| {{ review.dollars.4.airline }} | {{ review.dollars.4.route }} | {{ review.dollars.4.fare }} | {{ review.dollars.4.normal }} | {{ review.dollars.4.gap }} | {{ review.dollars.4.dollars }} |
+| {{ review.dollars.5.airline }} | {{ review.dollars.5.route }} | {{ review.dollars.5.fare }} | {{ review.dollars.5.normal }} | {{ review.dollars.5.gap }} | {{ review.dollars.5.dollars }} |
+
 **A big gap doesn't mean a price is wrong.** The file doesn't show the cabin, the day or the time of a flight. A route with a lot of first class seats will look high, and a new route on an opening sale will look low. {{ review.same_side }} of the marked routes that also flew a year earlier were on the same side of normal then, so these gaps tend to last.
 
 ### Allegiant charges late buyers less
@@ -76,11 +88,12 @@ The gap almost closes in November and December ({{ allegiant.202511.gap }} and {
 
 The change from last month is split in two. The first part is the airline's: what its fares did in that booking window a year earlier, and what the government's two airfare price indexes say about the month. Those indexes come out before the tickets do. The second part is the route's own, from a regression on ten inputs such as how full its flights ran at that time in past years.
 
-I picked the regression over gradient boosting and a blend of the two from its score on late 2025, before I scored any month of 2026. The blend ended up slightly ahead of it in 2026 ({{ test.all.blend }}). I kept the regression, because switching now would be choosing after the fact. The saved forecast holds all three, so they all get graded.
+I picked the regression over gradient boosting and a blend of the two from its score on late 2025, before I scored any month of 2026. The blend ended up slightly ahead of it in 2026 ({{ clean.test.all.blend }}). I kept the regression, because switching now would be choosing after the fact. The saved forecast holds all three, so they all get graded.
 
 ## How the numbers are checked
 
 - I wrote the [plan](docs/plan.md) before any analysis code. It has the definitions, the rule for deciding whether the model adds anything, and a log of every change since, marked if I'd seen a result first.
+- The grading was tried on September. A forecast made from what was public before that month's tickets came out, graded by the command October will use, missed by {{ rehearsal.202609.clean.model }} on the clean table and {{ rehearsal.202609.first.model }} on the first, the same as the test.
 - One test replaces everything after a forecast's cutoff with random numbers and makes sure no forecast changes. Another does that to a route's own fares and makes sure its normal fare doesn't move.
 - Every result on this page comes from [RESULTS.md](RESULTS.md), which the code writes. A test fails if they don't match.
 - The government reissues old months. For {{ reissues.months }} months I compared an earlier release with the newest one, and even in the month that changed most, fares moved by an average of {{ reissues.largest }}.
@@ -89,8 +102,8 @@ I picked the regression over gradient boosting and a blend of the two from its s
 
 - These are fares people paid, taxes included, without bag or seat fees. Nothing here predicts the price of one flight.
 - Only nonstop trips on one airline count: one-way tickets, and half of each round trip. Tickets under $15 each way are left out too ({{ data.awards_share }}), since they're probably award travel.
-- So are the {{ data.marked_share }} of tickets a field in the file marks, which are mostly very expensive. With them, the average fare would be {{ data.fare_with_marked }} and not {{ data.fare }}. After all the cuts, {{ data.kept_share }} of {{ data.tickets_millions }} tickets are left.
-- **The October forecast counts Frontier's flight passes as fares.** Its pass books a flight for a cent plus taxes. Those were {{ passes.frontier_late_share }} of its late tickets in September and pulled that average from {{ passes.frontier_late_fare_without }} down to {{ passes.frontier_late_fare_with }}. I found this after saving the forecast, so it stays as it is and gets graded the same way. The normal fares leave them out.
+- So are the {{ data.marked_share }} of tickets a field in the file marks, which are mostly very expensive. With them, the average fare on the first table would be {{ data.fare_with_marked }} and not {{ data.fare }}. After every cut on this list, {{ clean.kept }} of {{ data.tickets }} tickets are left.
+- **Near-zero fares are left out too**, meaning tickets of $15 or more each way where the airline's own part is under $1 and the rest is tax. There were {{ near_zero.tickets }}: {{ near_zero.F9.all }} at Frontier (its flight pass), {{ near_zero.DL.all }} at Delta, {{ near_zero.WN.all }} at Southwest, {{ near_zero.B6.all }} at JetBlue, {{ near_zero.G4.all }} at Allegiant and {{ near_zero.AS.all }} at Alaska. Delta's look like companion tickets, but the file doesn't say.
 - A forecast needs 100 sampled passengers in the last month, so small routes are missing.
 - Fifteen months of data is short. The model has seen most months of the year only once.
 - The test follows today's schedule, one month at a time, and uses the price indexes as they stand now. In early 2026 the tickets came out in batches, and some index values may have been revised since.

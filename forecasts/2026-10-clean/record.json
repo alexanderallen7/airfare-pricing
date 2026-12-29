@@ -1,0 +1,122 @@
+{
+ "month": 202610,
+ "table": "clean",
+ "saved_at": "2026-12-28T20:05:38-06:00",
+ "expected_release": "2027-01-15",
+ "method": "regression",
+ "sha256": "cd869b88f31588d2ea4a8b8bf67a8c2c2d667096ce8ad98d1c737b8593a982f5",
+ "groups": 9707,
+ "summary": {
+  "all": {
+   "groups": 9707,
+   "fare_last_month": 264.8,
+   "forecast": 274.3,
+   "change": 0.0359
+  },
+  "0-21 days": {
+   "groups": 3944,
+   "fare_last_month": 316.13,
+   "forecast": 325.61,
+   "change": 0.03
+  },
+  "22-90 days": {
+   "groups": 3856,
+   "fare_last_month": 215.08,
+   "forecast": 225.78,
+   "change": 0.0497
+  },
+  "91+ days": {
+   "groups": 1907,
+   "fare_last_month": 232.94,
+   "forecast": 235.83,
+   "change": 0.0124
+  }
+ },
+ "test_scores": {
+  "months": [
+   202601,
+   202609
+  ],
+  "miss": {
+   "last_month": 0.0969,
+   "regression": 0.0885
+  },
+  "miss_august_september": {
+   "last_month": 0.0815,
+   "moved": 0.0701,
+   "regression": 0.0659
+  },
+  "beat_both_simple_rules": true,
+  "ranges_held": 0.825
+ },
+ "made_from": {
+  "tickets": [
+   {
+    "file": "DB1C.PUBLIC.202507.REL15.26AUG2026.zip",
+    "parquet_sha256": "38be7bea1a388809e1b42c13ec509666a39c99f08c737297d772cd0854deb470"
+   },
+   {
+    "file": "DB1C.PUBLIC.202508.REL16.27AUG2026.zip",
+    "parquet_sha256": "d0597db37cd9af036d466b44254458720719a71a4bf8d8a4a611ac41404ab3dc"
+   },
+   {
+    "file": "DB1C.PUBLIC.202509.REL17.28AUG2026.zip",
+    "parquet_sha256": "e39e3e30d6f15fad4962107334d2ba1d901f3eac73c16e1543f998486abbb239"
+   },
+   {
+    "file": "DB1C.PUBLIC.202510.REL05.02SEP2026.zip",
+    "parquet_sha256": "82bea6c5013567dc740d8405219f4216217844cabf0fb838014cf5fbefa63f1b"
+   },
+   {
+    "file": "DB1C.PUBLIC.202511.REL15.02SEP2026.zip",
+    "parquet_sha256": "4cee05a99074eb2e40183acd15b2430096b47b5bad2e47f0ddf069856baf228b"
+   },
+   {
+    "file": "DB1C.PUBLIC.202512.REL10.03SEP2026.zip",
+    "parquet_sha256": "da87c399c8c7dc54c408b61c9c2e9d5b31cb2358c4652b561856b59297384049"
+   },
+   {
+    "file": "DB1C.PUBLIC.202601.REL02.02JUN2026.zip",
+    "parquet_sha256": "5d90672ef6e0a9bdea0b7bb0990d7b85c737246935733d7aa1df61fca0e8416d"
+   },
+   {
+    "file": "DB1C.PUBLIC.202602.REL12.26OCT2026.zip",
+    "parquet_sha256": "58cefa1816f558f492ea6805fd731c47a5952d07872853599f0658dac49b9fe3"
+   },
+   {
+    "file": "DB1C.PUBLIC.202603.REL02.02JUL2026.zip",
+    "parquet_sha256": "72696b12111343af9313020439881765ed4f6ad5416c56f61a7e33e0842993cd"
+   },
+   {
+    "file": "DB1C.PUBLIC.202604.REL01.15JUL2026.zip",
+    "parquet_sha256": "7e5cd4875878d309d8ce66f890bfabb8d9610fe812b03f166c3ff8ae2c2f16a6"
+   },
+   {
+    "file": "DB1C.PUBLIC.202605.REL01.20AUG2026.zip",
+    "parquet_sha256": "b648ecf23493a1120ed0b5efa5cf0604f354c47fc01efe4a08698cf9d0809c9c"
+   },
+   {
+    "file": "DB1C.PUBLIC.202606.REL01.15SEP2026.zip",
+    "parquet_sha256": "33c4a67dc6d3f012d2fa2f30dc23c593bf84afe7cac122209e6595d23c7c5976"
+   },
+   {
+    "file": "DB1C.PUBLIC.202607.REL01.15OCT2026.zip",
+    "parquet_sha256": "8278f8b4ad05551b728a5a1a18d18285686e24470519f71828086b5ab7eab5c0"
+   },
+   {
+    "file": "DB1C.PUBLIC.202608.REL02.17NOV2026.zip",
+    "parquet_sha256": "f27671c79ebcc260369395cd43b1411b048b88be9f289605f7b18a1aef6e773a"
+   },
+   {
+    "file": "DB1C.PUBLIC.202609.REL01.15DEC2026.zip",
+    "parquet_sha256": "e21a8d14fce8b45615153ca0bc5c5f01ab38385d9cf28f74c63992d64bad2860"
+   }
+  ],
+  "t100_through": 202609,
+  "t100_sha256": "7cb53f225b13ff8d3dcdec9437f5a0946a731c48d7789abf66d5af4b6329bd4d",
+  "index_and_fuel_through": 202611,
+  "index_file_sha256": "54a807a5f222924dc915bbfbc94b94fdef6d72fde9212e4d0782a0e49e1732f7",
+  "code_commit": "fcbf74c91853d83bd76739d28c50f002aa15844c"
+ },
+ "graded_against": "the first release of this month's tickets, on groups with at least 50 passengers in it, in the same table the forecast was made from"
+}

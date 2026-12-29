@@ -3,3 +3,4 @@
 *.parquet binary
 *.png binary
 *.xlsx binary
+*.ots binary
