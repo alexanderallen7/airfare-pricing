@@ -2,7 +2,7 @@
 
 About ten weeks after each month ends, the U.S. government publishes 40% of the tickets people flew on that month. I forecast the average fares in that file before it comes out, and save the forecast with proof of its date so it can be graded.
 
-**The first forecast is for October 2026.** I saved and timestamped it on December 28, 2026, and the government should publish October's tickets around January 15, 2027. It has 9,707 fares on 2,904 routes, each for one airline, one route and one booking window. I expect them to average $274 each way, up from $265 in September (+3.6%).
+**The current forecast is for October 2026.** I saved and timestamped it on December 28, 2026, before the government published that month's tickets. The real fares should be out around January 15, 2027. It has 9,707 fares on 2,904 routes, each for one airline, one route and one booking window. Together they average $274 each way, against $265 in September (+3.6%).
 
 | Bought | September | October forecast | Change |
 |---|---|---|---|
@@ -10,9 +10,18 @@ About ten weeks after each month ends, the U.S. government publishes 40% of the 
 | 22 to 90 days | $215 | $226 | +5.0% |
 | 91 days or more | $233 | $236 | +1.2% |
 
-Averages use September's passengers. The [forecast](forecasts/2026-10-clean/forecast.csv) has a range for each fare, and its [record](forecasts/2026-10-clean/record.json) lists the files it was made from. The [proof](forecasts/2026-10-clean/forecast.csv.ots) is an [OpenTimestamps](https://opentimestamps.org/) file, which ties the forecast to a Bitcoin block from around the time I saved it. The forecast's SHA-256 is `cd869b88f31588d2ea4a8b8bf67a8c2c2d667096ce8ad98d1c737b8593a982f5`.
+Averages use September's passengers. The [forecast](forecasts/2026-10-clean/forecast.csv) has a range for each fare, and its [record](forecasts/2026-10-clean/record.json) lists the files it was made from. The [proof](forecasts/2026-10-clean/forecast.csv.ots) is an [OpenTimestamps](https://opentimestamps.org/) file, which ties the forecast to a Bitcoin block from around the time I saved it. Right now it's waiting for a Bitcoin block. The forecast's SHA-256 is `cd869b88f31588d2ea4a8b8bf67a8c2c2d667096ce8ad98d1c737b8593a982f5`.
 
-**There are two October forecasts, and this is the main one.** I saved the [first one](forecasts/2026-10/forecast.csv) earlier the same day. Then I found that its table of fares counted tickets that aren't fares, mostly Frontier's flight pass, which books a flight for a cent plus taxes. Those were 20% of Frontier's late tickets in September. The first forecast has Frontier's late fares at $131, and this one has them at $158. The first is marked superseded and still gets graded, on the table it was made from.
+## Every saved forecast
+
+| Forecast | Saved | Model | Last month's fare | Moved by last year's change | Ranges held |
+|---|---|---|---|---|---|
+| October 2026 (superseded) | December 28, 2026 | due January 15, 2027 | | | |
+| October 2026 | December 28, 2026 | due January 15, 2027 | | | |
+
+Those are average misses, so lower is better. No saved forecast has been graded yet. The first grade comes when October 2026's tickets are out. A saved forecast is never changed, and a test fails if one is.
+
+**October 2026 has two forecasts, and the second is the main one.** I saved the [first one](forecasts/2026-10/forecast.csv) earlier the same day. Then I found that its table of fares counted tickets that aren't fares, mostly Frontier's flight pass, which books a flight for a cent plus taxes. Those were 20% of Frontier's late tickets in September. The first forecast has Frontier's late fares at $131, and the [main one](forecasts/2026-10-clean/forecast.csv) has them at $158. The first is marked superseded and still gets graded, on the table it was made from.
 
 ## How well it did in the test
 
@@ -35,10 +44,10 @@ The harder rule takes last month's fare and moves it by what the airline's fares
 
 These are average misses in percent, weighted by passengers, over 89,064 fares. **The clean table came second:** I had already run the test on the first table when I made it, so its scores confirm the first ones and aren't a fresh test. The model passed on both. Its lead on the clean table is 0.84 points over last month's fare (95% interval 0.57 to 1.14 points) and 0.43 points over the moved fare (0.15 to 0.71 points). On the first table those leads were 0.84 points and 0.44 points. A perfect forecast would still miss by about 1.1%, because each published fare is an average over a sample.
 
-- **January was the worst month.** Fares dropped after the holidays, there was no earlier January to learn from, and the model called fares too high (+10.9% on average). It did worse than last month's fare in April.
+- **January was the worst month.** Fares dropped after the holidays, there was no earlier January to learn from, and the model called fares 10.9% too high on average. It did slightly worse than last month's fare in April.
 - **The ranges are uneven.** They're meant to hold the real fare 80% of the time. They held 83% overall, and 66% in January.
 - **Some airlines are harder.** The average miss was 6.9% at American and 19.8% at Allegiant.
-- **Two of the nine months weren't a surprise.** I had seen how the simple rules did in August and September before I wrote the plan. October is the first clean test.
+- **Two of the nine months weren't a surprise.** I had seen how the simple rules did in August and September before I wrote the plan. October 2026 is the first clean test.
 
 ## What should a seat cost?
 
@@ -84,6 +93,30 @@ It looks real. I checked the ways it could be a quirk of the data:
 
 The gap almost closes in November and December (-5% and -4%) and is widest in August (-39%). I can't say why Allegiant prices this way. It isn't just a discount on empty planes, since the gap is wider on routes that fly fuller, though cheap late seats may be what fills them. Early buyers may also be picking the busiest days, and the file has no day of travel to check that with.
 
+## When a rival comes or goes
+
+**When a new airline joined a route, the others got cheaper.** On 71 routes, the other airlines' fares fell 4.5% for people buying in the last 21 days (95% interval -7.0% to -2.0%) and 4.9% for people buying 22 to 90 days ahead (-7.0% to -2.8%). That's next to similar routes where the airlines stayed the same. Airlines that come back every season didn't have this effect.
+
+**After Spirit stopped flying in May 2026, the other airlines on its routes didn't clearly raise fares more than they did elsewhere.** On 108 routes the difference was +1.3% for late buyers (-2.9% to +5.5%) and +2.9% for people buying 22 to 90 days ahead (-1.4% to +7.4%), so a rise of several percent can't be ruled out. People on those routes did end up paying more, because Spirit's cheap tickets were gone. With Spirit counted, the average fare 22 to 90 days ahead rose 10.0% more than on similar routes. Late buyers weren't hit harder than early ones.
+
+## Selling one flight three ways
+
+**In a simulation, charging late buyers more earned 4.5% more than one fare for everyone, and letting the fare follow the seats left added another 1.1%.** The flight is made up: 128 seats, 79% of them filled at today's fares. If buyers are less sensitive to price, the first gain is 4.2% and the second is about zero, because those flights hardly ever sell out. If they're more sensitive, the gains are 1.4% and 4.9%.
+
+**How sensitive buyers are comes from published studies, because I couldn't measure it.** The plan was to compare long and short routes as jet fuel went from $2.03 a gallon in January to $3.93 in April. From one month to the next, fares barely followed fuel that way. The test I'd set for a usable answer needed a strength of 10, and the best of the three booking windows got 3.2. The [plan](docs/plan.md) has the details, and I report it as a null.
+
+## How big would a price test have to be?
+
+**Too big to do the simple way.** Suppose an airline raised fares $5 on half its routes for 12 weeks. Passengers on a route swing so much from month to month that none of the 11 airlines has enough routes to see the effect. American would need 5,862 and has 845. Turning the change on and off each week on the same routes brings that down to 188, and 9 of the 11 airlines have enough routes for it. It only works if one week's price doesn't change the next week's sales.
+
+## The workbook and the site
+
+The [Excel workbook](excel/Route_Pricing_Workbook.xlsx) lets you pick an airline and route, see how much of its revenue change came from fares, passengers and when people bought, and try new fares. I compared 9,296 of its numbers on 396 routes with the same sums in Python, and they match.
+
+The website has the forecasts, every route's fares, the review list, the simulator and the test planner. `python -m fares site` builds it into `_site`. The simulator and planner run in the browser, and a test checks them against Python.
+
+A [scheduled job](.github/workflows/update.yml) looks for new tickets every day. When they land it grades the saved forecast, saves the next one, timestamps it and rebuilds the pages. `python -m fares update` does the same from a laptop.
+
 ## How the forecast works
 
 The change from last month is split in two. The first part is the airline's: what its fares did in that booking window a year earlier, and what the government's two airfare price indexes say about the month. Those indexes come out before the tickets do. The second part is the route's own, from a regression on ten inputs such as how full its flights ran at that time in past years.
@@ -105,10 +138,10 @@ I picked the regression over gradient boosting and a blend of the two from its s
 - So are the 0.4% of tickets a field in the file marks, which are mostly very expensive. With them, the average fare on the first table would be $242 and not $237. After every cut on this list, 123,834,221 of 193,977,326 tickets are left.
 - **Near-zero fares are left out too**, meaning tickets of $15 or more each way where the airline's own part is under $1 and the rest is tax. There were 958,840: 570,143 at Frontier (its flight pass), 274,552 at Delta, 46,596 at Southwest, 23,695 at JetBlue, 22,825 at Allegiant and 10,205 at Alaska. Delta's look like companion tickets, but the file doesn't say.
 - A forecast needs 100 sampled passengers in the last month, so small routes are missing.
-- Fifteen months of data is short. The model has seen most months of the year only once.
+- The data starts in July 2025, so the model has seen most months of the year only once.
+- The simulator leaves out rivals, connections, overbooking and people who wait for a better price. A real airline knows its demand less well than the simulated one does, so real gains would be smaller.
+- The route comparisons show what happened next to similar routes. Something else that changed on those routes at the same time would be counted too.
 - The test follows today's schedule, one month at a time, and uses the price indexes as they stand now. In early 2026 the tickets came out in batches, and some index values may have been revised since.
-
-The plan also covers how people respond to price and what happened to fares when Spirit stopped flying. Those parts aren't done yet.
 
 ## Run it
 
@@ -121,8 +154,8 @@ python -m venv .venv
 .venv/Scripts/python -m fares check
 ```
 
-On macOS and Linux it's `.venv/bin/python`. `python -m fares --help` lists the commands that download the tickets, build the fares, run the test and save a forecast. The names of the ticket files used are in [`releases`](releases).
+On macOS and Linux it's `.venv/bin/python`. `python -m fares --help` lists every command, in the order they were run. The names of the ticket files used are in [`releases`](releases).
 
 ## Credit
 
-The tickets are the [Origin and Destination Survey](https://www.bts.gov/topics/airlines-and-airports/origin-and-destination-survey-data-product) from the Bureau of Transportation Statistics, which also publishes the flight and seat counts. The price indexes are from the [Bureau of Labor Statistics](https://www.bls.gov/). [Alexander Luttmann](https://doi.org/10.2139/ssrn.7166900) has already used these tickets to show how fares rise as a trip gets closer, and [Donna and Guler](https://dx.doi.org/10.2139/ssrn.7191701) have studied Spirit's shutdown.
+The tickets are the [Origin and Destination Survey](https://www.bts.gov/topics/airlines-and-airports/origin-and-destination-survey-data-product) from the Bureau of Transportation Statistics, which also publishes the flight and seat counts. The price indexes are from the [Bureau of Labor Statistics](https://www.bls.gov/). [Alexander Luttmann](https://doi.org/10.2139/ssrn.7166900) has already used these tickets to show how fares rise as a trip gets closer, and [Donna and Guler](https://dx.doi.org/10.2139/ssrn.7191701) have studied Spirit's shutdown. The idea of pricing by the seats left goes back to Gallego and van Ryzin (1994), and [Kevin Williams](https://cowles.yale.edu/sites/default/files/2022-09/d2103-r.pdf) measured it on real flights. The ranges for how people respond to price are from Gillen, Morrison and Stewart, as reported by [InterVISTAS](https://www.iata.org/en/iata-repository/publications/economic-reports/estimating-air-travel-demand-elasticities---by-intervistas).

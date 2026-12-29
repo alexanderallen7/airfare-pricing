@@ -280,6 +280,7 @@ CLAIMS = (("windows.early_over_middle", lambda v: abs(v) < 0.03, "buying 91 days
           ("rivals.new_entry.early.clear", lambda v: not v, "no clear change for the earliest buyers"),
           *((f"rivals.spirit.{w}.clear", lambda v: not v, "Spirit's exit did not clearly raise other airlines' fares") for w in ("late", "middle", "early")),
           ("rivals.lasting_exit.late.earlier.together", lambda v: not v, "routes an airline left were already moving apart"),
+          ("sim.low.seats_over_ladder", lambda v: abs(v) < 0.002, "following the seats left adds about nothing when buyers are less sensitive"),
           ("planner.split_possible", lambda v: v == 0, "no airline has enough routes for the plain split"))
 
 

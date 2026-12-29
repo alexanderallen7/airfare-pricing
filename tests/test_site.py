@@ -9,7 +9,7 @@ from fares.results import SLOT, Results, fill
 
 NUMBER = re.compile(r"[+-]?\$\d[\d,.]*|\d[\d,.]*%|\d+,\d{3}|\d+\.\d+")
 # Settings and definitions, which are not results.
-FIXED = {"index": set(), "forecasts": set(), "routes": set(), "review": set(), "rivals": {"95%"}, "simulator": {"$10", "1%"}, "planner": {"$5", "80%", "5%", "40%"}, "methods": {"1%"}}
+FIXED = {"index": set(), "forecasts": set(), "routes": set(), "review": set(), "rivals": {"95%"}, "simulator": {"$10", "1%", "2,000", "20,000"}, "planner": {"$5", "80%", "5%", "40%"}, "methods": {"1%"}}
 
 
 @pytest.fixture(scope="module")
