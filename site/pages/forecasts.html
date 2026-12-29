@@ -11,6 +11,7 @@ about: The current airfare forecast by booking window, and the score of every pa
 
 <h2>How the scores look so far</h2>
 <p>{{ scores.note }} Until several have been graded, the best guide is a test I ran on January to September 2026. Each month was forecast using only what was public before its tickets came out.</p>
+[[ last_grade ]]
 [[ past_scores ]]
 <p>Two simple rules set the bar. The first says every fare stays where it was last month. The second moves last month's fare by what the airline's fares did at the same time a year earlier, which only works once there's a year of data. The model beat the first by {{ clean.decision.last_month.gap }} on average and the second by {{ clean.decision.moved.gap }}. A perfect forecast would still miss by about {{ clean.scores.unavoidable }}, because each published fare is an average over a sample of tickets.</p>
 <p>The model did slightly worse than last month's fare in April. January was its worst month. It called fares {{ up clean.test.202601.signed }} too high on average, because fares dropped after the holidays and there was no earlier January to learn from.</p>

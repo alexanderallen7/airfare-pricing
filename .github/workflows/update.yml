@@ -11,6 +11,10 @@ on:
       file:
         description: The new ticket file's name, if the search can't find it
         required: false
+      tryout:
+        description: Try every step on the newest month and save nothing
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -49,7 +53,14 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           echo "before=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+      - name: Try it out
+        if: inputs.tryout
+        run: |
+          df -h .
+          python -m fares update --tryout --tidy
+          df -h .
       - name: Update
+        if: ${{ !inputs.tryout }}
         run: python -m fares update --push --tidy ${FILE:+--file "$FILE"}
       - name: Did anything change
         id: after

@@ -142,6 +142,25 @@ def next_forecast(month: int, today: dt.date, tidy: bool) -> tuple[bool, str]:
     return True, ""
 
 
+def tryout(tidy: bool) -> None:
+    """Everything the job needs, tried on the newest month without saving anything: each source is read again, the tables are
+    built, and the month's forecast is made from what came before it and has to get the score on record."""
+    last = max(tables.on_record())
+    for r in list(tables.on_record().values())[-1:]:
+        print(r.file, "found" if r in bts.look(last, dt.date.fromisoformat(r.date)) else "NOT FOUND")
+    for n in outside.INDEXES:
+        print(n, "through", outside.fetch_index(n, last // 100 - 1, last // 100).month.max())
+    tables_for(tables.on_record().values(), True, tidy)
+    k = cli.known("clean")
+    print("flight counts through", k.t100.month.max())
+    past = models.walk(k.before(last), [m for m in report.BUILDING + report.TEST if m < last])
+    f = saved.make(k.before(last), last, past, grade.THE_MODEL)
+    got, was = grading.score(f, k.fares[k.fares.month == last])["miss"]["forecast"], Results.load().entries[f"clean.test.{last}.{grade.THE_MODEL}"]["value"]
+    print(f"{sitedata.month_name(last)}: {100 * got:.3f}% here and {100 * was:.3f}% on record")
+    if abs(got - was) > 0.0005:
+        sys.exit("the score is not the one on record")
+
+
 def run(push: bool = False, tidy: bool = False, file: str | None = None, today: dt.date | None = None) -> None:
     today = today or dt.date.today()
     if git("status", "--porcelain", "src", "docs", "site", *KEPT):

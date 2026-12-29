@@ -95,14 +95,21 @@ class Blocks:
         t = self.t
         rows = [[n, t(f"current.{w}.last_month"), t(f"current.{w}.fare"), t(f"current.{w}.change")] for w, n in WINDOWS.items()]
         rows.append(["All tickets", t("current.all.last_month"), t("current.all.fare"), t("current.all.change")])
-        graded = self.grades.get(self.current["name"])
         heads = ["Bought before the trip", t("current.last_month_short"), f"{t('current.month_short')} forecast", "Change"]
-        if graded:
-            heads.append(f"{t('current.month_short')}, what happened*")
-            g = graded["first_release"]
-            for row, key in zip(rows, ("0-21 days", "22-90 days", "91+ days", None)):
-                row.append(fmt_usd(g["by_window"][key]["average_actual"] if key else g["average_actual"]))
-        return table(heads, rows, new=() if graded else (2,), label="The current forecast")
+        return table(heads, rows, new=() if self.current["name"] in self.grades else (2,), label="The current forecast")
+
+    def last_grade(self) -> str:
+        """The latest graded forecast by booking window, once there is one."""
+        done = [e for e in saved.index() if e["status"] == "main" and e["name"] in self.grades]
+        if not done:
+            return ""
+        e = max(done, key=lambda e: e["month"])
+        g, month = self.grades[e["name"]]["first_release"], sitedata.month_name(e["month"])
+        parts = [(WINDOWS[w], g["by_window"][k]) for w, k in (("late", "0-21 days"), ("middle", "22-90 days"), ("early", "91+ days"))]
+        parts.append(("All tickets", g | {"forecast": g["miss"]["forecast"], "fare_last_month": g["miss"]["fare_last_month"]}))
+        rows = [[n, fmt_usd(x["average_forecast"]), fmt_usd(x["average_actual"]), fmt_pct(x["forecast"], 2), fmt_pct(x["fare_last_month"], 2)] for n, x in parts]
+        return (f"<h3>The latest grade: {month}</h3>" + table(["Bought before the trip", "Forecast", "What people paid", "Model's average miss", "Last month's fare missed by"], rows, label=f"The grade for {month}")
+                + f"<p>Graded on {fmt_int(g['graded'])} fares with at least 50 sampled passengers, weighted by {month}'s passengers. The averages can be close while single routes miss by more, which is what the last two columns count.</p>")
 
     def past_scores(self) -> str:
         """The test's months and every saved forecast's grade, in one picture."""

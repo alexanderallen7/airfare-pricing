@@ -206,6 +206,8 @@ def by_route(a) -> None:
 
 def monthly(a) -> None:
     from . import update
+    if a.tryout:
+        return update.tryout(a.tidy)
     update.run(push=a.push, tidy=a.tidy, file=a.file, today=a.today)
 
 
@@ -266,6 +268,7 @@ def main() -> None:
         if name == "update":
             s.add_argument("--push", action="store_true", help="push the commits it makes")
             s.add_argument("--tidy", action="store_true", help="delete each ticket file once its tables are built, for a machine with little room")
+            s.add_argument("--tryout", action="store_true", help="try every source and remake the newest month's forecast, saving nothing")
             s.add_argument("--file", help="the new ticket file's name, if the search can't find it")
             s.add_argument("--today", type=dt.date.fromisoformat, default=dt.date.today(), help=argparse.SUPPRESS)
         if name == "rehearse":
