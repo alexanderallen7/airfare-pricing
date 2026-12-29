@@ -74,6 +74,12 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `clean.decision.moved.gap` | 0.43 points | `grade.decide` | how much smaller the model's miss is |
 | `clean.decision.moved.interval` | 0.15 to 0.71 points | `grade.decide` | 95% interval over 59 airline-months |
 | `clean.kept` | 123,834,221 | `report.register_near_zero` | tickets in the clean table |
+| `clean.months.last_month.interval` | 0.22 to 1.43 points | `grade.by_month` | 95% interval with each of the 9 months as one observation |
+| `clean.months.last_month.lead` | 0.83 points | `grade.by_month` | the model's lead over last month's fare, every month counting the same |
+| `clean.months.moved.202608` | 0.12 points | `grade.by_month` | the model's lead over the moved fare in one month |
+| `clean.months.moved.202609` | 0.75 points | `grade.by_month` | the model's lead over the moved fare in one month |
+| `clean.no_index.all` | 9.02% | `models.walk` | the model's miss without the two price indexes |
+| `clean.no_index.second` | 6.62% | `models.walk` | the model's miss without the two price indexes |
 | `clean.ranges.202601` | 66% | `grade.held` |  |
 | `clean.ranges.202602` | 80% | `grade.held` |  |
 | `clean.ranges.202603` | 73% | `grade.held` |  |
@@ -88,6 +94,8 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `clean.ranges.worst` | 66% | `grade.held` |  |
 | `clean.scores.last_month.dollars` | $20.66 | `grade.other_scores` | average miss in dollars |
 | `clean.scores.last_month.within10` | 66% | `grade.other_scores` | passengers in groups called within 10% |
+| `clean.scores.level` | 3.9% | `report.register_test` | how far off the model's average over all tickets was in a typical test month, either way |
+| `clean.scores.level_recent` | 1.0% | `report.register_test` | the furthest off it was in July, August and September 2026 |
 | `clean.scores.regression.dollars` | $19.04 | `grade.other_scores` | average miss in dollars |
 | `clean.scores.regression.within10` | 70% | `grade.other_scores` | passengers in groups called within 10% |
 | `clean.scores.unavoidable` | 1.1% | `grade.unavoidable` | the miss a perfect forecast would still have, because each average is a sample |
@@ -211,11 +219,16 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `clean.test.second.regression` | 6.59% | `report.register_test` | August and September 2026 |
 | `clean.test.second.steady` | 8.14% | `report.register_test` | August and September 2026 |
 | `clean.test.second.trees` | 6.52% | `report.register_test` | August and September 2026 |
+| `clean.weights.all` | 7.50% | `models.with_weights` | August and September 2026 with 1.0 on the airline's difference a year earlier and 1.0 on the route's, in place of 0.7 and 0.3 |
+| `clean.weights.half` | 6.77% | `models.with_weights` | August and September 2026 with 0.5 on the airline's difference a year earlier and 0.0 on the route's, in place of 0.7 and 0.3 |
+| `clean.weights.no_route_past` | 6.71% | `models.with_weights` | August and September 2026 with 1.0 on the airline's difference a year earlier and 0.0 on the route's, in place of 0.7 and 0.3 |
+| `clean.weights.none` | 7.05% | `models.with_weights` | August and September 2026 with 0.0 on the airline's difference a year earlier and 0.0 on the route's, in place of 0.7 and 0.3 |
 
 ## current
 
 | Key | Shown as | Made by | Note |
 |---|---|---|---|
+| `current.airlines` | 27 | `sitedata.register` |  |
 | `current.all.change` | +3.6% | `sitedata.register` |  |
 | `current.all.fare` | $274 | `sitedata.register` | weighted by last month's passengers |
 | `current.all.last_month` | $265 | `sitedata.register` | weighted by last month's passengers |
@@ -377,6 +390,10 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `first.decision.moved.airline_months` | 59 | `grade.decide` |  |
 | `first.decision.moved.gap` | 0.44 points | `grade.decide` | how much smaller the model's miss is |
 | `first.decision.moved.interval` | 0.17 to 0.73 points | `grade.decide` | 95% interval over 59 airline-months |
+| `first.months.last_month.interval` | 0.21 to 1.45 points | `grade.by_month` | 95% interval with each of the 9 months as one observation |
+| `first.months.last_month.lead` | 0.83 points | `grade.by_month` | the model's lead over last month's fare, every month counting the same |
+| `first.months.moved.202608` | 0.14 points | `grade.by_month` | the model's lead over the moved fare in one month |
+| `first.months.moved.202609` | 0.76 points | `grade.by_month` | the model's lead over the moved fare in one month |
 | `first.ranges.202601` | 66% | `grade.held` |  |
 | `first.ranges.202602` | 80% | `grade.held` |  |
 | `first.ranges.202603` | 73% | `grade.held` |  |
@@ -391,6 +408,8 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `first.ranges.worst` | 66% | `grade.held` |  |
 | `first.scores.last_month.dollars` | $20.53 | `grade.other_scores` | average miss in dollars |
 | `first.scores.last_month.within10` | 66% | `grade.other_scores` | passengers in groups called within 10% |
+| `first.scores.level` | 3.9% | `report.register_test` | how far off the model's average over all tickets was in a typical test month, either way |
+| `first.scores.level_recent` | 1.2% | `report.register_test` | the furthest off it was in July, August and September 2026 |
 | `first.scores.regression.dollars` | $18.93 | `grade.other_scores` | average miss in dollars |
 | `first.scores.regression.within10` | 69% | `grade.other_scores` | passengers in groups called within 10% |
 | `first.scores.unavoidable` | 1.1% | `grade.unavoidable` | the miss a perfect forecast would still have, because each average is a sample |
@@ -587,6 +606,8 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `late.WN.lower` | 1% | `windows.gap` | share of routes and months where the late fare was lower |
 | `late.XP.gap` | +43% | `windows.gap` | late fares against middle ones on the same 866 routes and months |
 | `late.XP.lower` | 7% | `windows.gap` | share of routes and months where the late fare was lower |
+| `late.kind.one_way` | 55% | `windows.gap` | late fares against middle ones at those airlines, on this kind of ticket alone. 49,861 routes and months |
+| `late.kind.round_trip` | 41% | `windows.gap` | late fares against middle ones at those airlines, on this kind of ticket alone. 53,714 routes and months |
 | `late.others` | 11 | `report.register_windows` | airlines other than Allegiant |
 | `late.others_high` | 70% | `report.register_windows` | the largest |
 | `late.others_low` | 28% | `report.register_windows` | the smallest of their gaps |
@@ -716,14 +737,14 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `planner.AA.routes` | 845 | `planner.routes_needed` | routes with at least 100 sampled passengers in a month, July to September 2026 |
 | `planner.AA.split` | 5,862 | `planner.routes_needed` | routes for a plain split, 12 weeks before and 12 during |
 | `planner.AA.switch` | 188 | `planner.routes_needed` | routes for a switchback over 12 weeks |
-| `planner.AS.drop` | 2.3% | `planner.routes_needed` | fewer passengers expected from a $5 higher price, on an average fare of $252 |
+| `planner.AS.drop` | 2.2% | `planner.routes_needed` | fewer passengers expected from a $5 higher price, on an average fare of $252 |
 | `planner.AS.fare.month` | 8% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
 | `planner.AS.passengers.month` | 26% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
 | `planner.AS.revenue.month` | 26% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
 | `planner.AS.routes` | 299 | `planner.routes_needed` | routes with at least 100 sampled passengers in a month, July to September 2026 |
 | `planner.AS.split` | 4,980 | `planner.routes_needed` | routes for a plain split, 12 weeks before and 12 during |
 | `planner.AS.switch` | 152 | `planner.routes_needed` | routes for a switchback over 12 weeks |
-| `planner.B6.drop` | 2.5% | `planner.routes_needed` | fewer passengers expected from a $5 higher price, on an average fare of $231 |
+| `planner.B6.drop` | 2.4% | `planner.routes_needed` | fewer passengers expected from a $5 higher price, on an average fare of $231 |
 | `planner.B6.fare.month` | 11% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
 | `planner.B6.passengers.month` | 35% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
 | `planner.B6.revenue.month` | 38% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
@@ -737,21 +758,21 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `planner.DL.routes` | 694 | `planner.routes_needed` | routes with at least 100 sampled passengers in a month, July to September 2026 |
 | `planner.DL.split` | 5,148 | `planner.routes_needed` | routes for a plain split, 12 weeks before and 12 during |
 | `planner.DL.switch` | 158 | `planner.routes_needed` | routes for a switchback over 12 weeks |
-| `planner.F9.drop` | 4.4% | `planner.routes_needed` | fewer passengers expected from a $5 higher price, on an average fare of $124 |
+| `planner.F9.drop` | 4.3% | `planner.routes_needed` | fewer passengers expected from a $5 higher price, on an average fare of $124 |
 | `planner.F9.fare.month` | 15% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
 | `planner.F9.passengers.month` | 41% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
 | `planner.F9.revenue.month` | 43% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
 | `planner.F9.routes` | 274 | `planner.routes_needed` | routes with at least 100 sampled passengers in a month, July to September 2026 |
 | `planner.F9.split` | 2,414 | `planner.routes_needed` | routes for a plain split, 12 weeks before and 12 during |
 | `planner.F9.switch` | 102 | `planner.routes_needed` | routes for a switchback over 12 weeks |
-| `planner.G4.drop` | 5.6% | `planner.routes_needed` | fewer passengers expected from a $5 higher price, on an average fare of $93 |
+| `planner.G4.drop` | 5.4% | `planner.routes_needed` | fewer passengers expected from a $5 higher price, on an average fare of $93 |
 | `planner.G4.fare.month` | 18% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
 | `planner.G4.passengers.month` | 30% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
 | `planner.G4.revenue.month` | 36% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
 | `planner.G4.routes` | 497 | `planner.routes_needed` | routes with at least 100 sampled passengers in a month, July to September 2026 |
 | `planner.G4.split` | 810 | `planner.routes_needed` | routes for a plain split, 12 weeks before and 12 during |
 | `planner.G4.switch` | 32 | `planner.routes_needed` | routes for a switchback over 12 weeks |
-| `planner.MX.drop` | 4.4% | `planner.routes_needed` | fewer passengers expected from a $5 higher price, on an average fare of $128 |
+| `planner.MX.drop` | 4.3% | `planner.routes_needed` | fewer passengers expected from a $5 higher price, on an average fare of $128 |
 | `planner.MX.fare.month` | 14% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
 | `planner.MX.passengers.month` | 23% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
 | `planner.MX.revenue.month` | 28% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
@@ -765,7 +786,7 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `planner.SY.routes` | 60 | `planner.routes_needed` | routes with at least 100 sampled passengers in a month, July to September 2026 |
 | `planner.SY.split` | 15,862 | `planner.routes_needed` | routes for a plain split, 12 weeks before and 12 during |
 | `planner.SY.switch` | 298 | `planner.routes_needed` | routes for a switchback over 12 weeks |
-| `planner.UA.drop` | 1.9% | `planner.routes_needed` | fewer passengers expected from a $5 higher price, on an average fare of $297 |
+| `planner.UA.drop` | 1.8% | `planner.routes_needed` | fewer passengers expected from a $5 higher price, on an average fare of $297 |
 | `planner.UA.fare.month` | 7% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
 | `planner.UA.passengers.month` | 24% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
 | `planner.UA.revenue.month` | 25% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
@@ -779,7 +800,7 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `planner.WN.routes` | 813 | `planner.routes_needed` | routes with at least 100 sampled passengers in a month, July to September 2026 |
 | `planner.WN.split` | 4,694 | `planner.routes_needed` | routes for a plain split, 12 weeks before and 12 during |
 | `planner.WN.switch` | 142 | `planner.routes_needed` | routes for a switchback over 12 weeks |
-| `planner.XP.drop` | 5.7% | `planner.routes_needed` | fewer passengers expected from a $5 higher price, on an average fare of $100 |
+| `planner.XP.drop` | 5.5% | `planner.routes_needed` | fewer passengers expected from a $5 higher price, on an average fare of $100 |
 | `planner.XP.fare.month` | 13% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
 | `planner.XP.passengers.month` | 30% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
 | `planner.XP.revenue.month` | 33% | `planner.spreads` | typical change in one month between the airline's routes, beyond its average change |
@@ -947,6 +968,7 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `rivals.entry.early.clear` | yes | `rivals.average` | the interval leaves out zero |
 | `rivals.entry.early.earlier` | -0.5% | `rivals.average` | the same gap before the change. 65 rows on 51 routes, against 812 |
 | `rivals.entry.early.earlier.interval` | -3.7% to +2.6% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.entry.early.earlier.routes` | 51 | `rivals.average` | routes this check could use |
 | `rivals.entry.early.earlier.together` | yes | `rivals.average` | the groups moved together before the change |
 | `rivals.entry.early.interval` | +0.8% to +6.7% | `rivals.average` | 95%, from 500 redraws of whole routes |
 | `rivals.entry.early.routes` | 107 | `rivals.average` | routes that changed |
@@ -954,6 +976,7 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `rivals.entry.late.clear` | no | `rivals.average` | the interval leaves out zero |
 | `rivals.entry.late.earlier` | +0.2% | `rivals.average` | the same gap before the change. 154 rows on 118 routes, against 2,367 |
 | `rivals.entry.late.earlier.interval` | -1.6% to +1.8% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.entry.late.earlier.routes` | 118 | `rivals.average` | routes this check could use |
 | `rivals.entry.late.earlier.together` | yes | `rivals.average` | the groups moved together before the change |
 | `rivals.entry.late.interval` | -3.0% to +1.6% | `rivals.average` | 95%, from 500 redraws of whole routes |
 | `rivals.entry.late.routes` | 186 | `rivals.average` | routes that changed |
@@ -961,6 +984,7 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `rivals.entry.middle.clear` | no | `rivals.average` | the interval leaves out zero |
 | `rivals.entry.middle.earlier` | -0.9% | `rivals.average` | the same gap before the change. 149 rows on 114 routes, against 2,220 |
 | `rivals.entry.middle.earlier.interval` | -3.3% to +0.9% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.entry.middle.earlier.routes` | 114 | `rivals.average` | routes this check could use |
 | `rivals.entry.middle.earlier.together` | yes | `rivals.average` | the groups moved together before the change |
 | `rivals.entry.middle.interval` | -3.4% to +3.5% | `rivals.average` | 95%, from 500 redraws of whole routes |
 | `rivals.entry.middle.routes` | 184 | `rivals.average` | routes that changed |
@@ -968,6 +992,7 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `rivals.exit.early.clear` | yes | `rivals.average` | the interval leaves out zero |
 | `rivals.exit.early.earlier` | +0.3% | `rivals.average` | the same gap before the change. 164 rows on 107 routes, against 812 |
 | `rivals.exit.early.earlier.interval` | -2.6% to +3.6% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.exit.early.earlier.routes` | 107 | `rivals.average` | routes this check could use |
 | `rivals.exit.early.earlier.together` | yes | `rivals.average` | the groups moved together before the change |
 | `rivals.exit.early.interval` | -5.7% to -0.9% | `rivals.average` | 95%, from 500 redraws of whole routes |
 | `rivals.exit.early.routes` | 140 | `rivals.average` | routes that changed |
@@ -975,6 +1000,7 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `rivals.exit.late.clear` | no | `rivals.average` | the interval leaves out zero |
 | `rivals.exit.late.earlier` | +2.5% | `rivals.average` | the same gap before the change. 251 rows on 154 routes, against 2,367 |
 | `rivals.exit.late.earlier.interval` | +0.6% to +4.5% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.exit.late.earlier.routes` | 154 | `rivals.average` | routes this check could use |
 | `rivals.exit.late.earlier.together` | no | `rivals.average` | the groups moved together before the change |
 | `rivals.exit.late.interval` | -0.3% to +3.3% | `rivals.average` | 95%, from 500 redraws of whole routes |
 | `rivals.exit.late.routes` | 215 | `rivals.average` | routes that changed |
@@ -982,6 +1008,7 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `rivals.exit.middle.clear` | no | `rivals.average` | the interval leaves out zero |
 | `rivals.exit.middle.earlier` | -0.4% | `rivals.average` | the same gap before the change. 254 rows on 156 routes, against 2,220 |
 | `rivals.exit.middle.earlier.interval` | -2.7% to +2.3% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.exit.middle.earlier.routes` | 156 | `rivals.average` | routes this check could use |
 | `rivals.exit.middle.earlier.together` | yes | `rivals.average` | the groups moved together before the change |
 | `rivals.exit.middle.interval` | -3.3% to +1.1% | `rivals.average` | 95%, from 500 redraws of whole routes |
 | `rivals.exit.middle.routes` | 216 | `rivals.average` | routes that changed |
@@ -989,6 +1016,7 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `rivals.lasting_exit.early.clear` | no | `rivals.average` | the interval leaves out zero |
 | `rivals.lasting_exit.early.earlier` | +0.8% | `rivals.average` | the same gap before the change. 126 rows on 79 routes, against 812 |
 | `rivals.lasting_exit.early.earlier.interval` | -2.4% to +4.1% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.lasting_exit.early.earlier.routes` | 79 | `rivals.average` | routes this check could use |
 | `rivals.lasting_exit.early.earlier.together` | yes | `rivals.average` | the groups moved together before the change |
 | `rivals.lasting_exit.early.interval` | -3.7% to +1.2% | `rivals.average` | 95%, from 500 redraws of whole routes |
 | `rivals.lasting_exit.early.routes` | 100 | `rivals.average` | routes that changed |
@@ -996,6 +1024,7 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `rivals.lasting_exit.late.clear` | yes | `rivals.average` | the interval leaves out zero |
 | `rivals.lasting_exit.late.earlier` | +2.5% | `rivals.average` | the same gap before the change. 187 rows on 112 routes, against 2,367 |
 | `rivals.lasting_exit.late.earlier.interval` | +0.4% to +5.0% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.lasting_exit.late.earlier.routes` | 112 | `rivals.average` | routes this check could use |
 | `rivals.lasting_exit.late.earlier.together` | no | `rivals.average` | the groups moved together before the change |
 | `rivals.lasting_exit.late.interval` | +0.5% to +4.7% | `rivals.average` | 95%, from 500 redraws of whole routes |
 | `rivals.lasting_exit.late.routes` | 147 | `rivals.average` | routes that changed |
@@ -1003,6 +1032,7 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `rivals.lasting_exit.middle.clear` | no | `rivals.average` | the interval leaves out zero |
 | `rivals.lasting_exit.middle.earlier` | -0.9% | `rivals.average` | the same gap before the change. 189 rows on 113 routes, against 2,220 |
 | `rivals.lasting_exit.middle.earlier.interval` | -3.5% to +1.3% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.lasting_exit.middle.earlier.routes` | 113 | `rivals.average` | routes this check could use |
 | `rivals.lasting_exit.middle.earlier.together` | yes | `rivals.average` | the groups moved together before the change |
 | `rivals.lasting_exit.middle.interval` | -2.5% to +2.8% | `rivals.average` | 95%, from 500 redraws of whole routes |
 | `rivals.lasting_exit.middle.routes` | 148 | `rivals.average` | routes that changed |
@@ -1010,6 +1040,7 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `rivals.new_entry.early.clear` | no | `rivals.average` | the interval leaves out zero |
 | `rivals.new_entry.early.earlier` | -2.8% | `rivals.average` | the same gap before the change. 24 rows on 21 routes, against 812 |
 | `rivals.new_entry.early.earlier.interval` | -7.0% to +1.3% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.new_entry.early.earlier.routes` | 21 | `rivals.average` | routes this check could use |
 | `rivals.new_entry.early.earlier.together` | yes | `rivals.average` | the groups moved together before the change |
 | `rivals.new_entry.early.interval` | -2.7% to +1.9% | `rivals.average` | 95%, from 500 redraws of whole routes |
 | `rivals.new_entry.early.routes` | 46 | `rivals.average` | routes that changed |
@@ -1017,6 +1048,7 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `rivals.new_entry.late.clear` | yes | `rivals.average` | the interval leaves out zero |
 | `rivals.new_entry.late.earlier` | -0.6% | `rivals.average` | the same gap before the change. 45 rows on 36 routes, against 2,367 |
 | `rivals.new_entry.late.earlier.interval` | -3.4% to +2.2% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.new_entry.late.earlier.routes` | 36 | `rivals.average` | routes this check could use |
 | `rivals.new_entry.late.earlier.together` | yes | `rivals.average` | the groups moved together before the change |
 | `rivals.new_entry.late.interval` | -7.0% to -2.0% | `rivals.average` | 95%, from 500 redraws of whole routes |
 | `rivals.new_entry.late.routes` | 71 | `rivals.average` | routes that changed |
@@ -1027,6 +1059,7 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `rivals.new_entry.middle.clear` | yes | `rivals.average` | the interval leaves out zero |
 | `rivals.new_entry.middle.earlier` | +0.9% | `rivals.average` | the same gap before the change. 44 rows on 35 routes, against 2,220 |
 | `rivals.new_entry.middle.earlier.interval` | -1.7% to +3.0% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.new_entry.middle.earlier.routes` | 35 | `rivals.average` | routes this check could use |
 | `rivals.new_entry.middle.earlier.together` | yes | `rivals.average` | the groups moved together before the change |
 | `rivals.new_entry.middle.interval` | -7.0% to -2.8% | `rivals.average` | 95%, from 500 redraws of whole routes |
 | `rivals.new_entry.middle.routes` | 71 | `rivals.average` | routes that changed |
@@ -1040,6 +1073,7 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `rivals.seasonal_entry.early.clear` | yes | `rivals.average` | the interval leaves out zero |
 | `rivals.seasonal_entry.early.earlier` | +0.4% | `rivals.average` | the same gap before the change. 41 rows on 31 routes, against 812 |
 | `rivals.seasonal_entry.early.earlier.interval` | -3.7% to +3.9% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.seasonal_entry.early.earlier.routes` | 31 | `rivals.average` | routes this check could use |
 | `rivals.seasonal_entry.early.earlier.together` | yes | `rivals.average` | the groups moved together before the change |
 | `rivals.seasonal_entry.early.interval` | +1.0% to +10.0% | `rivals.average` | 95%, from 500 redraws of whole routes |
 | `rivals.seasonal_entry.early.routes` | 63 | `rivals.average` | routes that changed |
@@ -1047,6 +1081,7 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `rivals.seasonal_entry.late.clear` | no | `rivals.average` | the interval leaves out zero |
 | `rivals.seasonal_entry.late.earlier` | +0.6% | `rivals.average` | the same gap before the change. 109 rows on 83 routes, against 2,367 |
 | `rivals.seasonal_entry.late.earlier.interval` | -1.3% to +3.2% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.seasonal_entry.late.earlier.routes` | 83 | `rivals.average` | routes this check could use |
 | `rivals.seasonal_entry.late.earlier.together` | yes | `rivals.average` | the groups moved together before the change |
 | `rivals.seasonal_entry.late.interval` | -1.3% to +4.8% | `rivals.average` | 95%, from 500 redraws of whole routes |
 | `rivals.seasonal_entry.late.routes` | 118 | `rivals.average` | routes that changed |
@@ -1054,6 +1089,7 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `rivals.seasonal_entry.middle.clear` | no | `rivals.average` | the interval leaves out zero |
 | `rivals.seasonal_entry.middle.earlier` | -1.7% | `rivals.average` | the same gap before the change. 105 rows on 80 routes, against 2,220 |
 | `rivals.seasonal_entry.middle.earlier.interval` | -4.3% to +0.9% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.seasonal_entry.middle.earlier.routes` | 80 | `rivals.average` | routes this check could use |
 | `rivals.seasonal_entry.middle.earlier.together` | yes | `rivals.average` | the groups moved together before the change |
 | `rivals.seasonal_entry.middle.interval` | -1.0% to +7.8% | `rivals.average` | 95%, from 500 redraws of whole routes |
 | `rivals.seasonal_entry.middle.routes` | 116 | `rivals.average` | routes that changed |
@@ -1061,6 +1097,7 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `rivals.seasonal_exit.early.clear` | yes | `rivals.average` | the interval leaves out zero |
 | `rivals.seasonal_exit.early.earlier` | -1.7% | `rivals.average` | the same gap before the change. 38 rows on 29 routes, against 810 |
 | `rivals.seasonal_exit.early.earlier.interval` | -7.2% to +2.4% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.seasonal_exit.early.earlier.routes` | 29 | `rivals.average` | routes this check could use |
 | `rivals.seasonal_exit.early.earlier.together` | yes | `rivals.average` | the groups moved together before the change |
 | `rivals.seasonal_exit.early.interval` | -12.8% to -5.5% | `rivals.average` | 95%, from 500 redraws of whole routes |
 | `rivals.seasonal_exit.early.routes` | 41 | `rivals.average` | routes that changed |
@@ -1068,6 +1105,7 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `rivals.seasonal_exit.late.clear` | no | `rivals.average` | the interval leaves out zero |
 | `rivals.seasonal_exit.late.earlier` | +2.3% | `rivals.average` | the same gap before the change. 64 rows on 43 routes, against 2,367 |
 | `rivals.seasonal_exit.late.earlier.interval` | -0.5% to +4.7% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.seasonal_exit.late.earlier.routes` | 43 | `rivals.average` | routes this check could use |
 | `rivals.seasonal_exit.late.earlier.together` | yes | `rivals.average` | the groups moved together before the change |
 | `rivals.seasonal_exit.late.interval` | -3.5% to +0.8% | `rivals.average` | 95%, from 500 redraws of whole routes |
 | `rivals.seasonal_exit.late.routes` | 71 | `rivals.average` | routes that changed |
@@ -1075,6 +1113,7 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `rivals.seasonal_exit.middle.clear` | yes | `rivals.average` | the interval leaves out zero |
 | `rivals.seasonal_exit.middle.earlier` | +1.6% | `rivals.average` | the same gap before the change. 65 rows on 44 routes, against 2,220 |
 | `rivals.seasonal_exit.middle.earlier.interval` | -4.2% to +8.8% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.seasonal_exit.middle.earlier.routes` | 44 | `rivals.average` | routes this check could use |
 | `rivals.seasonal_exit.middle.earlier.together` | yes | `rivals.average` | the groups moved together before the change |
 | `rivals.seasonal_exit.middle.interval` | -8.2% to -1.8% | `rivals.average` | 95%, from 500 redraws of whole routes |
 | `rivals.seasonal_exit.middle.routes` | 71 | `rivals.average` | routes that changed |
@@ -1082,6 +1121,7 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `rivals.spirit.ahead.clear` | no | `rivals.average` | the interval leaves out zero |
 | `rivals.spirit.ahead.earlier` | +7.1% | `rivals.average` | the same gap before the change. 353 rows on 108 routes, against 1,655 |
 | `rivals.spirit.ahead.earlier.interval` | +3.3% to +10.6% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.spirit.ahead.earlier.routes` | 108 | `rivals.average` | routes this check could use |
 | `rivals.spirit.ahead.earlier.together` | no | `rivals.average` | the groups moved together before the change |
 | `rivals.spirit.ahead.interval` | -1.8% to +6.1% | `rivals.average` | 95%, from 500 redraws of whole routes |
 | `rivals.spirit.ahead.routes` | 108 | `rivals.average` | routes that changed |
@@ -1091,6 +1131,7 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `rivals.spirit.early.clear` | no | `rivals.average` | the interval leaves out zero |
 | `rivals.spirit.early.earlier` | +7.0% | `rivals.average` | the same gap before the change. 154 rows on 99 routes, against 525 |
 | `rivals.spirit.early.earlier.interval` | +3.6% to +10.6% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.spirit.early.earlier.routes` | 99 | `rivals.average` | routes this check could use |
 | `rivals.spirit.early.earlier.together` | no | `rivals.average` | the groups moved together before the change |
 | `rivals.spirit.early.interval` | -4.1% to +2.4% | `rivals.average` | 95%, from 500 redraws of whole routes |
 | `rivals.spirit.early.routes` | 105 | `rivals.average` | routes that changed |
@@ -1100,6 +1141,7 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `rivals.spirit.late.clear` | no | `rivals.average` | the interval leaves out zero |
 | `rivals.spirit.late.earlier` | -1.8% | `rivals.average` | the same gap before the change. 199 rows on 108 routes, against 1,787 |
 | `rivals.spirit.late.earlier.interval` | -4.9% to +1.0% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.spirit.late.earlier.routes` | 108 | `rivals.average` | routes this check could use |
 | `rivals.spirit.late.earlier.together` | yes | `rivals.average` | the groups moved together before the change |
 | `rivals.spirit.late.interval` | -2.9% to +5.5% | `rivals.average` | 95%, from 500 redraws of whole routes |
 | `rivals.spirit.late.routes` | 108 | `rivals.average` | routes that changed |
@@ -1112,6 +1154,7 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `rivals.spirit.middle.clear` | no | `rivals.average` | the interval leaves out zero |
 | `rivals.spirit.middle.earlier` | +7.2% | `rivals.average` | the same gap before the change. 199 rows on 108 routes, against 1,653 |
 | `rivals.spirit.middle.earlier.interval` | +3.6% to +10.9% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.spirit.middle.earlier.routes` | 108 | `rivals.average` | routes this check could use |
 | `rivals.spirit.middle.earlier.together` | no | `rivals.average` | the groups moved together before the change |
 | `rivals.spirit.middle.interval` | -1.4% to +7.4% | `rivals.average` | 95%, from 500 redraws of whole routes |
 | `rivals.spirit.middle.routes` | 108 | `rivals.average` | routes that changed |
@@ -1121,6 +1164,7 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `rivals.spirit_low_fares.early.clear` | no | `rivals.average` | the interval leaves out zero |
 | `rivals.spirit_low_fares.early.earlier` | +2.1% | `rivals.average` | the same gap before the change. 154 rows on 99 routes, against 525 |
 | `rivals.spirit_low_fares.early.earlier.interval` | -1.6% to +5.8% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.spirit_low_fares.early.earlier.routes` | 99 | `rivals.average` | routes this check could use |
 | `rivals.spirit_low_fares.early.earlier.together` | yes | `rivals.average` | the groups moved together before the change |
 | `rivals.spirit_low_fares.early.interval` | -8.9% to +1.6% | `rivals.average` | 95%, from 500 redraws of whole routes |
 | `rivals.spirit_low_fares.early.routes` | 105 | `rivals.average` | routes that changed |
@@ -1128,6 +1172,7 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `rivals.spirit_low_fares.late.clear` | no | `rivals.average` | the interval leaves out zero |
 | `rivals.spirit_low_fares.late.earlier` | -0.2% | `rivals.average` | the same gap before the change. 199 rows on 108 routes, against 1,787 |
 | `rivals.spirit_low_fares.late.earlier.interval` | -4.6% to +3.3% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.spirit_low_fares.late.earlier.routes` | 108 | `rivals.average` | routes this check could use |
 | `rivals.spirit_low_fares.late.earlier.together` | yes | `rivals.average` | the groups moved together before the change |
 | `rivals.spirit_low_fares.late.interval` | -1.6% to +11.2% | `rivals.average` | 95%, from 500 redraws of whole routes |
 | `rivals.spirit_low_fares.late.routes` | 108 | `rivals.average` | routes that changed |
@@ -1135,6 +1180,7 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `rivals.spirit_low_fares.middle.clear` | no | `rivals.average` | the interval leaves out zero |
 | `rivals.spirit_low_fares.middle.earlier` | +0.9% | `rivals.average` | the same gap before the change. 199 rows on 108 routes, against 1,653 |
 | `rivals.spirit_low_fares.middle.earlier.interval` | -3.0% to +4.7% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.spirit_low_fares.middle.earlier.routes` | 108 | `rivals.average` | routes this check could use |
 | `rivals.spirit_low_fares.middle.earlier.together` | yes | `rivals.average` | the groups moved together before the change |
 | `rivals.spirit_low_fares.middle.interval` | -4.8% to +6.5% | `rivals.average` | 95%, from 500 redraws of whole routes |
 | `rivals.spirit_low_fares.middle.routes` | 108 | `rivals.average` | routes that changed |
@@ -1142,6 +1188,7 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `rivals.spirit_route.early.clear` | no | `rivals.average` | the interval leaves out zero |
 | `rivals.spirit_route.early.earlier` | +9.1% | `rivals.average` | the same gap before the change. 105 rows on 105 routes, against 566 |
 | `rivals.spirit_route.early.earlier.interval` | +5.8% to +12.7% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.spirit_route.early.earlier.routes` | 105 | `rivals.average` | routes this check could use |
 | `rivals.spirit_route.early.earlier.together` | no | `rivals.average` | the groups moved together before the change |
 | `rivals.spirit_route.early.interval` | -1.1% to +5.5% | `rivals.average` | 95%, from 500 redraws of whole routes |
 | `rivals.spirit_route.early.routes` | 107 | `rivals.average` | routes that changed |
@@ -1149,6 +1196,7 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `rivals.spirit_route.late.clear` | yes | `rivals.average` | the interval leaves out zero |
 | `rivals.spirit_route.late.earlier` | -9.7% | `rivals.average` | the same gap before the change. 123 rows on 123 routes, against 1,792 |
 | `rivals.spirit_route.late.earlier.interval` | -12.2% to -7.0% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.spirit_route.late.earlier.routes` | 123 | `rivals.average` | routes this check could use |
 | `rivals.spirit_route.late.earlier.together` | no | `rivals.average` | the groups moved together before the change |
 | `rivals.spirit_route.late.interval` | +6.4% to +16.0% | `rivals.average` | 95%, from 500 redraws of whole routes |
 | `rivals.spirit_route.late.routes` | 118 | `rivals.average` | routes that changed |
@@ -1156,6 +1204,7 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `rivals.spirit_route.middle.clear` | yes | `rivals.average` | the interval leaves out zero |
 | `rivals.spirit_route.middle.earlier` | +1.9% | `rivals.average` | the same gap before the change. 122 rows on 122 routes, against 1,656 |
 | `rivals.spirit_route.middle.earlier.interval` | -0.9% to +4.8% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.spirit_route.middle.earlier.routes` | 122 | `rivals.average` | routes this check could use |
 | `rivals.spirit_route.middle.earlier.together` | yes | `rivals.average` | the groups moved together before the change |
 | `rivals.spirit_route.middle.interval` | +5.2% to +14.2% | `rivals.average` | 95%, from 500 redraws of whole routes |
 | `rivals.spirit_route.middle.routes` | 118 | `rivals.average` | routes that changed |
@@ -1163,6 +1212,7 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `rivals.spirit_travelers.early.clear` | no | `rivals.average` | the interval leaves out zero |
 | `rivals.spirit_travelers.early.earlier` | +84.0% | `rivals.average` | the same gap before the change. 105 rows on 105 routes, against 566 |
 | `rivals.spirit_travelers.early.earlier.interval` | +62.8% to +106.1% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.spirit_travelers.early.earlier.routes` | 105 | `rivals.average` | routes this check could use |
 | `rivals.spirit_travelers.early.earlier.together` | no | `rivals.average` | the groups moved together before the change |
 | `rivals.spirit_travelers.early.interval` | -4.8% to +10.2% | `rivals.average` | 95%, from 500 redraws of whole routes |
 | `rivals.spirit_travelers.early.routes` | 107 | `rivals.average` | routes that changed |
@@ -1170,6 +1220,7 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `rivals.spirit_travelers.late.clear` | yes | `rivals.average` | the interval leaves out zero |
 | `rivals.spirit_travelers.late.earlier` | +19.8% | `rivals.average` | the same gap before the change. 123 rows on 123 routes, against 1,792 |
 | `rivals.spirit_travelers.late.earlier.interval` | +14.3% to +26.0% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.spirit_travelers.late.earlier.routes` | 123 | `rivals.average` | routes this check could use |
 | `rivals.spirit_travelers.late.earlier.together` | no | `rivals.average` | the groups moved together before the change |
 | `rivals.spirit_travelers.late.interval` | -16.9% to -7.9% | `rivals.average` | 95%, from 500 redraws of whole routes |
 | `rivals.spirit_travelers.late.routes` | 118 | `rivals.average` | routes that changed |
@@ -1177,6 +1228,7 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `rivals.spirit_travelers.middle.clear` | yes | `rivals.average` | the interval leaves out zero |
 | `rivals.spirit_travelers.middle.earlier` | +50.7% | `rivals.average` | the same gap before the change. 122 rows on 122 routes, against 1,656 |
 | `rivals.spirit_travelers.middle.earlier.interval` | +40.5% to +60.6% | `rivals.average` | 95%, from 500 redraws of whole routes |
+| `rivals.spirit_travelers.middle.earlier.routes` | 122 | `rivals.average` | routes this check could use |
 | `rivals.spirit_travelers.middle.earlier.together` | no | `rivals.average` | the groups moved together before the change |
 | `rivals.spirit_travelers.middle.interval` | -9.2% to -0.5% | `rivals.average` | 95%, from 500 redraws of whole routes |
 | `rivals.spirit_travelers.middle.routes` | 118 | `rivals.average` | routes that changed |
@@ -1200,18 +1252,26 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `sim.high.fixed.range` | $17,250 to $29,440 | `simulate.play` | simulated: the middle 80% of 20,000 flights |
 | `sim.high.fixed.revenue` | $24,510 | `simulate.solve` | simulated: average revenue from one flight |
 | `sim.high.fixed.sold_out` | 26% | `simulate.play` | simulated: flights that sold every seat |
+| `sim.high.fixed_over_today` | -1.1% | `simulate.solve` | simulated: average revenue |
 | `sim.high.ladder.fares` | $210, $210, $270 | `simulate.solve` | early, middle and late |
 | `sim.high.ladder.full` | 81% | `simulate.solve` | simulated: average share of seats sold |
 | `sim.high.ladder.range` | $17,460 to $30,300 | `simulate.play` | simulated: the middle 80% of 20,000 flights |
 | `sim.high.ladder.revenue` | $24,849 | `simulate.solve` | simulated: average revenue from one flight |
 | `sim.high.ladder.sold_out` | 22% | `simulate.play` | simulated: flights that sold every seat |
 | `sim.high.ladder_over_fixed` | +1.4% | `simulate.solve` | simulated: average revenue |
+| `sim.high.ladder_over_today` | +0.3% | `simulate.solve` | simulated: average revenue |
 | `sim.high.seats.full` | 94% | `simulate.solve` | simulated: average share of seats sold |
 | `sim.high.seats.range` | $19,100 to $31,580 | `simulate.play` | simulated: the middle 80% of 20,000 flights |
 | `sim.high.seats.revenue` | $26,056 | `simulate.solve` | simulated: average revenue from one flight |
 | `sim.high.seats.sold_out` | 32% | `simulate.play` | simulated: flights that sold every seat |
 | `sim.high.seats_over_fixed` | +6.3% | `simulate.solve` | simulated: average revenue |
 | `sim.high.seats_over_ladder` | +4.9% | `simulate.solve` | simulated: average revenue |
+| `sim.high.seats_over_today` | +5.1% | `simulate.solve` | simulated: average revenue |
+| `sim.high.today.fares` | $230, $208, $284 | `simulate.solve` | early, middle and late |
+| `sim.high.today.full` | 79% | `simulate.solve` | simulated: average share of seats sold |
+| `sim.high.today.range` | $17,219 to $31,089 | `simulate.play` | simulated: the middle 80% of 20,000 flights |
+| `sim.high.today.revenue` | $24,786 | `simulate.solve` | simulated: average revenue from one flight |
+| `sim.high.today.sold_out` | 18% | `simulate.play` | simulated: flights that sold every seat |
 | `sim.late.fare` | $284 | `report.flight_settings` | average fare paid in the window |
 | `sim.late.mix` | 47% | `report.flight_settings` | share of passengers in the window |
 | `sim.low.fixed.fares` | $360 | `simulate.solve` | early, middle and late |
@@ -1219,30 +1279,40 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `sim.low.fixed.range` | $17,640 to $34,920 | `simulate.play` | simulated: the middle 80% of 20,000 flights |
 | `sim.low.fixed.revenue` | $26,262 | `simulate.solve` | simulated: average revenue from one flight |
 | `sim.low.fixed.sold_out` | 0% | `simulate.play` | simulated: flights that sold every seat |
+| `sim.low.fixed_over_today` | +6.0% | `simulate.solve` | simulated: average revenue |
 | `sim.low.ladder.fares` | $270, $270, $480 | `simulate.solve` | early, middle and late |
 | `sim.low.ladder.full` | 59% | `simulate.solve` | simulated: average share of seats sold |
 | `sim.low.ladder.range` | $18,330 to $36,570 | `simulate.play` | simulated: the middle 80% of 20,000 flights |
 | `sim.low.ladder.revenue` | $27,356 | `simulate.solve` | simulated: average revenue from one flight |
 | `sim.low.ladder.sold_out` | 0% | `simulate.play` | simulated: flights that sold every seat |
 | `sim.low.ladder_over_fixed` | +4.2% | `simulate.solve` | simulated: average revenue |
+| `sim.low.ladder_over_today` | +10.4% | `simulate.solve` | simulated: average revenue |
 | `sim.low.seats.full` | 60% | `simulate.solve` | simulated: average share of seats sold |
 | `sim.low.seats.range` | $18,350 to $36,641 | `simulate.play` | simulated: the middle 80% of 20,000 flights |
 | `sim.low.seats.revenue` | $27,365 | `simulate.solve` | simulated: average revenue from one flight |
 | `sim.low.seats.sold_out` | 0% | `simulate.play` | simulated: flights that sold every seat |
 | `sim.low.seats_over_fixed` | +4.2% | `simulate.solve` | simulated: average revenue |
 | `sim.low.seats_over_ladder` | +0.0% | `simulate.solve` | simulated: average revenue |
+| `sim.low.seats_over_today` | +10.4% | `simulate.solve` | simulated: average revenue |
+| `sim.low.today.fares` | $230, $208, $284 | `simulate.solve` | early, middle and late |
+| `sim.low.today.full` | 79% | `simulate.solve` | simulated: average share of seats sold |
+| `sim.low.today.range` | $17,140 to $31,102 | `simulate.play` | simulated: the middle 80% of 20,000 flights |
+| `sim.low.today.revenue` | $24,786 | `simulate.solve` | simulated: average revenue from one flight |
+| `sim.low.today.sold_out` | 18% | `simulate.play` | simulated: flights that sold every seat |
 | `sim.middle.fare` | $208 | `report.flight_settings` | average fare paid in the window |
 | `sim.middle.fixed.fares` | $250 | `simulate.solve` | early, middle and late |
 | `sim.middle.fixed.full` | 75% | `simulate.solve` | simulated: average share of seats sold |
 | `sim.middle.fixed.range` | $16,500 to $32,000 | `simulate.play` | simulated: the middle 80% of 20,000 flights |
 | `sim.middle.fixed.revenue` | $24,095 | `simulate.solve` | simulated: average revenue from one flight |
 | `sim.middle.fixed.sold_out` | 12% | `simulate.play` | simulated: flights that sold every seat |
+| `sim.middle.fixed_over_today` | -2.8% | `simulate.solve` | simulated: average revenue |
 | `sim.middle.ladder.fares` | $210, $210, $350 | `simulate.solve` | early, middle and late |
 | `sim.middle.ladder.full` | 73% | `simulate.solve` | simulated: average share of seats sold |
 | `sim.middle.ladder.range` | $17,150 to $33,180 | `simulate.play` | simulated: the middle 80% of 20,000 flights |
 | `sim.middle.ladder.revenue` | $25,190 | `simulate.solve` | simulated: average revenue from one flight |
 | `sim.middle.ladder.sold_out` | 8% | `simulate.play` | simulated: flights that sold every seat |
 | `sim.middle.ladder_over_fixed` | +4.5% | `simulate.solve` | simulated: average revenue |
+| `sim.middle.ladder_over_today` | +1.6% | `simulate.solve` | simulated: average revenue |
 | `sim.middle.mix` | 43% | `report.flight_settings` | share of passengers in the window |
 | `sim.middle.seats.full` | 85% | `simulate.solve` | simulated: average share of seats sold |
 | `sim.middle.seats.range` | $17,480 to $32,710 | `simulate.play` | simulated: the middle 80% of 20,000 flights |
@@ -1250,6 +1320,12 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `sim.middle.seats.sold_out` | 15% | `simulate.play` | simulated: flights that sold every seat |
 | `sim.middle.seats_over_fixed` | +5.7% | `simulate.solve` | simulated: average revenue |
 | `sim.middle.seats_over_ladder` | +1.1% | `simulate.solve` | simulated: average revenue |
+| `sim.middle.seats_over_today` | +2.8% | `simulate.solve` | simulated: average revenue |
+| `sim.middle.today.fares` | $230, $208, $284 | `simulate.solve` | early, middle and late |
+| `sim.middle.today.full` | 79% | `simulate.solve` | simulated: average share of seats sold |
+| `sim.middle.today.range` | $17,173 to $31,102 | `simulate.play` | simulated: the middle 80% of 20,000 flights |
+| `sim.middle.today.revenue` | $24,786 | `simulate.solve` | simulated: average revenue from one flight |
+| `sim.middle.today.sold_out` | 18% | `simulate.play` | simulated: flights that sold every seat |
 | `sim.seats` | 128 | `report.flight_settings` | average seats on a domestic flight, 202510 to 202609 |
 
 ## tickets
@@ -1262,36 +1338,14 @@ The exact values are in [results/results.json](results/results.json) under the s
 
 | Key | Shown as | Made by | Note |
 |---|---|---|---|
-| `windows.AA.early_over_middle` | +1% | `sitedata.register_same_route` | 4,352 routes and months |
-| `windows.AA.late_over_middle` | +38% | `sitedata.register_same_route` | 4,352 routes and months |
-| `windows.AS.early_over_middle` | -1% | `sitedata.register_same_route` | 2,930 routes and months |
-| `windows.AS.late_over_middle` | +35% | `sitedata.register_same_route` | 2,930 routes and months |
-| `windows.B6.early_over_middle` | -2% | `sitedata.register_same_route` | 1,868 routes and months |
-| `windows.B6.late_over_middle` | +38% | `sitedata.register_same_route` | 1,868 routes and months |
-| `windows.DL.early_over_middle` | -1% | `sitedata.register_same_route` | 4,972 routes and months |
-| `windows.DL.late_over_middle` | +46% | `sitedata.register_same_route` | 4,972 routes and months |
-| `windows.F9.early_over_middle` | +9% | `sitedata.register_same_route` | 1,120 routes and months |
-| `windows.F9.late_over_middle` | +30% | `sitedata.register_same_route` | 1,120 routes and months |
-| `windows.G4.early_over_middle` | +54% | `sitedata.register_same_route` | 597 routes and months |
-| `windows.G4.late_over_middle` | -22% | `sitedata.register_same_route` | 597 routes and months |
-| `windows.MX.early_over_middle` | -8% | `sitedata.register_same_route` | 897 routes and months |
-| `windows.MX.late_over_middle` | +23% | `sitedata.register_same_route` | 897 routes and months |
-| `windows.NK.early_over_middle` | +7% | `sitedata.register_same_route` | 345 routes and months |
-| `windows.NK.late_over_middle` | +43% | `sitedata.register_same_route` | 345 routes and months |
-| `windows.SY.early_over_middle` | -17% | `sitedata.register_same_route` | 491 routes and months |
-| `windows.SY.late_over_middle` | +20% | `sitedata.register_same_route` | 491 routes and months |
-| `windows.UA.early_over_middle` | -0% | `sitedata.register_same_route` | 3,930 routes and months |
-| `windows.UA.late_over_middle` | +36% | `sitedata.register_same_route` | 3,930 routes and months |
-| `windows.WN.early_over_middle` | +2% | `sitedata.register_same_route` | 7,070 routes and months |
-| `windows.WN.late_over_middle` | +63% | `sitedata.register_same_route` | 7,070 routes and months |
-| `windows.XP.early_over_middle` | -11% | `sitedata.register_same_route` | 288 routes and months |
-| `windows.XP.late_over_middle` | +37% | `sitedata.register_same_route` | 288 routes and months |
-| `windows.early.fare` | $228 | `sitedata.register_same_route` | same airline, route and month in all three windows, 28,880 of them |
-| `windows.early_over_middle` | 0.0% | `sitedata.register_same_route` | gap between 91 or more days ahead and 22 to 90, either way |
-| `windows.early_over_middle.most` | 6% | `sitedata.register_same_route` | the largest gap in any month, either way |
-| `windows.late.fare` | $325 | `sitedata.register_same_route` | same airline, route and month in all three windows, 28,880 of them |
-| `windows.late_over_middle` | 42% | `sitedata.register_same_route` | how much more, bought 0 to 21 days ahead against 22 to 90 |
-| `windows.middle.fare` | $228 | `sitedata.register_same_route` | same airline, route and month in all three windows, 28,880 of them |
+| `windows.G4.early_over_middle` | +52% | `sitedata.register_same_route` | Allegiant, bought 91 or more days ahead against 22 to 90. 597 routes and months, weighted by everyone who flew |
+| `windows.early.fare` | $210 | `sitedata.register_same_route` | same airline, route and month in all three windows, 28,880 of them, weighted by everyone who flew |
+| `windows.early_over_middle` | 1.0% | `sitedata.register_same_route` | gap between 91 or more days ahead and 22 to 90, either way. The largest of four weightings |
+| `windows.late.fare` | $308 | `sitedata.register_same_route` | same airline, route and month in all three windows, 28,880 of them, weighted by everyone who flew |
+| `windows.late_over_middle` | 48% | `sitedata.register_same_route` | how much more, bought 0 to 21 days ahead against 22 to 90, weighted by everyone who flew |
+| `windows.late_over_middle.least` | 42% | `sitedata.register_same_route` | the lowest of four weightings |
+| `windows.late_over_middle.most` | 49% | `sitedata.register_same_route` | the highest of four weightings |
+| `windows.middle.fare` | $208 | `sitedata.register_same_route` | same airline, route and month in all three windows, 28,880 of them, weighted by everyone who flew |
 
 ## workbook
 
@@ -1319,7 +1373,7 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `workbook.Sun Country.revenue` | $91 million | `workbook.rows` | Sun Country, July to September 2026 |
 | `workbook.United.passengers` | 9,692,808 | `workbook.rows` | United, July to September 2026 |
 | `workbook.United.revenue` | $3,010 million | `workbook.rows` | United, July to September 2026 |
-| `workbook.checks` | 37 | `exceltools.finish` | checks on the Checks sheet, all passing |
+| `workbook.checks` | 38 | `exceltools.finish` | checks on the Checks sheet, all passing |
 | `workbook.compared` | 9,296 | `exceltools.prove` | numbers the workbook's formulas gave that match Python |
 | `workbook.compared_routes` | 396 | `exceltools.prove` | airline routes picked in Excel to compare them |
 | `workbook.marked` | 275 | `workbook.rows` | routes marked worth a look |
@@ -1327,6 +1381,7 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `workbook.passengers` | 59,706,148 | `workbook.rows` | estimated passengers, July to September 2026 |
 | `workbook.price_effect` | $2.43 billion | `workbook.rows` | of the change in revenue that came from fares |
 | `workbook.revenue` | $15.59 billion | `workbook.rows` | what they paid, taxes included |
-| `workbook.revenue_ago` | $12.80 billion | `workbook.rows` | a year earlier, in windows that can be compared |
+| `workbook.revenue_ago` | $12.80 billion | `workbook.rows` | a year earlier, on those same routes and windows |
+| `workbook.revenue_matched` | $15.22 billion | `workbook.rows` | of that, on routes and windows that also have a fare from a year earlier |
 | `workbook.routes` | 4,538 | `workbook.rows` | airline routes in the workbook |
 | `workbook.rows` | 12,518 | `workbook.rows` | fares by airline, route and window |

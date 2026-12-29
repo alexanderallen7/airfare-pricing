@@ -9,7 +9,7 @@
   "note": "",
   "source": "windows.gap",
   "text": "-35%",
-  "value": -0.3522545012911765
+  "value": -0.35225450129117664
  },
  "allegiant.202509.gap": {
   "note": "",
@@ -33,7 +33,7 @@
   "note": "",
   "source": "windows.gap",
   "text": "-4%",
-  "value": -0.03718187511094828
+  "value": -0.037181875110948504
  },
  "allegiant.202601.gap": {
   "note": "",
@@ -69,7 +69,7 @@
   "note": "",
   "source": "windows.gap",
   "text": "-25%",
-  "value": -0.25451993474094936
+  "value": -0.25451993474094947
  },
  "allegiant.202607.gap": {
   "note": "",
@@ -87,7 +87,7 @@
   "note": "",
   "source": "windows.gap",
   "text": "-36%",
-  "value": -0.3626763541811677
+  "value": -0.36267635418116784
  },
  "allegiant.flat_tax.21AP": {
   "note": "each way, middle of 3,559,013 tickets",
@@ -380,6 +380,45 @@
   "text": "123,834,221",
   "value": 123834221
  },
+ "clean.months.last_month.interval": {
+  "note": "95% interval with each of the 9 months as one observation",
+  "source": "grade.by_month",
+  "text": "0.22 to 1.43 points",
+  "value": [
+   0.002198882521153968,
+   0.01431543665112832
+  ]
+ },
+ "clean.months.last_month.lead": {
+  "note": "the model's lead over last month's fare, every month counting the same",
+  "source": "grade.by_month",
+  "text": "0.83 points",
+  "value": 0.008257159586141144
+ },
+ "clean.months.moved.202608": {
+  "note": "the model's lead over the moved fare in one month",
+  "source": "grade.by_month",
+  "text": "0.12 points",
+  "value": 0.0012357157047467038
+ },
+ "clean.months.moved.202609": {
+  "note": "the model's lead over the moved fare in one month",
+  "source": "grade.by_month",
+  "text": "0.75 points",
+  "value": 0.007482762255260025
+ },
+ "clean.no_index.all": {
+  "note": "the model's miss without the two price indexes",
+  "source": "models.walk",
+  "text": "9.02%",
+  "value": 0.0902193690940727
+ },
+ "clean.no_index.second": {
+  "note": "the model's miss without the two price indexes",
+  "source": "models.walk",
+  "text": "6.62%",
+  "value": 0.06615878820204903
+ },
  "clean.ranges.202601": {
   "note": "",
   "source": "grade.held",
@@ -463,6 +502,18 @@
   "source": "grade.other_scores",
   "text": "66%",
   "value": 0.6595866748088522
+ },
+ "clean.scores.level": {
+  "note": "how far off the model's average over all tickets was in a typical test month, either way",
+  "source": "report.register_test",
+  "text": "3.9%",
+  "value": 0.03924988345013329
+ },
+ "clean.scores.level_recent": {
+  "note": "the furthest off it was in July, August and September 2026",
+  "source": "report.register_test",
+  "text": "1.0%",
+  "value": 0.010448700697761553
  },
  "clean.scores.regression.dollars": {
   "note": "average miss in dollars",
@@ -1201,6 +1252,36 @@
   "source": "report.register_test",
   "text": "6.52%",
   "value": 0.06524477800708749
+ },
+ "clean.weights.all": {
+  "note": "August and September 2026 with 1.0 on the airline's difference a year earlier and 1.0 on the route's, in place of 0.7 and 0.3",
+  "source": "models.with_weights",
+  "text": "7.50%",
+  "value": 0.07504821334528733
+ },
+ "clean.weights.half": {
+  "note": "August and September 2026 with 0.5 on the airline's difference a year earlier and 0.0 on the route's, in place of 0.7 and 0.3",
+  "source": "models.with_weights",
+  "text": "6.77%",
+  "value": 0.06765780318751453
+ },
+ "clean.weights.no_route_past": {
+  "note": "August and September 2026 with 1.0 on the airline's difference a year earlier and 0.0 on the route's, in place of 0.7 and 0.3",
+  "source": "models.with_weights",
+  "text": "6.71%",
+  "value": 0.06712432312485637
+ },
+ "clean.weights.none": {
+  "note": "August and September 2026 with 0.0 on the airline's difference a year earlier and 0.0 on the route's, in place of 0.7 and 0.3",
+  "source": "models.with_weights",
+  "text": "7.05%",
+  "value": 0.07052658812704779
+ },
+ "current.airlines": {
+  "note": "",
+  "source": "sitedata.register",
+  "text": "27",
+  "value": 27
  },
  "current.all.change": {
   "note": "",
@@ -2141,6 +2222,33 @@
    -0.0016689549622030987
   ]
  },
+ "first.months.last_month.interval": {
+  "note": "95% interval with each of the 9 months as one observation",
+  "source": "grade.by_month",
+  "text": "0.21 to 1.45 points",
+  "value": [
+   0.002054086247983024,
+   0.014496822228639242
+  ]
+ },
+ "first.months.last_month.lead": {
+  "note": "the model's lead over last month's fare, every month counting the same",
+  "source": "grade.by_month",
+  "text": "0.83 points",
+  "value": 0.008275454238311133
+ },
+ "first.months.moved.202608": {
+  "note": "the model's lead over the moved fare in one month",
+  "source": "grade.by_month",
+  "text": "0.14 points",
+  "value": 0.0014074814724667623
+ },
+ "first.months.moved.202609": {
+  "note": "the model's lead over the moved fare in one month",
+  "source": "grade.by_month",
+  "text": "0.76 points",
+  "value": 0.007624671446188003
+ },
  "first.ranges.202601": {
   "note": "",
   "source": "grade.held",
@@ -2224,6 +2332,18 @@
   "source": "grade.other_scores",
   "text": "66%",
   "value": 0.6582500963070089
+ },
+ "first.scores.level": {
+  "note": "how far off the model's average over all tickets was in a typical test month, either way",
+  "source": "report.register_test",
+  "text": "3.9%",
+  "value": 0.03941458460584603
+ },
+ "first.scores.level_recent": {
+  "note": "the furthest off it was in July, August and September 2026",
+  "source": "report.register_test",
+  "text": "1.2%",
+  "value": 0.012000432990360209
  },
  "first.scores.regression.dollars": {
   "note": "average miss in dollars",
@@ -3195,7 +3315,7 @@
   "note": "late fares against middle ones on the same 11,350 routes and months",
   "source": "windows.gap",
   "text": "+43%",
-  "value": 0.4266241940742077
+  "value": 0.42662419407420793
  },
  "late.AA.lower": {
   "note": "share of routes and months where the late fare was lower",
@@ -3207,7 +3327,7 @@
   "note": "late fares against middle ones on the same 4,113 routes and months",
   "source": "windows.gap",
   "text": "+46%",
-  "value": 0.4583648349278071
+  "value": 0.45836483492780866
  },
  "late.AS.lower": {
   "note": "share of routes and months where the late fare was lower",
@@ -3273,7 +3393,7 @@
   "note": "late fares against middle ones on the same 3,537 routes and months",
   "source": "windows.gap",
   "text": "+32%",
-  "value": 0.3168171815621825
+  "value": 0.3168171815621823
  },
  "late.MX.lower": {
   "note": "share of routes and months where the late fare was lower",
@@ -3285,7 +3405,7 @@
   "note": "late fares against middle ones on the same 1,916 routes and months",
   "source": "windows.gap",
   "text": "+54%",
-  "value": 0.5401642610731683
+  "value": 0.5401642610731665
  },
  "late.NK.lower": {
   "note": "share of routes and months where the late fare was lower",
@@ -3309,7 +3429,7 @@
   "note": "late fares against middle ones on the same 8,565 routes and months",
   "source": "windows.gap",
   "text": "+43%",
-  "value": 0.43137282134106725
+  "value": 0.43137282134106747
  },
  "late.UA.lower": {
   "note": "share of routes and months where the late fare was lower",
@@ -3340,6 +3460,18 @@
   "source": "windows.gap",
   "text": "7%",
   "value": 0.07274826789838337
+ },
+ "late.kind.one_way": {
+  "note": "late fares against middle ones at those airlines, on this kind of ticket alone. 49,861 routes and months",
+  "source": "windows.gap",
+  "text": "55%",
+  "value": 0.5532107861830646
+ },
+ "late.kind.round_trip": {
+  "note": "late fares against middle ones at those airlines, on this kind of ticket alone. 53,714 routes and months",
+  "source": "windows.gap",
+  "text": "41%",
+  "value": 0.4089183888269181
  },
  "late.others": {
   "note": "airlines other than Allegiant",
@@ -3897,13 +4029,13 @@
   "note": "July to December 2025, used to choose",
   "source": "normal.miss",
   "text": "16.1%",
-  "value": 0.16127656250740224
+  "value": 0.16127656250740222
  },
  "normal.2025.regression": {
   "note": "July to December 2025, used to choose",
   "source": "normal.miss",
   "text": "13.5%",
-  "value": 0.13523949166730204
+  "value": 0.13523949166730193
  },
  "normal.2025.trees": {
   "note": "July to December 2025, used to choose",
@@ -3934,15 +4066,15 @@
   "source": "normal.compare",
   "text": "4.4 to 5.5 points",
   "value": [
-   -0.05468104441966938,
-   -0.043575012965932455
+   -0.05468104441966941,
+   -0.043575012965932594
   ]
  },
  "normal.regression": {
   "note": "average miss on unseen routes, January to September 2026",
   "source": "normal.miss",
   "text": "13.7%",
-  "value": 0.1374713931999744
+  "value": 0.13747139319997434
  },
  "normal.routes": {
   "note": "airport pairs",
@@ -3960,7 +4092,7 @@
   "note": "fewer passengers expected from a $5 higher price, on an average fare of $292",
   "source": "planner.routes_needed",
   "text": "1.9%",
-  "value": 0.01888768414417074
+  "value": 0.018710429568454034
  },
  "planner.AA.fare.month": {
   "note": "typical change in one month between the airline's routes, beyond its average change",
@@ -4001,8 +4133,8 @@
  "planner.AS.drop": {
   "note": "fewer passengers expected from a $5 higher price, on an average fare of $252",
   "source": "planner.routes_needed",
-  "text": "2.3%",
-  "value": 0.02255722615595383
+  "text": "2.2%",
+  "value": 0.022304714150491844
  },
  "planner.AS.fare.month": {
   "note": "typical change in one month between the airline's routes, beyond its average change",
@@ -4043,8 +4175,8 @@
  "planner.B6.drop": {
   "note": "fewer passengers expected from a $5 higher price, on an average fare of $231",
   "source": "planner.routes_needed",
-  "text": "2.5%",
-  "value": 0.02457811603310859
+  "text": "2.4%",
+  "value": 0.024278533549030312
  },
  "planner.B6.fare.month": {
   "note": "typical change in one month between the airline's routes, beyond its average change",
@@ -4086,7 +4218,7 @@
   "note": "fewer passengers expected from a $5 higher price, on an average fare of $312",
   "source": "planner.routes_needed",
   "text": "1.8%",
-  "value": 0.01774622718050468
+  "value": 0.01758969023874235
  },
  "planner.DL.fare.month": {
   "note": "typical change in one month between the airline's routes, beyond its average change",
@@ -4127,8 +4259,8 @@
  "planner.F9.drop": {
   "note": "fewer passengers expected from a $5 higher price, on an average fare of $124",
   "source": "planner.routes_needed",
-  "text": "4.4%",
-  "value": 0.04387296035439688
+  "text": "4.3%",
+  "value": 0.0429244637128362
  },
  "planner.F9.fare.month": {
   "note": "typical change in one month between the airline's routes, beyond its average change",
@@ -4169,8 +4301,8 @@
  "planner.G4.drop": {
   "note": "fewer passengers expected from a $5 higher price, on an average fare of $93",
   "source": "planner.routes_needed",
-  "text": "5.6%",
-  "value": 0.05579201973681817
+  "text": "5.4%",
+  "value": 0.05426419017983364
  },
  "planner.G4.fare.month": {
   "note": "typical change in one month between the airline's routes, beyond its average change",
@@ -4211,8 +4343,8 @@
  "planner.MX.drop": {
   "note": "fewer passengers expected from a $5 higher price, on an average fare of $128",
   "source": "planner.routes_needed",
-  "text": "4.4%",
-  "value": 0.043770119018575825
+  "text": "4.3%",
+  "value": 0.042826031724851
  },
  "planner.MX.fare.month": {
   "note": "typical change in one month between the airline's routes, beyond its average change",
@@ -4254,7 +4386,7 @@
   "note": "fewer passengers expected from a $5 higher price, on an average fare of $166",
   "source": "planner.routes_needed",
   "text": "3.5%",
-  "value": 0.0353470921886092
+  "value": 0.03472967968173957
  },
  "planner.SY.fare.month": {
   "note": "typical change in one month between the airline's routes, beyond its average change",
@@ -4295,8 +4427,8 @@
  "planner.UA.drop": {
   "note": "fewer passengers expected from a $5 higher price, on an average fare of $297",
   "source": "planner.routes_needed",
-  "text": "1.9%",
-  "value": 0.018507227122393492
+  "text": "1.8%",
+  "value": 0.018337020032350715
  },
  "planner.UA.fare.month": {
   "note": "typical change in one month between the airline's routes, beyond its average change",
@@ -4338,7 +4470,7 @@
   "note": "fewer passengers expected from a $5 higher price, on an average fare of $234",
   "source": "planner.routes_needed",
   "text": "2.4%",
-  "value": 0.024163956608516293
+  "value": 0.023874345614578907
  },
  "planner.WN.fare.month": {
   "note": "typical change in one month between the airline's routes, beyond its average change",
@@ -4379,8 +4511,8 @@
  "planner.XP.drop": {
   "note": "fewer passengers expected from a $5 higher price, on an average fare of $100",
   "source": "planner.routes_needed",
-  "text": "5.7%",
-  "value": 0.05702195296371332
+  "text": "5.5%",
+  "value": 0.05542666704519161
  },
  "planner.XP.fare.month": {
   "note": "typical change in one month between the airline's routes, beyond its average change",
@@ -4542,13 +4674,13 @@
   "note": "",
   "source": "normal.review",
   "text": "+67%",
-  "value": 0.6743949415119184
+  "value": 0.6743949415119166
  },
  "review.AA.first.normal": {
   "note": "",
   "source": "normal.review",
   "text": "$407",
-  "value": 406.7643611737669
+  "value": 406.76436117376727
  },
  "review.AA.first.passengers": {
   "note": "estimated, July to September 2026",
@@ -4566,13 +4698,13 @@
   "note": "the gap in the same months of 2025",
   "source": "normal.review",
   "text": "+66%",
-  "value": 0.6552593958829935
+  "value": 0.6552593958829922
  },
  "review.AA.typical": {
   "note": "half of the airline's routes are closer to normal than this",
   "source": "report.register_normal",
   "text": "6%",
-  "value": 0.06397443013808823
+  "value": 0.06397443013808805
  },
  "review.AS.first.fare": {
   "note": "",
@@ -4584,13 +4716,13 @@
   "note": "",
   "source": "normal.review",
   "text": "+106%",
-  "value": 1.056212631135284
+  "value": 1.056212631135283
  },
  "review.AS.first.normal": {
   "note": "",
   "source": "normal.review",
   "text": "$381",
-  "value": 380.8842188396221
+  "value": 380.8842188396223
  },
  "review.AS.first.passengers": {
   "note": "estimated, July to September 2026",
@@ -4614,25 +4746,25 @@
   "note": "half of the airline's routes are closer to normal than this",
   "source": "report.register_normal",
   "text": "7%",
-  "value": 0.06879484874341783
+  "value": 0.06879484874341803
  },
  "review.B6.first.fare": {
   "note": "",
   "source": "normal.review",
   "text": "$118",
-  "value": 117.6928656420426
+  "value": 117.69286564204252
  },
  "review.B6.first.gap": {
   "note": "",
   "source": "normal.review",
   "text": "-55%",
-  "value": -0.5460695655249338
+  "value": -0.5460695655249321
  },
  "review.B6.first.normal": {
   "note": "",
   "source": "normal.review",
   "text": "$259",
-  "value": 259.2751150914674
+  "value": 259.2751150914664
  },
  "review.B6.first.passengers": {
   "note": "estimated, July to September 2026",
@@ -4650,13 +4782,13 @@
   "note": "the gap in the same months of 2025",
   "source": "normal.review",
   "text": "-70%",
-  "value": -0.7006157033928374
+  "value": -0.7006157033928375
  },
  "review.B6.typical": {
   "note": "half of the airline's routes are closer to normal than this",
   "source": "report.register_normal",
   "text": "8%",
-  "value": 0.07801601649894511
+  "value": 0.07801601649894399
  },
  "review.DL.first.fare": {
   "note": "",
@@ -4668,13 +4800,13 @@
   "note": "",
   "source": "normal.review",
   "text": "-42%",
-  "value": -0.41619665961662333
+  "value": -0.41619665961662466
  },
  "review.DL.first.normal": {
   "note": "",
   "source": "normal.review",
   "text": "$260",
-  "value": 259.52092735635244
+  "value": 259.520927356353
  },
  "review.DL.first.passengers": {
   "note": "estimated, July to September 2026",
@@ -4698,13 +4830,13 @@
   "note": "half of the airline's routes are closer to normal than this",
   "source": "report.register_normal",
   "text": "8%",
-  "value": 0.07537007068289836
+  "value": 0.07537007068289858
  },
  "review.F9.first.fare": {
   "note": "",
   "source": "normal.review",
   "text": "$136",
-  "value": 135.96298516250587
+  "value": 135.96298516250584
  },
  "review.F9.first.gap": {
   "note": "",
@@ -4716,7 +4848,7 @@
   "note": "",
   "source": "normal.review",
   "text": "$86",
-  "value": 86.25209810880864
+  "value": 86.25209810880861
  },
  "review.F9.first.passengers": {
   "note": "estimated, July to September 2026",
@@ -4734,13 +4866,13 @@
   "note": "the gap in the same months of 2025",
   "source": "normal.review",
   "text": "+12%",
-  "value": 0.11809550704024763
+  "value": 0.1180955070402474
  },
  "review.F9.typical": {
   "note": "half of the airline's routes are closer to normal than this",
   "source": "report.register_normal",
   "text": "9%",
-  "value": 0.09239543256148376
+  "value": 0.0923954325614839
  },
  "review.G4.first.fare": {
   "note": "",
@@ -4872,19 +5004,19 @@
   "note": "",
   "source": "normal.review",
   "text": "$1,513",
-  "value": 1513.1079985155866
+  "value": 1513.1079985155864
  },
  "review.UA.first.gap": {
   "note": "",
   "source": "normal.review",
   "text": "+105%",
-  "value": 1.0533298027252251
+  "value": 1.0533298027252287
  },
  "review.UA.first.normal": {
   "note": "",
   "source": "normal.review",
   "text": "$737",
-  "value": 736.9045131022575
+  "value": 736.9045131022563
  },
  "review.UA.first.passengers": {
   "note": "estimated, July to September 2026",
@@ -4902,31 +5034,31 @@
   "note": "the gap in the same months of 2025",
   "source": "normal.review",
   "text": "+126%",
-  "value": 1.255377098791123
+  "value": 1.2553770987911248
  },
  "review.UA.typical": {
   "note": "half of the airline's routes are closer to normal than this",
   "source": "report.register_normal",
   "text": "6%",
-  "value": 0.06258711496468855
+  "value": 0.06258711496468788
  },
  "review.WN.first.fare": {
   "note": "",
   "source": "normal.review",
   "text": "$137",
-  "value": 137.12878899533277
+  "value": 137.12878899533274
  },
  "review.WN.first.gap": {
   "note": "",
   "source": "normal.review",
   "text": "-37%",
-  "value": -0.3737690594745413
+  "value": -0.37376905947454175
  },
  "review.WN.first.normal": {
   "note": "",
   "source": "normal.review",
   "text": "$219",
-  "value": 218.97479048267812
+  "value": 218.97479048267823
  },
  "review.WN.first.passengers": {
   "note": "estimated, July to September 2026",
@@ -4950,7 +5082,7 @@
   "note": "half of the airline's routes are closer to normal than this",
   "source": "report.register_normal",
   "text": "7%",
-  "value": 0.07127995124812815
+  "value": 0.07127995124812768
  },
  "review.XP.first.fare": {
   "note": "",
@@ -5016,19 +5148,19 @@
   "note": "estimated, July to September 2026",
   "source": "normal.review",
   "text": "+$16.9 million",
-  "value": 16871322.4330426
+  "value": 16871322.433042787
  },
  "review.dollars.1.fare": {
   "note": "",
   "source": "normal.review",
   "text": "$549",
-  "value": 548.5218684219492
+  "value": 548.5218684219504
  },
  "review.dollars.1.gap": {
   "note": "",
   "source": "normal.review",
   "text": "+26%",
-  "value": 0.2639877365146257
+  "value": 0.2639877365146286
  },
  "review.dollars.1.normal": {
   "note": "",
@@ -5052,25 +5184,25 @@
   "note": "estimated, July to September 2026",
   "source": "normal.review",
   "text": "+$15.1 million",
-  "value": 15075668.908625595
+  "value": 15075668.908625621
  },
  "review.dollars.2.fare": {
   "note": "",
   "source": "normal.review",
   "text": "$562",
-  "value": 562.1955461256799
+  "value": 562.1955461256802
  },
  "review.dollars.2.gap": {
   "note": "",
   "source": "normal.review",
   "text": "+45%",
-  "value": 0.4529733401947642
+  "value": 0.4529733401947651
  },
  "review.dollars.2.normal": {
   "note": "",
   "source": "normal.review",
   "text": "$387",
-  "value": 386.92764042753896
+  "value": 386.92764042753885
  },
  "review.dollars.2.route": {
   "note": "JFK and LAX",
@@ -5088,25 +5220,25 @@
   "note": "estimated, July to September 2026",
   "source": "normal.review",
   "text": "+$13.5 million",
-  "value": 13475144.517521346
+  "value": 13475144.517521402
  },
  "review.dollars.3.fare": {
   "note": "",
   "source": "normal.review",
   "text": "$519",
-  "value": 518.8189687991298
+  "value": 518.8189687991304
  },
  "review.dollars.3.gap": {
   "note": "",
   "source": "normal.review",
   "text": "+17%",
-  "value": 0.17252495001837476
+  "value": 0.1725249500183752
  },
  "review.dollars.3.normal": {
   "note": "",
   "source": "normal.review",
   "text": "$442",
-  "value": 442.48010994648723
+  "value": 442.48010994648746
  },
  "review.dollars.3.route": {
   "note": "EWR and SFO",
@@ -5124,25 +5256,25 @@
   "note": "estimated, July to September 2026",
   "source": "normal.review",
   "text": "+$11.8 million",
-  "value": 11784790.626063198
+  "value": 11784790.626063142
  },
  "review.dollars.4.fare": {
   "note": "",
   "source": "normal.review",
   "text": "$541",
-  "value": 540.5594116918851
+  "value": 540.5594116918849
  },
  "review.dollars.4.gap": {
   "note": "",
   "source": "normal.review",
   "text": "+28%",
-  "value": 0.27538326830614124
+  "value": 0.2753832683061397
  },
  "review.dollars.4.normal": {
   "note": "",
   "source": "normal.review",
   "text": "$424",
-  "value": 423.8407584018344
+  "value": 423.84075840183465
  },
  "review.dollars.4.route": {
   "note": "JFK and SFO",
@@ -5160,25 +5292,25 @@
   "note": "estimated, July to September 2026",
   "source": "normal.review",
   "text": "+$8.1 million",
-  "value": 8134671.297232982
+  "value": 8134671.29723297
  },
  "review.dollars.5.fare": {
   "note": "",
   "source": "normal.review",
   "text": "$562",
-  "value": 562.4128567770563
+  "value": 562.412856777056
  },
  "review.dollars.5.gap": {
   "note": "",
   "source": "normal.review",
   "text": "+49%",
-  "value": 0.4907814141200326
+  "value": 0.49078141412003173
  },
  "review.dollars.5.normal": {
   "note": "",
   "source": "normal.review",
   "text": "$377",
-  "value": 377.26044304693266
+  "value": 377.2604430469327
  },
  "review.dollars.5.route": {
   "note": "JFK and SFO",
@@ -5267,6 +5399,12 @@
    0.025855403458936
   ]
  },
+ "rivals.entry.early.earlier.routes": {
+  "note": "routes this check could use",
+  "source": "rivals.average",
+  "text": "51",
+  "value": 51
+ },
  "rivals.entry.early.earlier.together": {
   "note": "the groups moved together before the change",
   "source": "rivals.average",
@@ -5292,7 +5430,7 @@
   "note": "beyond the comparison routes. 258 rows on 186 routes, against 2,737",
   "source": "rivals.average",
   "text": "-0.9%",
-  "value": -0.00850038563476696
+  "value": -0.008500385634766405
  },
  "rivals.entry.late.clear": {
   "note": "the interval leaves out zero",
@@ -5311,9 +5449,15 @@
   "source": "rivals.average",
   "text": "-1.6% to +1.8%",
   "value": [
-   -0.016067666482266096,
-   0.01840565094746971
+   -0.01606766648226765,
+   0.018405650947470598
   ]
+ },
+ "rivals.entry.late.earlier.routes": {
+  "note": "routes this check could use",
+  "source": "rivals.average",
+  "text": "118",
+  "value": 118
  },
  "rivals.entry.late.earlier.together": {
   "note": "the groups moved together before the change",
@@ -5326,8 +5470,8 @@
   "source": "rivals.average",
   "text": "-3.0% to +1.6%",
   "value": [
-   -0.03026717121447564,
-   0.016136259303527023
+   -0.030267171214478417,
+   0.0161362593035288
   ]
  },
  "rivals.entry.late.routes": {
@@ -5340,7 +5484,7 @@
   "note": "beyond the comparison routes. 255 rows on 184 routes, against 2,656",
   "source": "rivals.average",
   "text": "+0.4%",
-  "value": 0.0037989046857687114
+  "value": 0.0037989046857738185
  },
  "rivals.entry.middle.clear": {
   "note": "the interval leaves out zero",
@@ -5352,16 +5496,22 @@
   "note": "the same gap before the change. 149 rows on 114 routes, against 2,220",
   "source": "rivals.average",
   "text": "-0.9%",
-  "value": -0.00929399777731199
+  "value": -0.009293997777313878
  },
  "rivals.entry.middle.earlier.interval": {
   "note": "95%, from 500 redraws of whole routes",
   "source": "rivals.average",
   "text": "-3.3% to +0.9%",
   "value": [
-   -0.03267339521828616,
-   0.009249759206996444
+   -0.03267339521828572,
+   0.009249759206996
   ]
+ },
+ "rivals.entry.middle.earlier.routes": {
+  "note": "routes this check could use",
+  "source": "rivals.average",
+  "text": "114",
+  "value": 114
  },
  "rivals.entry.middle.earlier.together": {
   "note": "the groups moved together before the change",
@@ -5374,8 +5524,8 @@
   "source": "rivals.average",
   "text": "-3.4% to +3.5%",
   "value": [
-   -0.03419037253351498,
-   0.034547090317248674
+   -0.03419037253352075,
+   0.034547090317245566
   ]
  },
  "rivals.entry.middle.routes": {
@@ -5411,6 +5561,12 @@
    0.03640896143607675
   ]
  },
+ "rivals.exit.early.earlier.routes": {
+  "note": "routes this check could use",
+  "source": "rivals.average",
+  "text": "107",
+  "value": 107
+ },
  "rivals.exit.early.earlier.together": {
   "note": "the groups moved together before the change",
   "source": "rivals.average",
@@ -5436,7 +5592,7 @@
   "note": "beyond the comparison routes. 343 rows on 215 routes, against 2,737",
   "source": "rivals.average",
   "text": "+1.4%",
-  "value": 0.014308360854613511
+  "value": 0.014308360854613955
  },
  "rivals.exit.late.clear": {
   "note": "the interval leaves out zero",
@@ -5448,16 +5604,22 @@
   "note": "the same gap before the change. 251 rows on 154 routes, against 2,367",
   "source": "rivals.average",
   "text": "+2.5%",
-  "value": 0.02471048887590488
+  "value": 0.0247104888759071
  },
  "rivals.exit.late.earlier.interval": {
   "note": "95%, from 500 redraws of whole routes",
   "source": "rivals.average",
   "text": "+0.6% to +4.5%",
   "value": [
-   0.005608737014413334,
-   0.04534086807932636
+   0.005608737014412224,
+   0.04534086807932658
   ]
+ },
+ "rivals.exit.late.earlier.routes": {
+  "note": "routes this check could use",
+  "source": "rivals.average",
+  "text": "154",
+  "value": 154
  },
  "rivals.exit.late.earlier.together": {
   "note": "the groups moved together before the change",
@@ -5470,8 +5632,8 @@
   "source": "rivals.average",
   "text": "-0.3% to +3.3%",
   "value": [
-   -0.003281978555696785,
-   0.033012507998417595
+   -0.003281978555701226,
+   0.033012507998420926
   ]
  },
  "rivals.exit.late.routes": {
@@ -5484,7 +5646,7 @@
   "note": "beyond the comparison routes. 340 rows on 216 routes, against 2,656",
   "source": "rivals.average",
   "text": "-1.2%",
-  "value": -0.011974051794849006
+  "value": -0.011974051794849672
  },
  "rivals.exit.middle.clear": {
   "note": "the interval leaves out zero",
@@ -5496,16 +5658,22 @@
   "note": "the same gap before the change. 254 rows on 156 routes, against 2,220",
   "source": "rivals.average",
   "text": "-0.4%",
-  "value": -0.0039789105251516466
+  "value": -0.003978910525158974
  },
  "rivals.exit.middle.earlier.interval": {
   "note": "95%, from 500 redraws of whole routes",
   "source": "rivals.average",
   "text": "-2.7% to +2.3%",
   "value": [
-   -0.026990127650419304,
-   0.02345618347335776
+   -0.026990127650419415,
+   0.023456183473345327
   ]
+ },
+ "rivals.exit.middle.earlier.routes": {
+  "note": "routes this check could use",
+  "source": "rivals.average",
+  "text": "156",
+  "value": 156
  },
  "rivals.exit.middle.earlier.together": {
   "note": "the groups moved together before the change",
@@ -5518,8 +5686,8 @@
   "source": "rivals.average",
   "text": "-3.3% to +1.1%",
   "value": [
-   -0.03336743338351833,
-   0.010835130295409723
+   -0.033367433383515555,
+   0.010835130295408835
   ]
  },
  "rivals.exit.middle.routes": {
@@ -5555,6 +5723,12 @@
    0.041420634762618036
   ]
  },
+ "rivals.lasting_exit.early.earlier.routes": {
+  "note": "routes this check could use",
+  "source": "rivals.average",
+  "text": "79",
+  "value": 79
+ },
  "rivals.lasting_exit.early.earlier.together": {
   "note": "the groups moved together before the change",
   "source": "rivals.average",
@@ -5580,7 +5754,7 @@
   "note": "beyond the comparison routes. 243 rows on 147 routes, against 2,737",
   "source": "rivals.average",
   "text": "+2.3%",
-  "value": 0.02321744383047153
+  "value": 0.023217443830471085
  },
  "rivals.lasting_exit.late.clear": {
   "note": "the interval leaves out zero",
@@ -5592,16 +5766,22 @@
   "note": "the same gap before the change. 187 rows on 112 routes, against 2,367",
   "source": "rivals.average",
   "text": "+2.5%",
-  "value": 0.025136187177153158
+  "value": 0.02513618717715449
  },
  "rivals.lasting_exit.late.earlier.interval": {
   "note": "95%, from 500 redraws of whole routes",
   "source": "rivals.average",
   "text": "+0.4% to +5.0%",
   "value": [
-   0.003653289643497315,
-   0.04997685467134105
+   0.003653289643493318,
+   0.049976854671340165
   ]
+ },
+ "rivals.lasting_exit.late.earlier.routes": {
+  "note": "routes this check could use",
+  "source": "rivals.average",
+  "text": "112",
+  "value": 112
  },
  "rivals.lasting_exit.late.earlier.together": {
   "note": "the groups moved together before the change",
@@ -5614,8 +5794,8 @@
   "source": "rivals.average",
   "text": "+0.5% to +4.7%",
   "value": [
-   0.004621686335023245,
-   0.04661755797183931
+   0.00462168633501947,
+   0.04661755797183975
   ]
  },
  "rivals.lasting_exit.late.routes": {
@@ -5628,7 +5808,7 @@
   "note": "beyond the comparison routes. 243 rows on 148 routes, against 2,656",
   "source": "rivals.average",
   "text": "+0.0%",
-  "value": 0.0001608880884238495
+  "value": 0.00016088808842695812
  },
  "rivals.lasting_exit.middle.clear": {
   "note": "the interval leaves out zero",
@@ -5640,16 +5820,22 @@
   "note": "the same gap before the change. 189 rows on 113 routes, against 2,220",
   "source": "rivals.average",
   "text": "-0.9%",
-  "value": -0.008930856591314651
+  "value": -0.008930856591317538
  },
  "rivals.lasting_exit.middle.earlier.interval": {
   "note": "95%, from 500 redraws of whole routes",
   "source": "rivals.average",
   "text": "-3.5% to +1.3%",
   "value": [
-   -0.03536610948122143,
-   0.013265391357484946
+   -0.03536610948122132,
+   0.013265391357493383
   ]
+ },
+ "rivals.lasting_exit.middle.earlier.routes": {
+  "note": "routes this check could use",
+  "source": "rivals.average",
+  "text": "113",
+  "value": 113
  },
  "rivals.lasting_exit.middle.earlier.together": {
   "note": "the groups moved together before the change",
@@ -5662,8 +5848,8 @@
   "source": "rivals.average",
   "text": "-2.5% to +2.8%",
   "value": [
-   -0.02460515119003326,
-   0.02826502511367357
+   -0.02460515119003115,
+   0.028265025113681563
   ]
  },
  "rivals.lasting_exit.middle.routes": {
@@ -5699,6 +5885,12 @@
    0.01250322587839281
   ]
  },
+ "rivals.new_entry.early.earlier.routes": {
+  "note": "routes this check could use",
+  "source": "rivals.average",
+  "text": "21",
+  "value": 21
+ },
  "rivals.new_entry.early.earlier.together": {
   "note": "the groups moved together before the change",
   "source": "rivals.average",
@@ -5724,7 +5916,7 @@
   "note": "beyond the comparison routes. 98 rows on 71 routes, against 2,737",
   "source": "rivals.average",
   "text": "-4.5%",
-  "value": -0.04450528050426106
+  "value": -0.04450528050426272
  },
  "rivals.new_entry.late.clear": {
   "note": "the interval leaves out zero",
@@ -5736,16 +5928,22 @@
   "note": "the same gap before the change. 45 rows on 36 routes, against 2,367",
   "source": "rivals.average",
   "text": "-0.6%",
-  "value": -0.00606298536177341
+  "value": -0.0060629853617724105
  },
  "rivals.new_entry.late.earlier.interval": {
   "note": "95%, from 500 redraws of whole routes",
   "source": "rivals.average",
   "text": "-3.4% to +2.2%",
   "value": [
-   -0.03415508259827593,
-   0.021904237602426324
+   -0.034155082598273045,
+   0.021904237602438537
   ]
+ },
+ "rivals.new_entry.late.earlier.routes": {
+  "note": "routes this check could use",
+  "source": "rivals.average",
+  "text": "36",
+  "value": 36
  },
  "rivals.new_entry.late.earlier.together": {
   "note": "the groups moved together before the change",
@@ -5758,8 +5956,8 @@
   "source": "rivals.average",
   "text": "-7.0% to -2.0%",
   "value": [
-   -0.07001292646768997,
-   -0.019655316945206502
+   -0.07001292646769364,
+   -0.019655316945204393
   ]
  },
  "rivals.new_entry.late.routes": {
@@ -5772,7 +5970,7 @@
   "note": "late buyers' difference less that of everyone who bought 22 or more days ahead, in log points",
   "source": "rivals.gap",
   "text": "-0.2 points",
-  "value": -0.0015957478693887292
+  "value": -0.0015957478694182542
  },
  "rivals.new_entry.late_less_early.clear": {
   "note": "the interval leaves out zero",
@@ -5785,15 +5983,15 @@
   "source": "rivals.gap",
   "text": "-3.0 to +2.4 points",
   "value": [
-   -0.02992003230709209,
-   0.024333530919959632
+   -0.029920032307067954,
+   0.024333530919951937
   ]
  },
  "rivals.new_entry.middle": {
   "note": "beyond the comparison routes. 97 rows on 71 routes, against 2,656",
   "source": "rivals.average",
   "text": "-4.9%",
-  "value": -0.04920960797485796
+  "value": -0.04920960797482732
  },
  "rivals.new_entry.middle.clear": {
   "note": "the interval leaves out zero",
@@ -5805,16 +6003,22 @@
   "note": "the same gap before the change. 44 rows on 35 routes, against 2,220",
   "source": "rivals.average",
   "text": "+0.9%",
-  "value": 0.008523333153170665
+  "value": 0.00852333315317022
  },
  "rivals.new_entry.middle.earlier.interval": {
   "note": "95%, from 500 redraws of whole routes",
   "source": "rivals.average",
   "text": "-1.7% to +3.0%",
   "value": [
-   -0.017350448929523754,
-   0.02999407821458444
+   -0.017350448929512985,
+   0.029994078214583775
   ]
+ },
+ "rivals.new_entry.middle.earlier.routes": {
+  "note": "routes this check could use",
+  "source": "rivals.average",
+  "text": "35",
+  "value": 35
  },
  "rivals.new_entry.middle.earlier.together": {
   "note": "the groups moved together before the change",
@@ -5827,8 +6031,8 @@
   "source": "rivals.average",
   "text": "-7.0% to -2.8%",
   "value": [
-   -0.07013430741827831,
-   -0.027865869632132667
+   -0.07013430741826432,
+   -0.027865869632162088
   ]
  },
  "rivals.new_entry.middle.routes": {
@@ -5900,6 +6104,12 @@
    0.03861291590403182
   ]
  },
+ "rivals.seasonal_entry.early.earlier.routes": {
+  "note": "routes this check could use",
+  "source": "rivals.average",
+  "text": "31",
+  "value": 31
+ },
  "rivals.seasonal_entry.early.earlier.together": {
   "note": "the groups moved together before the change",
   "source": "rivals.average",
@@ -5925,7 +6135,7 @@
   "note": "beyond the comparison routes. 160 rows on 118 routes, against 2,737",
   "source": "rivals.average",
   "text": "+1.7%",
-  "value": 0.017151566588486933
+  "value": 0.01715156658848893
  },
  "rivals.seasonal_entry.late.clear": {
   "note": "the interval leaves out zero",
@@ -5937,16 +6147,22 @@
   "note": "the same gap before the change. 109 rows on 83 routes, against 2,367",
   "source": "rivals.average",
   "text": "+0.6%",
-  "value": 0.005816411103546804
+  "value": 0.0058164111035463595
  },
  "rivals.seasonal_entry.late.earlier.interval": {
   "note": "95%, from 500 redraws of whole routes",
   "source": "rivals.average",
   "text": "-1.3% to +3.2%",
   "value": [
-   -0.012519799343083227,
-   0.03151614732004915
+   -0.012519799343084781,
+   0.031516147320050036
   ]
+ },
+ "rivals.seasonal_entry.late.earlier.routes": {
+  "note": "routes this check could use",
+  "source": "rivals.average",
+  "text": "83",
+  "value": 83
  },
  "rivals.seasonal_entry.late.earlier.together": {
   "note": "the groups moved together before the change",
@@ -5959,8 +6175,8 @@
   "source": "rivals.average",
   "text": "-1.3% to +4.8%",
   "value": [
-   -0.013187026137650326,
-   0.04785312989375212
+   -0.013187026137651547,
+   0.04785312989374946
   ]
  },
  "rivals.seasonal_entry.late.routes": {
@@ -5973,7 +6189,7 @@
   "note": "beyond the comparison routes. 158 rows on 116 routes, against 2,656",
   "source": "rivals.average",
   "text": "+3.8%",
-  "value": 0.03762544053502981
+  "value": 0.03762544053501804
  },
  "rivals.seasonal_entry.middle.clear": {
   "note": "the interval leaves out zero",
@@ -5985,16 +6201,22 @@
   "note": "the same gap before the change. 105 rows on 80 routes, against 2,220",
   "source": "rivals.average",
   "text": "-1.7%",
-  "value": -0.01723461666861059
+  "value": -0.017234616668613034
  },
  "rivals.seasonal_entry.middle.earlier.interval": {
   "note": "95%, from 500 redraws of whole routes",
   "source": "rivals.average",
   "text": "-4.3% to +0.9%",
   "value": [
-   -0.04253774906353491,
-   0.008570675302920217
+   -0.04253774906353691,
+   0.008570675302916442
   ]
+ },
+ "rivals.seasonal_entry.middle.earlier.routes": {
+  "note": "routes this check could use",
+  "source": "rivals.average",
+  "text": "80",
+  "value": 80
  },
  "rivals.seasonal_entry.middle.earlier.together": {
   "note": "the groups moved together before the change",
@@ -6007,8 +6229,8 @@
   "source": "rivals.average",
   "text": "-1.0% to +7.8%",
   "value": [
-   -0.010455820153265294,
-   0.07767932052675652
+   -0.010455820153265183,
+   0.07767932052675741
   ]
  },
  "rivals.seasonal_entry.middle.routes": {
@@ -6044,6 +6266,12 @@
    0.024343477325919904
   ]
  },
+ "rivals.seasonal_exit.early.earlier.routes": {
+  "note": "routes this check could use",
+  "source": "rivals.average",
+  "text": "29",
+  "value": 29
+ },
  "rivals.seasonal_exit.early.earlier.together": {
   "note": "the groups moved together before the change",
   "source": "rivals.average",
@@ -6069,7 +6297,7 @@
   "note": "beyond the comparison routes. 100 rows on 71 routes, against 2,737",
   "source": "rivals.average",
   "text": "-1.6%",
-  "value": -0.016264744044928947
+  "value": -0.016264744044925283
  },
  "rivals.seasonal_exit.late.clear": {
   "note": "the interval leaves out zero",
@@ -6081,16 +6309,22 @@
   "note": "the same gap before the change. 64 rows on 43 routes, against 2,367",
   "source": "rivals.average",
   "text": "+2.3%",
-  "value": 0.02301376609340111
+  "value": 0.023013766093406884
  },
  "rivals.seasonal_exit.late.earlier.interval": {
   "note": "95%, from 500 redraws of whole routes",
   "source": "rivals.average",
   "text": "-0.5% to +4.7%",
   "value": [
-   -0.005470846764789594,
-   0.04683552643908917
+   -0.005470846764787596,
+   0.046835526439032105
   ]
+ },
+ "rivals.seasonal_exit.late.earlier.routes": {
+  "note": "routes this check could use",
+  "source": "rivals.average",
+  "text": "43",
+  "value": 43
  },
  "rivals.seasonal_exit.late.earlier.together": {
   "note": "the groups moved together before the change",
@@ -6103,8 +6337,8 @@
   "source": "rivals.average",
   "text": "-3.5% to +0.8%",
   "value": [
-   -0.03504379325013285,
-   0.008370181533876586
+   -0.035043793250147615,
+   0.0083701815338737
   ]
  },
  "rivals.seasonal_exit.late.routes": {
@@ -6117,7 +6351,7 @@
   "note": "beyond the comparison routes. 97 rows on 71 routes, against 2,656",
   "source": "rivals.average",
   "text": "-5.2%",
-  "value": -0.05213647826805157
+  "value": -0.05213647826806356
  },
  "rivals.seasonal_exit.middle.clear": {
   "note": "the interval leaves out zero",
@@ -6129,16 +6363,22 @@
   "note": "the same gap before the change. 65 rows on 44 routes, against 2,220",
   "source": "rivals.average",
   "text": "+1.6%",
-  "value": 0.016028502276943524
+  "value": 0.01602850227691799
  },
  "rivals.seasonal_exit.middle.earlier.interval": {
   "note": "95%, from 500 redraws of whole routes",
   "source": "rivals.average",
   "text": "-4.2% to +8.8%",
   "value": [
-   -0.04221198493187972,
-   0.0875161146513086
+   -0.04221198493187395,
+   0.08751611465136544
   ]
+ },
+ "rivals.seasonal_exit.middle.earlier.routes": {
+  "note": "routes this check could use",
+  "source": "rivals.average",
+  "text": "44",
+  "value": 44
  },
  "rivals.seasonal_exit.middle.earlier.together": {
   "note": "the groups moved together before the change",
@@ -6151,8 +6391,8 @@
   "source": "rivals.average",
   "text": "-8.2% to -1.8%",
   "value": [
-   -0.08166225471193933,
-   -0.017705474148336564
+   -0.08166225471193822,
+   -0.01770547414833834
   ]
  },
  "rivals.seasonal_exit.middle.routes": {
@@ -6165,7 +6405,7 @@
   "note": "beyond the comparison routes. 371 rows on 108 routes, against 1,897",
   "source": "rivals.average",
   "text": "+2.2%",
-  "value": 0.02177167748854325
+  "value": 0.02177167748854103
  },
  "rivals.spirit.ahead.clear": {
   "note": "the interval leaves out zero",
@@ -6177,16 +6417,22 @@
   "note": "the same gap before the change. 353 rows on 108 routes, against 1,655",
   "source": "rivals.average",
   "text": "+7.1%",
-  "value": 0.07140391079020847
+  "value": 0.07140391079017272
  },
  "rivals.spirit.ahead.earlier.interval": {
   "note": "95%, from 500 redraws of whole routes",
   "source": "rivals.average",
   "text": "+3.3% to +10.6%",
   "value": [
-   0.03268041233781949,
-   0.10647663840729638
+   0.03268041233785546,
+   0.10647663840732435
   ]
+ },
+ "rivals.spirit.ahead.earlier.routes": {
+  "note": "routes this check could use",
+  "source": "rivals.average",
+  "text": "108",
+  "value": 108
  },
  "rivals.spirit.ahead.earlier.together": {
   "note": "the groups moved together before the change",
@@ -6199,8 +6445,8 @@
   "source": "rivals.average",
   "text": "-1.8% to +6.1%",
   "value": [
-   -0.017930072414105047,
-   0.06088179231918489
+   -0.01793007241408029,
+   0.06088179231917934
   ]
  },
  "rivals.spirit.ahead.routes": {
@@ -6213,15 +6459,15 @@
   "note": "September 2026 alone, against September 2025. 109 routes",
   "source": "rivals.average",
   "text": "+2.8%",
-  "value": 0.027504970739534285
+  "value": 0.027504970739538503
  },
  "rivals.spirit.ahead.september.interval": {
   "note": "95%",
   "source": "rivals.average",
   "text": "-1.5% to +6.6%",
   "value": [
-   -0.014523721259312339,
-   0.06606932116994413
+   -0.014523721259310118,
+   0.06606932116994013
   ]
  },
  "rivals.spirit.early": {
@@ -6250,6 +6496,12 @@
    0.03554197581679808,
    0.10551826125131614
   ]
+ },
+ "rivals.spirit.early.earlier.routes": {
+  "note": "routes this check could use",
+  "source": "rivals.average",
+  "text": "99",
+  "value": 99
  },
  "rivals.spirit.early.earlier.together": {
   "note": "the groups moved together before the change",
@@ -6291,7 +6543,7 @@
   "note": "beyond the comparison routes. 198 rows on 108 routes, against 1,968",
   "source": "rivals.average",
   "text": "+1.3%",
-  "value": 0.012791383988211003
+  "value": 0.012791383988212113
  },
  "rivals.spirit.late.clear": {
   "note": "the interval leaves out zero",
@@ -6303,16 +6555,22 @@
   "note": "the same gap before the change. 199 rows on 108 routes, against 1,787",
   "source": "rivals.average",
   "text": "-1.8%",
-  "value": -0.01804200712608328
+  "value": -0.018042007126072734
  },
  "rivals.spirit.late.earlier.interval": {
   "note": "95%, from 500 redraws of whole routes",
   "source": "rivals.average",
   "text": "-4.9% to +1.0%",
   "value": [
-   -0.04944789384639281,
-   0.010342777704752448
+   -0.04944789384640891,
+   0.010342777704759554
   ]
+ },
+ "rivals.spirit.late.earlier.routes": {
+  "note": "routes this check could use",
+  "source": "rivals.average",
+  "text": "108",
+  "value": 108
  },
  "rivals.spirit.late.earlier.together": {
   "note": "the groups moved together before the change",
@@ -6325,8 +6583,8 @@
   "source": "rivals.average",
   "text": "-2.9% to +5.5%",
   "value": [
-   -0.029218749241902042,
-   0.05475368612680098
+   -0.029218749241903708,
+   0.05475368612680054
   ]
  },
  "rivals.spirit.late.routes": {
@@ -6339,22 +6597,22 @@
   "note": "September 2026 alone, against September 2025. 108 routes",
   "source": "rivals.average",
   "text": "+2.4%",
-  "value": 0.02403872644494487
+  "value": 0.02403872644494598
  },
  "rivals.spirit.late.september.interval": {
   "note": "95%",
   "source": "rivals.average",
   "text": "-3.2% to +7.2%",
   "value": [
-   -0.032142480752527236,
-   0.07171958291197078
+   -0.03214248075252424,
+   0.07171958291196856
   ]
  },
  "rivals.spirit.late_less_early": {
   "note": "late buyers' difference less that of everyone who bought 22 or more days ahead, in log points",
   "source": "rivals.gap",
   "text": "-0.9 points",
-  "value": -0.008827794025928539
+  "value": -0.008827794025925484
  },
  "rivals.spirit.late_less_early.clear": {
   "note": "the interval leaves out zero",
@@ -6367,15 +6625,15 @@
   "source": "rivals.gap",
   "text": "-4.2 to +2.1 points",
   "value": [
-   -0.04179849897527428,
-   0.02089930870537107
+   -0.04179849897527667,
+   0.02089930870536304
   ]
  },
  "rivals.spirit.middle": {
   "note": "beyond the comparison routes. 199 rows on 108 routes, against 1,893",
   "source": "rivals.average",
   "text": "+2.9%",
-  "value": 0.02901986938394474
+  "value": 0.029019869383942076
  },
  "rivals.spirit.middle.clear": {
   "note": "the interval leaves out zero",
@@ -6387,16 +6645,22 @@
   "note": "the same gap before the change. 199 rows on 108 routes, against 1,653",
   "source": "rivals.average",
   "text": "+7.2%",
-  "value": 0.07174544034390551
+  "value": 0.07174544034386221
  },
  "rivals.spirit.middle.earlier.interval": {
   "note": "95%, from 500 redraws of whole routes",
   "source": "rivals.average",
   "text": "+3.6% to +10.9%",
   "value": [
-   0.03580363355422933,
-   0.10932389874685033
+   0.03580363355425664,
+   0.10932389874685788
   ]
+ },
+ "rivals.spirit.middle.earlier.routes": {
+  "note": "routes this check could use",
+  "source": "rivals.average",
+  "text": "108",
+  "value": 108
  },
  "rivals.spirit.middle.earlier.together": {
   "note": "the groups moved together before the change",
@@ -6409,8 +6673,8 @@
   "source": "rivals.average",
   "text": "-1.4% to +7.4%",
   "value": [
-   -0.014411957835025357,
-   0.0744927178662238
+   -0.014411957835062439,
+   0.07449271786622713
   ]
  },
  "rivals.spirit.middle.routes": {
@@ -6423,15 +6687,15 @@
   "note": "September 2026 alone, against September 2025. 109 routes",
   "source": "rivals.average",
   "text": "+3.9%",
-  "value": 0.03872937969080681
+  "value": 0.03872937969081214
  },
  "rivals.spirit.middle.september.interval": {
   "note": "95%",
   "source": "rivals.average",
   "text": "-0.9% to +8.2%",
   "value": [
-   -0.008889397812546385,
-   0.08199565170703549
+   -0.008889397812558264,
+   0.08199565170703726
   ]
  },
  "rivals.spirit_low_fares.early": {
@@ -6461,6 +6725,12 @@
    0.05799188477508599
   ]
  },
+ "rivals.spirit_low_fares.early.earlier.routes": {
+  "note": "routes this check could use",
+  "source": "rivals.average",
+  "text": "99",
+  "value": 99
+ },
  "rivals.spirit_low_fares.early.earlier.together": {
   "note": "the groups moved together before the change",
   "source": "rivals.average",
@@ -6486,7 +6756,7 @@
   "note": "beyond the comparison routes. 198 rows on 108 routes, against 1,968",
   "source": "rivals.average",
   "text": "+5.0%",
-  "value": 0.05030673058782753
+  "value": 0.050306730587813986
  },
  "rivals.spirit_low_fares.late.clear": {
   "note": "the interval leaves out zero",
@@ -6498,16 +6768,22 @@
   "note": "the same gap before the change. 199 rows on 108 routes, against 1,787",
   "source": "rivals.average",
   "text": "-0.2%",
-  "value": -0.0021832767922269625
+  "value": -0.002183276792204536
  },
  "rivals.spirit_low_fares.late.earlier.interval": {
   "note": "95%, from 500 redraws of whole routes",
   "source": "rivals.average",
   "text": "-4.6% to +3.3%",
   "value": [
-   -0.04594169814550619,
-   0.033088883455274054
+   -0.04594169814549498,
+   0.03308888345526828
   ]
+ },
+ "rivals.spirit_low_fares.late.earlier.routes": {
+  "note": "routes this check could use",
+  "source": "rivals.average",
+  "text": "108",
+  "value": 108
  },
  "rivals.spirit_low_fares.late.earlier.together": {
   "note": "the groups moved together before the change",
@@ -6520,8 +6796,8 @@
   "source": "rivals.average",
   "text": "-1.6% to +11.2%",
   "value": [
-   -0.015509289423050743,
-   0.11168407715379125
+   -0.015509289423021322,
+   0.11168407715376838
   ]
  },
  "rivals.spirit_low_fares.late.routes": {
@@ -6534,7 +6810,7 @@
   "note": "beyond the comparison routes. 199 rows on 108 routes, against 1,893",
   "source": "rivals.average",
   "text": "+0.5%",
-  "value": 0.004903699156595609
+  "value": 0.004903699156592056
  },
  "rivals.spirit_low_fares.middle.clear": {
   "note": "the interval leaves out zero",
@@ -6546,16 +6822,22 @@
   "note": "the same gap before the change. 199 rows on 108 routes, against 1,653",
   "source": "rivals.average",
   "text": "+0.9%",
-  "value": 0.008789852579601298
+  "value": 0.008789852579545121
  },
  "rivals.spirit_low_fares.middle.earlier.interval": {
   "note": "95%, from 500 redraws of whole routes",
   "source": "rivals.average",
   "text": "-3.0% to +4.7%",
   "value": [
-   -0.02975534230571142,
-   0.04705004605031626
+   -0.029755342305767263,
+   0.04705004605026408
   ]
+ },
+ "rivals.spirit_low_fares.middle.earlier.routes": {
+  "note": "routes this check could use",
+  "source": "rivals.average",
+  "text": "108",
+  "value": 108
  },
  "rivals.spirit_low_fares.middle.earlier.together": {
   "note": "the groups moved together before the change",
@@ -6568,8 +6850,8 @@
   "source": "rivals.average",
   "text": "-4.8% to +6.5%",
   "value": [
-   -0.048288046994569234,
-   0.064567875154808
+   -0.048288046994574785,
+   0.06456787515480311
   ]
  },
  "rivals.spirit_low_fares.middle.routes": {
@@ -6604,6 +6886,12 @@
    0.05782219259685162,
    0.12726898616549276
   ]
+ },
+ "rivals.spirit_route.early.earlier.routes": {
+  "note": "routes this check could use",
+  "source": "rivals.average",
+  "text": "105",
+  "value": 105
  },
  "rivals.spirit_route.early.earlier.together": {
   "note": "the groups moved together before the change",
@@ -6653,6 +6941,12 @@
    -0.06980713085158352
   ]
  },
+ "rivals.spirit_route.late.earlier.routes": {
+  "note": "routes this check could use",
+  "source": "rivals.average",
+  "text": "123",
+  "value": 123
+ },
  "rivals.spirit_route.late.earlier.together": {
   "note": "the groups moved together before the change",
   "source": "rivals.average",
@@ -6700,6 +6994,12 @@
    -0.009123201838229456,
    0.04752144901483746
   ]
+ },
+ "rivals.spirit_route.middle.earlier.routes": {
+  "note": "routes this check could use",
+  "source": "rivals.average",
+  "text": "122",
+  "value": 122
  },
  "rivals.spirit_route.middle.earlier.together": {
   "note": "the groups moved together before the change",
@@ -6749,6 +7049,12 @@
    1.0613638098242686
   ]
  },
+ "rivals.spirit_travelers.early.earlier.routes": {
+  "note": "routes this check could use",
+  "source": "rivals.average",
+  "text": "105",
+  "value": 105
+ },
  "rivals.spirit_travelers.early.earlier.together": {
   "note": "the groups moved together before the change",
   "source": "rivals.average",
@@ -6797,6 +7103,12 @@
    0.2600030234519164
   ]
  },
+ "rivals.spirit_travelers.late.earlier.routes": {
+  "note": "routes this check could use",
+  "source": "rivals.average",
+  "text": "123",
+  "value": 123
+ },
  "rivals.spirit_travelers.late.earlier.together": {
   "note": "the groups moved together before the change",
   "source": "rivals.average",
@@ -6844,6 +7156,12 @@
    0.4046092948027147,
    0.6056544335571306
   ]
+ },
+ "rivals.spirit_travelers.middle.earlier.routes": {
+  "note": "routes this check could use",
+  "source": "rivals.average",
+  "text": "122",
+  "value": 122
  },
  "rivals.spirit_travelers.middle.earlier.together": {
   "note": "the groups moved together before the change",
@@ -6933,6 +7251,12 @@
   "text": "26%",
   "value": 0.25515
  },
+ "sim.high.fixed_over_today": {
+  "note": "simulated: average revenue",
+  "source": "simulate.solve",
+  "text": "-1.1%",
+  "value": -0.011104501806597611
+ },
  "sim.high.ladder.fares": {
   "note": "early, middle and late",
   "source": "simulate.solve",
@@ -6976,6 +7300,12 @@
   "text": "+1.4%",
   "value": 0.013820648012673908
  },
+ "sim.high.ladder_over_today": {
+  "note": "simulated: average revenue",
+  "source": "simulate.solve",
+  "text": "+0.3%",
+  "value": 0.0025626747952511852
+ },
  "sim.high.seats.full": {
   "note": "simulated: average share of seats sold",
   "source": "simulate.solve",
@@ -7014,6 +7344,49 @@
   "source": "simulate.solve",
   "text": "+4.9%",
   "value": 0.0485700345334652
+ },
+ "sim.high.seats_over_today": {
+  "note": "simulated: average revenue",
+  "source": "simulate.solve",
+  "text": "+5.1%",
+  "value": 0.05125717853201994
+ },
+ "sim.high.today.fares": {
+  "note": "early, middle and late",
+  "source": "simulate.solve",
+  "text": "$230, $208, $284",
+  "value": [
+   230.06,
+   207.77,
+   284.05
+  ]
+ },
+ "sim.high.today.full": {
+  "note": "simulated: average share of seats sold",
+  "source": "simulate.solve",
+  "text": "79%",
+  "value": 0.7895999999999995
+ },
+ "sim.high.today.range": {
+  "note": "simulated: the middle 80% of 20,000 flights",
+  "source": "simulate.play",
+  "text": "$17,219 to $31,089",
+  "value": [
+   17219.487999999994,
+   31089.13999999998
+  ]
+ },
+ "sim.high.today.revenue": {
+  "note": "simulated: average revenue from one flight",
+  "source": "simulate.solve",
+  "text": "$24,786",
+  "value": 24785.57478504295
+ },
+ "sim.high.today.sold_out": {
+  "note": "simulated: flights that sold every seat",
+  "source": "simulate.play",
+  "text": "18%",
+  "value": 0.1818
  },
  "sim.late.fare": {
   "note": "average fare paid in the window",
@@ -7064,6 +7437,12 @@
   "text": "0%",
   "value": 5e-05
  },
+ "sim.low.fixed_over_today": {
+  "note": "simulated: average revenue",
+  "source": "simulate.solve",
+  "text": "+6.0%",
+  "value": 0.05958502248313913
+ },
  "sim.low.ladder.fares": {
   "note": "early, middle and late",
   "source": "simulate.solve",
@@ -7107,6 +7486,12 @@
   "text": "+4.2%",
   "value": 0.04165726597318531
  },
+ "sim.low.ladder_over_today": {
+  "note": "simulated: average revenue",
+  "source": "simulate.solve",
+  "text": "+10.4%",
+  "value": 0.10372443758592276
+ },
  "sim.low.seats.full": {
   "note": "simulated: average share of seats sold",
   "source": "simulate.solve",
@@ -7145,6 +7530,49 @@
   "source": "simulate.solve",
   "text": "+0.0%",
   "value": 0.0003101926291391166
+ },
+ "sim.low.seats_over_today": {
+  "note": "simulated: average revenue",
+  "source": "simulate.solve",
+  "text": "+10.4%",
+  "value": 0.10406680477106267
+ },
+ "sim.low.today.fares": {
+  "note": "early, middle and late",
+  "source": "simulate.solve",
+  "text": "$230, $208, $284",
+  "value": [
+   230.06,
+   207.77,
+   284.05
+  ]
+ },
+ "sim.low.today.full": {
+  "note": "simulated: average share of seats sold",
+  "source": "simulate.solve",
+  "text": "79%",
+  "value": 0.7895999999999997
+ },
+ "sim.low.today.range": {
+  "note": "simulated: the middle 80% of 20,000 flights",
+  "source": "simulate.play",
+  "text": "$17,140 to $31,102",
+  "value": [
+   17139.669999999984,
+   31102.019999999982
+  ]
+ },
+ "sim.low.today.revenue": {
+  "note": "simulated: average revenue from one flight",
+  "source": "simulate.solve",
+  "text": "$24,786",
+  "value": 24785.57478504296
+ },
+ "sim.low.today.sold_out": {
+  "note": "simulated: flights that sold every seat",
+  "source": "simulate.play",
+  "text": "18%",
+  "value": 0.1842
  },
  "sim.middle.fare": {
   "note": "average fare paid in the window",
@@ -7189,6 +7617,12 @@
   "text": "12%",
   "value": 0.11585
  },
+ "sim.middle.fixed_over_today": {
+  "note": "simulated: average revenue",
+  "source": "simulate.solve",
+  "text": "-2.8%",
+  "value": -0.027851698798969426
+ },
  "sim.middle.ladder.fares": {
   "note": "early, middle and late",
   "source": "simulate.solve",
@@ -7231,6 +7665,12 @@
   "source": "simulate.solve",
   "text": "+4.5%",
   "value": 0.04543012365904353
+ },
+ "sim.middle.ladder_over_today": {
+  "note": "simulated: average revenue",
+  "source": "simulate.solve",
+  "text": "+1.6%",
+  "value": 0.01631311873952268
  },
  "sim.middle.mix": {
   "note": "share of passengers in the window",
@@ -7277,6 +7717,49 @@
   "text": "+1.1%",
   "value": 0.011165662898615425
  },
+ "sim.middle.seats_over_today": {
+  "note": "simulated: average revenue",
+  "source": "simulate.solve",
+  "text": "+2.8%",
+  "value": 0.02766092842280865
+ },
+ "sim.middle.today.fares": {
+  "note": "early, middle and late",
+  "source": "simulate.solve",
+  "text": "$230, $208, $284",
+  "value": [
+   230.06,
+   207.77,
+   284.05
+  ]
+ },
+ "sim.middle.today.full": {
+  "note": "simulated: average share of seats sold",
+  "source": "simulate.solve",
+  "text": "79%",
+  "value": 0.7896
+ },
+ "sim.middle.today.range": {
+  "note": "simulated: the middle 80% of 20,000 flights",
+  "source": "simulate.play",
+  "text": "$17,173 to $31,102",
+  "value": [
+   17172.589999999986,
+   31102.019999999982
+  ]
+ },
+ "sim.middle.today.revenue": {
+  "note": "simulated: average revenue from one flight",
+  "source": "simulate.solve",
+  "text": "$24,786",
+  "value": 24785.57478504297
+ },
+ "sim.middle.today.sold_out": {
+  "note": "simulated: flights that sold every seat",
+  "source": "simulate.play",
+  "text": "18%",
+  "value": 0.18115
+ },
  "sim.seats": {
   "note": "average seats on a domestic flight, 202510 to 202609",
   "source": "report.flight_settings",
@@ -7289,185 +7772,53 @@
   "text": "123,834,221",
   "value": 123834221
  },
- "windows.AA.early_over_middle": {
-  "note": "4,352 routes and months",
-  "source": "sitedata.register_same_route",
-  "text": "+1%",
-  "value": 0.009393375538697235
- },
- "windows.AA.late_over_middle": {
-  "note": "4,352 routes and months",
-  "source": "sitedata.register_same_route",
-  "text": "+38%",
-  "value": 0.38153178621490835
- },
- "windows.AS.early_over_middle": {
-  "note": "2,930 routes and months",
-  "source": "sitedata.register_same_route",
-  "text": "-1%",
-  "value": -0.005507231665228263
- },
- "windows.AS.late_over_middle": {
-  "note": "2,930 routes and months",
-  "source": "sitedata.register_same_route",
-  "text": "+35%",
-  "value": 0.3458438646698738
- },
- "windows.B6.early_over_middle": {
-  "note": "1,868 routes and months",
-  "source": "sitedata.register_same_route",
-  "text": "-2%",
-  "value": -0.01909008922931532
- },
- "windows.B6.late_over_middle": {
-  "note": "1,868 routes and months",
-  "source": "sitedata.register_same_route",
-  "text": "+38%",
-  "value": 0.37702161719198135
- },
- "windows.DL.early_over_middle": {
-  "note": "4,972 routes and months",
-  "source": "sitedata.register_same_route",
-  "text": "-1%",
-  "value": -0.010804394073415602
- },
- "windows.DL.late_over_middle": {
-  "note": "4,972 routes and months",
-  "source": "sitedata.register_same_route",
-  "text": "+46%",
-  "value": 0.4582767202689797
- },
- "windows.F9.early_over_middle": {
-  "note": "1,120 routes and months",
-  "source": "sitedata.register_same_route",
-  "text": "+9%",
-  "value": 0.08906679852698995
- },
- "windows.F9.late_over_middle": {
-  "note": "1,120 routes and months",
-  "source": "sitedata.register_same_route",
-  "text": "+30%",
-  "value": 0.3012281090675768
- },
  "windows.G4.early_over_middle": {
-  "note": "597 routes and months",
+  "note": "Allegiant, bought 91 or more days ahead against 22 to 90. 597 routes and months, weighted by everyone who flew",
   "source": "sitedata.register_same_route",
-  "text": "+54%",
-  "value": 0.54169947900583
- },
- "windows.G4.late_over_middle": {
-  "note": "597 routes and months",
-  "source": "sitedata.register_same_route",
-  "text": "-22%",
-  "value": -0.21946086066782755
- },
- "windows.MX.early_over_middle": {
-  "note": "897 routes and months",
-  "source": "sitedata.register_same_route",
-  "text": "-8%",
-  "value": -0.08398273050912008
- },
- "windows.MX.late_over_middle": {
-  "note": "897 routes and months",
-  "source": "sitedata.register_same_route",
-  "text": "+23%",
-  "value": 0.22515388081062215
- },
- "windows.NK.early_over_middle": {
-  "note": "345 routes and months",
-  "source": "sitedata.register_same_route",
-  "text": "+7%",
-  "value": 0.06629937809934572
- },
- "windows.NK.late_over_middle": {
-  "note": "345 routes and months",
-  "source": "sitedata.register_same_route",
-  "text": "+43%",
-  "value": 0.42514218861028574
- },
- "windows.SY.early_over_middle": {
-  "note": "491 routes and months",
-  "source": "sitedata.register_same_route",
-  "text": "-17%",
-  "value": -0.1662709276982839
- },
- "windows.SY.late_over_middle": {
-  "note": "491 routes and months",
-  "source": "sitedata.register_same_route",
-  "text": "+20%",
-  "value": 0.19612360058348277
- },
- "windows.UA.early_over_middle": {
-  "note": "3,930 routes and months",
-  "source": "sitedata.register_same_route",
-  "text": "-0%",
-  "value": -0.0038644297748416934
- },
- "windows.UA.late_over_middle": {
-  "note": "3,930 routes and months",
-  "source": "sitedata.register_same_route",
-  "text": "+36%",
-  "value": 0.3593790428776056
- },
- "windows.WN.early_over_middle": {
-  "note": "7,070 routes and months",
-  "source": "sitedata.register_same_route",
-  "text": "+2%",
-  "value": 0.019397170115918794
- },
- "windows.WN.late_over_middle": {
-  "note": "7,070 routes and months",
-  "source": "sitedata.register_same_route",
-  "text": "+63%",
-  "value": 0.6310159897396541
- },
- "windows.XP.early_over_middle": {
-  "note": "288 routes and months",
-  "source": "sitedata.register_same_route",
-  "text": "-11%",
-  "value": -0.11291778147819576
- },
- "windows.XP.late_over_middle": {
-  "note": "288 routes and months",
-  "source": "sitedata.register_same_route",
-  "text": "+37%",
-  "value": 0.37018198452506224
+  "text": "+52%",
+  "value": 0.5242354276366918
  },
  "windows.early.fare": {
-  "note": "same airline, route and month in all three windows, 28,880 of them",
+  "note": "same airline, route and month in all three windows, 28,880 of them, weighted by everyone who flew",
   "source": "sitedata.register_same_route",
-  "text": "$228",
-  "value": 228.29026497534397
+  "text": "$210",
+  "value": 209.79061382478582
  },
  "windows.early_over_middle": {
-  "note": "gap between 91 or more days ahead and 22 to 90, either way",
+  "note": "gap between 91 or more days ahead and 22 to 90, either way. The largest of four weightings",
   "source": "sitedata.register_same_route",
-  "text": "0.0%",
-  "value": -0.00032719915099321817
- },
- "windows.early_over_middle.most": {
-  "note": "the largest gap in any month, either way",
-  "source": "sitedata.register_same_route",
-  "text": "6%",
-  "value": 0.05950280966448007
+  "text": "1.0%",
+  "value": 0.009821052003673891
  },
  "windows.late.fare": {
-  "note": "same airline, route and month in all three windows, 28,880 of them",
+  "note": "same airline, route and month in all three windows, 28,880 of them, weighted by everyone who flew",
   "source": "sitedata.register_same_route",
-  "text": "$325",
-  "value": 325.33580713072377
+  "text": "$308",
+  "value": 307.5239808737562
  },
  "windows.late_over_middle": {
-  "note": "how much more, bought 0 to 21 days ahead against 22 to 90",
+  "note": "how much more, bought 0 to 21 days ahead against 22 to 90, weighted by everyone who flew",
+  "source": "sitedata.register_same_route",
+  "text": "48%",
+  "value": 0.4759778319883863
+ },
+ "windows.late_over_middle.least": {
+  "note": "the lowest of four weightings",
   "source": "sitedata.register_same_route",
   "text": "42%",
   "value": 0.4246308644215233
  },
- "windows.middle.fare": {
-  "note": "same airline, route and month in all three windows, 28,880 of them",
+ "windows.late_over_middle.most": {
+  "note": "the highest of four weightings",
   "source": "sitedata.register_same_route",
-  "text": "$228",
-  "value": 228.3649858048159
+  "text": "49%",
+  "value": 0.485190736596123
+ },
+ "windows.middle.fare": {
+  "note": "same airline, route and month in all three windows, 28,880 of them, weighted by everyone who flew",
+  "source": "sitedata.register_same_route",
+  "text": "$208",
+  "value": 208.35270978255178
  },
  "workbook.Alaska.passengers": {
   "note": "Alaska, July to September 2026",
@@ -7551,7 +7902,7 @@
   "note": "Frontier, July to September 2026",
   "source": "workbook.rows",
   "text": "$631 million",
-  "value": 630566439.98
+  "value": 630566440.06
  },
  "workbook.JetBlue.passengers": {
   "note": "JetBlue, July to September 2026",
@@ -7575,7 +7926,7 @@
   "note": "Southwest, July to September 2026",
   "source": "workbook.rows",
   "text": "$2,739 million",
-  "value": 2738768544.97
+  "value": 2738768544.99
  },
  "workbook.Sun Country.passengers": {
   "note": "Sun Country, July to September 2026",
@@ -7599,13 +7950,13 @@
   "note": "United, July to September 2026",
   "source": "workbook.rows",
   "text": "$3,010 million",
-  "value": 3010452298.73
+  "value": 3010452298.69
  },
  "workbook.checks": {
   "note": "checks on the Checks sheet, all passing",
   "source": "exceltools.finish",
-  "text": "37",
-  "value": 37
+  "text": "38",
+  "value": 38
  },
  "workbook.compared": {
   "note": "numbers the workbook's formulas gave that match Python",
@@ -7641,19 +7992,25 @@
   "note": "of the change in revenue that came from fares",
   "source": "workbook.rows",
   "text": "$2.43 billion",
-  "value": 2433103290.68
+  "value": 2433103290.74
  },
  "workbook.revenue": {
   "note": "what they paid, taxes included",
   "source": "workbook.rows",
   "text": "$15.59 billion",
-  "value": 15587359775.58
+  "value": 15587359775.64
  },
  "workbook.revenue_ago": {
-  "note": "a year earlier, in windows that can be compared",
+  "note": "a year earlier, on those same routes and windows",
   "source": "workbook.rows",
   "text": "$12.80 billion",
-  "value": 12795294410.07
+  "value": 12795294409.98
+ },
+ "workbook.revenue_matched": {
+  "note": "of that, on routes and windows that also have a fare from a year earlier",
+  "source": "workbook.rows",
+  "text": "$15.22 billion",
+  "value": 15220446695.93
  },
  "workbook.routes": {
   "note": "airline routes in the workbook",
