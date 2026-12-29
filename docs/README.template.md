@@ -58,7 +58,7 @@ I picked the regression over gradient boosting and a blend of the two from its s
 - So are the {{ data.marked_share }} of tickets a field in the file marks, which are mostly very expensive. With them, the average fare would be {{ data.fare_with_marked }} and not {{ data.fare }}. After all the cuts, {{ data.kept_share }} of {{ data.tickets_millions }} tickets are left.
 - A forecast needs 100 sampled passengers in the last month, so small routes are missing.
 - Fifteen months of data is short. The model has seen most months of the year only once.
-- The test follows today's schedule, one month at a time, and uses the price indexes as they stand now. In early 2026 the tickets came out in batches, and some index values have been revised since.
+- The test follows today's schedule, one month at a time, and uses the price indexes as they stand now. In early 2026 the tickets came out in batches, and some index values may have been revised since.
 
 The plan also covers what a seat should cost next to similar routes, how people respond to price, and what happened to fares when Spirit stopped flying. Those parts aren't done yet.
 
