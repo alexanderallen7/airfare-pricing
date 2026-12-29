@@ -1600,6 +1600,8 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `three.DL.sale.frontier_without_it` | 13 | `cases.sale` | Delta's other routes from Atlanta, no longer than those, that Frontier flew and where the fare was under 10% of early tickets |
 | `three.DL.sale.gap` | -54% | `cases.sale` | gap from normal on tickets bought 22 days or more ahead, June to August 2026 |
 | `three.DL.sale.gap_without` | -45% | `cases.sale` | the same without the tickets at $58 to $60 |
+| `three.DL.sale.hobby` | 7% | `cases.sale` | the share at $58 to $60 from Atlanta to Houston Hobby, which Frontier didn't fly, June to August 2026 |
+| `three.DL.sale.hobby_miles` | 696 | `cases.sale` | Atlanta to Houston Hobby, just past the longest of those routes |
 | `three.DL.sale.miles` | 692 | `cases.sale` | the longest of those routes |
 | `three.DL.sale.routes` | 10 | `cases.sale` | Delta routes where 10% or more of those tickets were at $58 to $60, June to August 2026 |
 | `three.DL.sale.september` | 11% | `cases.sale` | of its tickets bought 22 days or more ahead, the share at $58 to $60, September 2026 |

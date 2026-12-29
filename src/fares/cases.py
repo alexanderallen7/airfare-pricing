@@ -76,7 +76,8 @@ def sale(con, d: pd.DataFrame) -> dict:
     routes["atlanta"], routes["share"] = (routes.a == "ATL") | (routes.b == "ATL"), routes.cheap / routes.n
     has = routes[routes.share >= COMMON]
     short = routes[routes.atlanta & (routes.miles <= has.miles.max()) & (routes.share < COMMON)]
-    return {"share": share(SUMMER), "share_ago": share([202507, 202508]), "september": share([202609]), "routes": len(has), "atlanta": int(has.atlanta.sum()), "frontier": int(has.frontier.sum()), "miles": int(has.miles.max()),
+    hobby = routes[(routes.a == "ATL") & (routes.b == "HOU")].iloc[0]                                         # just past the longest of those routes
+    return {"hobby": float(hobby.share), "hobby_miles": int(hobby.miles), "share": share(SUMMER), "share_ago": share([202507, 202508]), "september": share([202609]), "routes": len(has), "atlanta": int(has.atlanta.sum()), "frontier": int(has.frontier.sum()), "miles": int(has.miles.max()),
             "without": int((~short.frontier).sum()), "without_most": float(short[~short.frontier].share.max()), "passed": int(short.frontier.sum()), "elsewhere": float(routes[~routes.atlanta].share.max()),
             "elsewhere_without": int(((routes.share >= 0.01) & ~routes.atlanta & ~routes.frontier).sum()), "month": here, "middle": float(middle[2026]), "middle_ago": float(middle[2025])}
 
@@ -203,6 +204,8 @@ def register(r: Results, facts: dict) -> None:
     r.add("three.DL.sale.miles", s["miles"], fmt_int(s["miles"]), "cases.sale", "the longest of those routes")
     r.add("three.DL.sale.without_frontier", s["without"], fmt_int(s["without"]), "cases.sale", "Delta's other routes from Atlanta, no longer than those, that Frontier didn't fly")
     r.add("three.DL.sale.without_frontier_most", s["without_most"], fmt_pct(s["without_most"], 1), "cases.sale", "the largest share at $58 to $60 on any of them")
+    r.add("three.DL.sale.hobby", s["hobby"], fmt_pct(s["hobby"], 0), "cases.sale", "the share at $58 to $60 from Atlanta to Houston Hobby, which Frontier didn't fly, June to August 2026")
+    r.add("three.DL.sale.hobby_miles", s["hobby_miles"], fmt_int(s["hobby_miles"]), "cases.sale", "Atlanta to Houston Hobby, just past the longest of those routes")
     r.add("three.DL.sale.frontier_without_it", s["passed"], fmt_int(s["passed"]), "cases.sale", "Delta's other routes from Atlanta, no longer than those, that Frontier flew and where the fare was under 10% of early tickets")
     r.add("three.DL.sale.elsewhere_most", s["elsewhere"], fmt_pct(s["elsewhere"], 0), "cases.sale", "the largest share at $58 to $60 on any Delta route away from Atlanta")
     r.add("three.DL.sale.elsewhere_without", s["elsewhere_without"], fmt_int(s["elsewhere_without"]), "cases.sale", "routes away from Atlanta, not flown by Frontier, where it was 1% or more")

@@ -9344,6 +9344,18 @@
   "text": "-45%",
   "value": -0.44777097065044247
  },
+ "three.DL.sale.hobby": {
+  "note": "the share at $58 to $60 from Atlanta to Houston Hobby, which Frontier didn't fly, June to August 2026",
+  "source": "cases.sale",
+  "text": "7%",
+  "value": 0.06746463547334058
+ },
+ "three.DL.sale.hobby_miles": {
+  "note": "Atlanta to Houston Hobby, just past the longest of those routes",
+  "source": "cases.sale",
+  "text": "696",
+  "value": 696
+ },
  "three.DL.sale.miles": {
   "note": "the longest of those routes",
   "source": "cases.sale",
