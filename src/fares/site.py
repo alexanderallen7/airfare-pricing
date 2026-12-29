@@ -20,7 +20,7 @@ from .results import Results, fill, fmt_int, fmt_pct, fmt_signed, fmt_usd
 SOURCE = config.ROOT / "site"
 OUT = config.ROOT / "_site"
 REPO = "https://github.com/alexanderallen7/airfare-pricing"
-PAGES = (("index", "Home"), ("forecasts", "Forecasts"), ("routes", "Routes"), ("review", "Price review"), ("rivals", "Rivals"), ("simulator", "Simulator"), ("planner", "Test planner"), ("methods", "Methods"))
+PAGES = (("index", "Home"), ("forecasts", "Forecasts"), ("routes", "Routes"), ("review", "Price review"), ("three-routes", "Three routes"), ("rivals", "Rivals"), ("simulator", "Simulator"), ("planner", "Test planner"), ("methods", "Methods"))
 WINDOWS = {"late": "0 to 21 days", "middle": "22 to 90 days", "early": "91 days or more"}
 TICKETS = "Source: Bureau of Transportation Statistics, Origin and Destination Survey (DB1C)"
 BLOCK = re.compile(r"\[\[\s*([\w.\-]+)\s*\]\]")
@@ -181,18 +181,58 @@ class Blocks:
         both = pd.concat([listed, big[~pd.Series(list(zip(big.airline, big.airport_1, big.airport_2)), index=big.index).isin(key(listed))]], ignore_index=True)
         top, at = key(big), {k: i for i, k in enumerate(zip(big.airline, big.airport_1, big.airport_2))}
         rows, attrs = [], []
-        far = both.assign(o=np.log1p(both.gap).abs()).sort_values("o", ascending=False)
-        for x in far.itertuples():
+        both["far"] = np.log1p(both.gap).abs().rank(ascending=False, method="first").astype(int)               # the order in percent
+        both["big"] = [at.get(k, len(at)) for k in zip(both.airline, both.airport_1, both.airport_2)]
+        for x in both.sort_values(["big", "far"]).itertuples():                                              # the page opens on dollars
             k = (x.airline, x.airport_1, x.airport_2)
             rows.append([report.NAMES[x.airline], f'<a href="routes.html#{x.airport_1}-{x.airport_2}">{place(x.airport_1, self.city)} to {place(x.airport_2, self.city)}</a>', fmt_usd(x.fare), fmt_usd(x.normal_fare), fmt_signed(x.gap, 0),
                          "new" if pd.isna(x.gap_year_ago) else fmt_signed(x.gap_year_ago, 0), signed_dollars(x.dollars_from_normal)])
-            attrs.append(f'data-a="{x.airline}" data-p="{int(bool(x.worth_a_look))}" data-d="{at.get(k, "")}"' + ("" if k in key(listed) else " hidden"))
+            attrs.append(f'data-a="{x.airline}" data-p="{x.far if x.worth_a_look else ""}" data-d="{at.get(k, "")}"' + ("" if k in at else " hidden"))
         assert len(top) == len(big)
         return table(["Airline", "Route", "Fare", "Normal", "Gap", "Gap a year earlier", "Dollars from normal"], rows, (0, 1), attrs, label="Routes worth a look", stack=(0, 1))
 
     def airline_options(self) -> str:
         have = pd.read_csv(report.ROUTES).airline.unique()
         return "".join(f'<option value="{a}">{n}</option>' for a, n in sorted(report.NAMES.items(), key=lambda x: x[1]) if a in have)
+
+    # -------------------------------------------------- three routes
+    def _case_chart(self, me: str, name: str, title: str, change: dict | None = None) -> str:
+        """How far the airline's fares were from normal in each month, by booking window."""
+        get = lambda m, w: self.r.entries.get(f"three.{me}.month.{m}.{w}", {})                                 # noqa: E731
+        months = sorted({int(k.split(".")[3]) for k in self.r.entries if k.startswith(f"three.{me}.month.")})
+        series = [{"name": f"Bought {n} ahead", "color": w, "values": [get(m, w).get("value") for m in months]} for w, n in WINDOWS.items()]
+        spec = {"labels": [f"{short_month(m, False)} ’{m // 100 % 100}" for m in months], "full": [sitedata.month_name(m) for m in months], "series": series, "format": "signed0", "height": 320, "side": "Gap from normal"}
+        if change:
+            spec["change"] = {"at": months.index(change["month"]), "text": change["text"]}
+        rows = [[sitedata.month_name(m), *(get(m, w).get("text", "too few") for w in WINDOWS), get(m, "all")["text"]] for m in months]
+        return figure(f"{name}-gap", "lines", spec, title, f"{TICKETS}. Normal fares: this project.", table(["Month", *(f"Bought {n} ahead" for n in WINDOWS.values()), "All tickets"], rows, label=title), "Zero is what similar routes cost that month.")
+
+    def _case_windows(self, me: str) -> str:
+        t = lambda w, k: self.t(f"three.{me}.{w}.{k}")                                                        # noqa: E731
+        rows = [[n, *(t(w, k) for k in ("fare_ago", "fare", "normal_ago", "normal", "gap_ago", "gap"))] for w, n in (*WINDOWS.items(), ("all", "All tickets"))]
+        return "<h3>By booking window, July to September</h3>" + table(["Bought before the trip", "Paid, 2025", "Paid, 2026", "Normal, 2025", "Normal, 2026", "Gap, 2025", "Gap, 2026"], rows, label=f"{report.NAMES[me]}'s fares by booking window, July to September", stack=(0,))
+
+    def _case_airlines(self, me: str) -> str:
+        start = f"three.{me}.with."
+        who = {k.split(".")[3] for k in self.r.entries if k.startswith(start)}
+        flew = lambda a: self.r.entries.get(f"{start}{a}.passengers", {}).get("value", 0)                      # noqa: E731
+        get = lambda a, k: self.r.entries.get(f"{start}{a}.{k}", {}).get("text", "none")                         # noqa: E731
+        keys = ("fare_ago", "fare", "gap_ago", "gap", "passengers_ago", "passengers", "flights_ago", "flights")
+        rows = [[report.NAMES[a], *(get(a, k) for k in keys)] for a in sorted(who, key=lambda a: (a != me, -flew(a)))]
+        heads = ["Airline", "Paid, 2025", "Paid, 2026", "Gap, 2025", "Gap, 2026", "Nonstop tickets, 2025", "Nonstop tickets, 2026", "Flights, 2025", "Flights, 2026"]
+        return "<h3>Every airline on the route, July to September</h3>" + table(heads, rows, label="Every airline on the route, July to September", stack=(0,))
+
+    def delta_chart(self) -> str:
+        return self._case_chart("DL", "delta", "Delta's fares next to normal, Atlanta to Detroit", {"month": 202605, "text": "Spirit stops flying"})
+
+    def american_chart(self) -> str:
+        return self._case_chart("AA", "american", "American's fares next to normal, New York JFK to Los Angeles", {"month": 202602, "text": "Frontier leaves"})
+
+    def breeze_chart(self) -> str:
+        return self._case_chart("MX", "breeze", "Breeze's fares next to normal, Orlando to Raleigh-Durham")
+
+    delta_windows, american_windows, breeze_windows = (lambda self, me=me: self._case_windows(me) for me in ("DL", "AA", "MX"))
+    delta_airlines, american_airlines, breeze_airlines = (lambda self, me=me: self._case_airlines(me) for me in ("DL", "AA", "MX"))
 
     # -------------------------------------------------- rivals
     def rivals_chart(self) -> str:
@@ -320,6 +360,23 @@ CLAIMS = (("windows.early_over_middle", lambda v: abs(v) < 0.03, "buying 91 days
           ("rivals.seasonal_entry.late.clear", lambda v: not v, "no clear drop when an airline came back for the season"),
           ("rivals.seasonal_entry.middle.clear", lambda v: not v, "no clear drop when an airline came back for the season"),
           ("sim.low.seats_over_ladder", lambda v: abs(v) < 0.002, "following the seats left adds about nothing when buyers are less sensitive"),
+          ("three.DL.month.202604.all", lambda v: v < -0.15, "Delta's gap started growing in April"),
+          ("three.DL.month.202603.all", lambda v: v > -0.125, "Delta's gap had not grown by March"),
+          ("three.DL.late.gap", lambda v: v > -0.2, "Delta's late fares were much closer to normal than its early ones"),
+          ("three.DL.early.gap", lambda v: abs(v + 0.486) < 0.005, "Delta's gap was the same 22 to 90 days ahead and 91 days or more ahead"),
+          ("three.AA.fare_change", lambda v: abs(v) < 0.02, "American's fare barely moved in a year"),
+          *((f"three.AA.{b}.seats", lambda v: v < 106, "American flies about the same planes from JFK to San Francisco and Orange County") for b in ("SFO", "SNA")),
+          ("three.DL.with.F9.late_change", lambda v: 0.9 < v < 1.15, "Frontier's late fares doubled in a year"),
+          ("three.DL.sale.first", lambda v: v == 202605, "Delta's $59.40 fare first shows up in May"),
+          *((f"three.DL.sale.{k}", lambda v: v == 15, "Every route with the $59.40 fare was from Atlanta, and Frontier flew all of them") for k in ("routes", "from_atlanta", "with_frontier")),
+          ("three.DL.sale.without_frontier_tickets", lambda v: v == 0, "Nobody paid $59.40 on the short Atlanta routes Frontier didn't fly"),
+          ("three.MX.with.F9.fare_change", lambda v: abs(v) < 0.05, "Frontier's fare from Orlando to Raleigh-Durham was about the same as a year earlier"),
+          ("three.MX.all.gap", lambda v: abs(v) < 0.25, "A gap that size isn't rare at Breeze"),
+          ("three.AA.seats_and_gap", lambda v: v < -0.5, "American's gap was smaller in months when its planes had more seats"),
+          ("three.MX.with.DL.gap", lambda v: v > 0, "Delta was above normal from Orlando to Raleigh-Durham"),
+          ("three.MX.with.WN.gap", lambda v: v > 0, "Southwest was above normal from Orlando to Raleigh-Durham"),
+          *((f"three.MX.with.{a}.passengers_change", lambda v: v < 0, "Delta and Southwest both carried fewer people") for a in ("DL", "WN")),
+          *((f"three.MX.month.{m}.all", lambda v: -0.225 < v < -0.175, "Breeze's gap has stayed near 21% since June") for m in (202606, 202607, 202608, 202609)),
           ("planner.split_possible", lambda v: v == 0, "no airline has enough routes for the plain split"))
 
 

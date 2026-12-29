@@ -852,7 +852,7 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `review.AS.first.gap` | +106% | `normal.review` |  |
 | `review.AS.first.normal` | $381 | `normal.review` |  |
 | `review.AS.first.passengers` | 6,400 | `normal.review` | estimated, July to September 2026 |
-| `review.AS.first.route` | Honolulu to Pago Pago | `normal.review` | Alaska, HNL and PPG |
+| `review.AS.first.route` | Honolulu to Pago Pago, American Samoa | `normal.review` | Alaska, HNL and PPG |
 | `review.AS.first.year_ago` | +111% | `normal.review` | the gap in the same months of 2025 |
 | `review.AS.typical` | 7% | `report.register_normal` | half of the airline's routes are closer to normal than this |
 | `review.B6.first.fare` | $118 | `normal.review` |  |
@@ -1328,11 +1328,467 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `sim.middle.today.sold_out` | 18% | `simulate.play` | simulated: flights that sold every seat |
 | `sim.seats` | 128 | `report.flight_settings` | average seats on a domestic flight, 202510 to 202609 |
 
+## sql
+
+| Key | Shown as | Made by | Note |
+|---|---|---|---|
+| `sql.compared` | 143 | `cli.sql` | numbers from the queries in sql/ compared with this registry, all the same |
+
+## three
+
+| Key | Shown as | Made by | Note |
+|---|---|---|---|
+| `three.AA.SFO.gap` | +49% | `cases.register` | American's gap from JFK to SFO, July to September 2026 |
+| `three.AA.SFO.seats` | 105 | `cases.register` | seats on its average flight there |
+| `three.AA.SNA.gap` | +67% | `cases.register` | American's gap from JFK to SNA, July to September 2026 |
+| `three.AA.SNA.seats` | 102 | `cases.register` | seats on its average flight there |
+| `three.AA.ahead.fare` | $437 | `cases.register` | average each way, July to September 2026 |
+| `three.AA.ahead.fare_ago` | $458 | `cases.register` | average each way, July to September 2025 |
+| `three.AA.ahead.gap` | +37% | `cases.register` | July to September 2026 |
+| `three.AA.ahead.gap_ago` | +74% | `cases.register` | July to September 2025 |
+| `three.AA.ahead.normal` | $318 | `cases.register` | average normal fare, July to September 2026 |
+| `three.AA.ahead.normal_ago` | $263 | `cases.register` | average normal fare, July to September 2025 |
+| `three.AA.all.fare` | $562 | `cases.register` | average each way, July to September 2026 |
+| `three.AA.all.fare_ago` | $559 | `cases.register` | average each way, July to September 2025 |
+| `three.AA.all.gap` | +45% | `cases.register` | July to September 2026 |
+| `three.AA.all.gap_ago` | +75% | `cases.register` | July to September 2025 |
+| `three.AA.all.normal` | $387 | `cases.register` | average normal fare, July to September 2026 |
+| `three.AA.all.normal_ago` | $319 | `cases.register` | average normal fare, July to September 2025 |
+| `three.AA.costly_money` | 43% | `cases.costly` | share of what people paid that came from them |
+| `three.AA.costly_tickets` | 16% | `cases.costly` | share of its tickets that cost $1,000 or more each way |
+| `three.AA.counted` | 65% | `cases.register` | of the people on its planes, the share on the tickets counted here, with a round trip counted both ways. Estimated from the sample |
+| `three.AA.early.fare` | $363 | `cases.register` | average each way, July to September 2026 |
+| `three.AA.early.fare_ago` | $381 | `cases.register` | average each way, July to September 2025 |
+| `three.AA.early.gap` | +17% | `cases.register` | July to September 2026 |
+| `three.AA.early.gap_ago` | +47% | `cases.register` | July to September 2025 |
+| `three.AA.early.normal` | $309 | `cases.register` | average normal fare, July to September 2026 |
+| `three.AA.early.normal_ago` | $260 | `cases.register` | average normal fare, July to September 2025 |
+| `three.AA.fare_change` | +1% | `cases.register` | July to September 2026 over the same months of 2025 |
+| `three.AA.flights_change` | +9% | `cases.register` | July to September 2026 over the same months of 2025 |
+| `three.AA.full` | 89% | `cases.register` | share of its seats filled, July to September 2026 |
+| `three.AA.late.fare` | $662 | `cases.register` | average each way, July to September 2026 |
+| `three.AA.late.fare_ago` | $638 | `cases.register` | average each way, July to September 2025 |
+| `three.AA.late.gap` | +50% | `cases.register` | July to September 2026 |
+| `three.AA.late.gap_ago` | +75% | `cases.register` | July to September 2025 |
+| `three.AA.late.normal` | $442 | `cases.register` | average normal fare, July to September 2026 |
+| `three.AA.late.normal_ago` | $364 | `cases.register` | average normal fare, July to September 2025 |
+| `three.AA.marked` | 4% | `cases.costly` | share of its tickets here left out because the DollarCred field marks them |
+| `three.AA.marked_fare` | $3,079 | `cases.costly` | their average each way |
+| `three.AA.middle.fare` | $461 | `cases.register` | average each way, July to September 2026 |
+| `three.AA.middle.fare_ago` | $484 | `cases.register` | average each way, July to September 2025 |
+| `three.AA.middle.gap` | +44% | `cases.register` | July to September 2026 |
+| `three.AA.middle.gap_ago` | +83% | `cases.register` | July to September 2025 |
+| `three.AA.middle.normal` | $321 | `cases.register` | average normal fare, July to September 2026 |
+| `three.AA.middle.normal_ago` | $265 | `cases.register` | average normal fare, July to September 2025 |
+| `three.AA.month.202507.all` | +67% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202507.early` | +35% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202507.late` | +72% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202507.middle` | +72% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202508.all` | +74% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202508.early` | +45% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202508.late` | +79% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202508.middle` | +71% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202509.all` | +84% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202509.early` | +76% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202509.late` | +75% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202509.middle` | +108% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202510.all` | +65% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202510.early` | +64% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202510.late` | +68% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202510.middle` | +61% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202511.all` | +59% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202511.early` | +29% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202511.late` | +69% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202511.middle` | +50% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202512.all` | +56% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202512.early` | +31% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202512.late` | +67% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202512.middle` | +49% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202601.all` | +48% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202601.early` | +19% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202601.late` | +60% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202601.middle` | +30% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202602.all` | +31% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202602.early` | +7% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202602.late` | +38% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202602.middle` | +19% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202603.all` | +28% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202603.early` | +2% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202603.late` | +37% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202603.middle` | +16% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202604.all` | +35% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202604.early` | +14% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202604.late` | +42% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202604.middle` | +27% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202605.all` | +33% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202605.early` | +26% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202605.late` | +28% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202605.middle` | +44% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202606.all` | +33% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202606.early` | +32% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202606.late` | +42% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202606.middle` | +22% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202607.all` | +44% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202607.early` | +16% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202607.late` | +53% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202607.middle` | +34% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202608.all` | +45% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202608.early` | +8% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202608.late` | +50% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202608.middle` | +45% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202609.all` | +47% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202609.early` | +33% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202609.late` | +46% | `cases.register` | gap from normal in the month |
+| `three.AA.month.202609.middle` | +52% | `cases.register` | gap from normal in the month |
+| `three.AA.normal_change` | +21% | `cases.register` | July to September 2026 over the same months of 2025 |
+| `three.AA.passengers_change` | +43% | `cases.register` | July to September 2026 over the same months of 2025 |
+| `three.AA.people_change` | +26% | `cases.register` | July to September 2026 over the same months of 2025 |
+| `three.AA.place` | 2nd | `normal.review` | its place on the review by dollars from normal |
+| `three.AA.rest` | $376 | `cases.costly` | its average without the tickets of $1,000 or more |
+| `three.AA.seats` | 118 | `cases.register` | seats on its average flight, July to September 2026 |
+| `three.AA.seats_ago` | 102 | `cases.register` | the same in 2025 |
+| `three.AA.seats_and_gap` | -0.77 | `cases.register` | correlation over the 15 months between seats on its average flight and its gap from normal |
+| `three.AA.with.AA.fare` | $562 | `cases.register` | average each way, July to September 2026 |
+| `three.AA.with.AA.fare_ago` | $559 | `cases.register` | average each way, July to September 2025 |
+| `three.AA.with.AA.flights` | 1,776 | `cases.register` | both directions, July to September 2026 |
+| `three.AA.with.AA.flights_ago` | 1,623 | `cases.register` | both directions, July to September 2025 |
+| `three.AA.with.AA.gap` | +45% | `cases.register` | July to September 2026 |
+| `three.AA.with.AA.gap_ago` | +75% | `cases.register` | July to September 2025 |
+| `three.AA.with.AA.normal` | $387 | `cases.register` | average normal fare, July to September 2026 |
+| `three.AA.with.AA.normal_ago` | $319 | `cases.register` | average normal fare, July to September 2025 |
+| `three.AA.with.AA.passengers` | 86,000 | `cases.register` | estimated, July to September 2026. A round trip counts once |
+| `three.AA.with.AA.passengers_ago` | 60,000 | `cases.register` | estimated, July to September 2025. A round trip counts once |
+| `three.AA.with.B6.fare` | $388 | `cases.register` | average each way, July to September 2026 |
+| `three.AA.with.B6.fare_ago` | $340 | `cases.register` | average each way, July to September 2025 |
+| `three.AA.with.B6.fare_change` | +14% | `cases.register` | July to September 2026 over the same months of 2025 |
+| `three.AA.with.B6.flights` | 1,710 | `cases.register` | both directions, July to September 2026 |
+| `three.AA.with.B6.flights_ago` | 1,808 | `cases.register` | both directions, July to September 2025 |
+| `three.AA.with.B6.gap` | +12% | `cases.register` | July to September 2026 |
+| `three.AA.with.B6.gap_ago` | +15% | `cases.register` | July to September 2025 |
+| `three.AA.with.B6.normal` | $345 | `cases.register` | average normal fare, July to September 2026 |
+| `three.AA.with.B6.normal_ago` | $295 | `cases.register` | average normal fare, July to September 2025 |
+| `three.AA.with.B6.passengers` | 134,600 | `cases.register` | estimated, July to September 2026. A round trip counts once |
+| `three.AA.with.B6.passengers_ago` | 112,600 | `cases.register` | estimated, July to September 2025. A round trip counts once |
+| `three.AA.with.B6.passengers_change` | +19% | `cases.register` | July to September 2026 over the same months of 2025 |
+| `three.AA.with.DL.fare` | $549 | `cases.register` | average each way, July to September 2026 |
+| `three.AA.with.DL.fare_ago` | $496 | `cases.register` | average each way, July to September 2025 |
+| `three.AA.with.DL.fare_change` | +11% | `cases.register` | July to September 2026 over the same months of 2025 |
+| `three.AA.with.DL.flights` | 1,659 | `cases.register` | both directions, July to September 2026 |
+| `three.AA.with.DL.flights_ago` | 1,690 | `cases.register` | both directions, July to September 2025 |
+| `three.AA.with.DL.gap` | +26% | `cases.register` | July to September 2026 |
+| `three.AA.with.DL.gap_ago` | +36% | `cases.register` | July to September 2025 |
+| `three.AA.with.DL.normal` | $434 | `cases.register` | average normal fare, July to September 2026 |
+| `three.AA.with.DL.normal_ago` | $364 | `cases.register` | average normal fare, July to September 2025 |
+| `three.AA.with.DL.passengers` | 147,300 | `cases.register` | estimated, July to September 2026. A round trip counts once |
+| `three.AA.with.DL.passengers_ago` | 155,100 | `cases.register` | estimated, July to September 2025. A round trip counts once |
+| `three.AA.with.DL.passengers_change` | -5% | `cases.register` | July to September 2026 over the same months of 2025 |
+| `three.AA.with.F9.fare_ago` | $197 | `cases.register` | average each way, July to September 2025 |
+| `three.AA.with.F9.flights_ago` | 184 | `cases.register` | both directions, July to September 2025 |
+| `three.AA.with.F9.gap_ago` | +22% | `cases.register` | July to September 2025 |
+| `three.AA.with.F9.normal_ago` | $162 | `cases.register` | average normal fare, July to September 2025 |
+| `three.AA.with.F9.passengers_ago` | 28,700 | `cases.register` | estimated, July to September 2025. A round trip counts once |
+| `three.DL.ahead.fare` | $137 | `cases.register` | average each way, July to September 2026 |
+| `three.DL.ahead.fare_ago` | $158 | `cases.register` | average each way, July to September 2025 |
+| `three.DL.ahead.gap` | -49% | `cases.register` | July to September 2026 |
+| `three.DL.ahead.gap_ago` | -27% | `cases.register` | July to September 2025 |
+| `three.DL.ahead.normal` | $267 | `cases.register` | average normal fare, July to September 2026 |
+| `three.DL.ahead.normal_ago` | $218 | `cases.register` | average normal fare, July to September 2025 |
+| `three.DL.all.fare` | $235 | `cases.register` | average each way, July to September 2026 |
+| `three.DL.all.fare_ago` | $249 | `cases.register` | average each way, July to September 2025 |
+| `three.DL.all.gap` | -31% | `cases.register` | July to September 2026 |
+| `three.DL.all.gap_ago` | -14% | `cases.register` | July to September 2025 |
+| `three.DL.all.normal` | $339 | `cases.register` | average normal fare, July to September 2026 |
+| `three.DL.all.normal_ago` | $289 | `cases.register` | average normal fare, July to September 2025 |
+| `three.DL.connecting` | $178 | `cases.connecting` | average for this flight on Delta's connecting tickets bought 22 days or more ahead, July to September 2026, splitting each ticket by miles |
+| `three.DL.counted` | 39% | `cases.register` | of the people on its planes, the share on the tickets counted here, with a round trip counted both ways. Estimated from the sample |
+| `three.DL.early.fare` | $131 | `cases.register` | average each way, July to September 2026 |
+| `three.DL.early.fare_ago` | $159 | `cases.register` | average each way, July to September 2025 |
+| `three.DL.early.gap` | -49% | `cases.register` | July to September 2026 |
+| `three.DL.early.gap_ago` | -25% | `cases.register` | July to September 2025 |
+| `three.DL.early.normal` | $254 | `cases.register` | average normal fare, July to September 2026 |
+| `three.DL.early.normal_ago` | $212 | `cases.register` | average normal fare, July to September 2025 |
+| `three.DL.fare_change` | -5% | `cases.register` | July to September 2026 over the same months of 2025 |
+| `three.DL.flights_change` | +12% | `cases.register` | July to September 2026 over the same months of 2025 |
+| `three.DL.flown.F9.202602` | 54 | `cases.register` | flights that month, both directions, February 2026 |
+| `three.DL.flown.F9.202603` | 109 | `cases.register` | flights that month, both directions, March 2026 |
+| `three.DL.flown.NK.202504` | 174 | `cases.register` | flights that month, both directions, April 2025 |
+| `three.DL.flown.NK.202604` | 87 | `cases.register` | flights that month, both directions, April 2026 |
+| `three.DL.full` | 87% | `cases.register` | share of its seats filled, July to September 2026 |
+| `three.DL.june.flights_change` | +2% | `cases.register` | June 2026 over June 2025 |
+| `three.DL.june.full` | 91% | `cases.register` | share of its seats filled in June 2026 |
+| `three.DL.late.fare` | $377 | `cases.register` | average each way, July to September 2026 |
+| `three.DL.late.fare_ago` | $343 | `cases.register` | average each way, July to September 2025 |
+| `three.DL.late.gap` | -15% | `cases.register` | July to September 2026 |
+| `three.DL.late.gap_ago` | -6% | `cases.register` | July to September 2025 |
+| `three.DL.late.normal` | $444 | `cases.register` | average normal fare, July to September 2026 |
+| `three.DL.late.normal_ago` | $363 | `cases.register` | average normal fare, July to September 2025 |
+| `three.DL.middle.fare` | $138 | `cases.register` | average each way, July to September 2026 |
+| `three.DL.middle.fare_ago` | $158 | `cases.register` | average each way, July to September 2025 |
+| `three.DL.middle.gap` | -49% | `cases.register` | July to September 2026 |
+| `three.DL.middle.gap_ago` | -28% | `cases.register` | July to September 2025 |
+| `three.DL.middle.normal` | $269 | `cases.register` | average normal fare, July to September 2026 |
+| `three.DL.middle.normal_ago` | $219 | `cases.register` | average normal fare, July to September 2025 |
+| `three.DL.month.202507.all` | -20% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202507.early` | -29% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202507.late` | -14% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202507.middle` | -28% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202508.all` | -12% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202508.early` | -25% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202508.late` | -3% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202508.middle` | -27% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202509.all` | -8% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202509.early` | -17% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202509.late` | +2% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202509.middle` | -28% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202510.all` | -10% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202510.early` | -23% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202510.late` | +1% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202510.middle` | -26% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202511.all` | -7% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202511.early` | -22% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202511.late` | +1% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202511.middle` | -19% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202512.all` | -12% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202512.early` | -21% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202512.late` | -6% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202512.middle` | -21% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202601.all` | -7% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202601.early` | -5% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202601.late` | -2% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202601.middle` | -23% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202602.all` | -12% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202602.early` | -25% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202602.late` | -3% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202602.middle` | -29% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202603.all` | -11% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202603.early` | +6% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202603.late` | -6% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202603.middle` | -24% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202604.all` | -22% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202604.early` | -3% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202604.late` | -14% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202604.middle` | -33% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202605.all` | -37% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202605.early` | -17% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202605.late` | -30% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202605.middle` | -50% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202606.all` | -44% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202606.early` | -27% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202606.late` | -35% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202606.middle` | -58% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202607.all` | -41% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202607.early` | -47% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202607.late` | -28% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202607.middle` | -55% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202608.all` | -26% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202608.early` | -54% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202608.late` | -6% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202608.middle` | -51% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202609.all` | -20% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202609.early` | -45% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202609.late` | -7% | `cases.register` | gap from normal in the month |
+| `three.DL.month.202609.middle` | -36% | `cases.register` | gap from normal in the month |
+| `three.DL.normal_change` | +17% | `cases.register` | July to September 2026 over the same months of 2025 |
+| `three.DL.passengers_change` | +33% | `cases.register` | July to September 2026 over the same months of 2025 |
+| `three.DL.people_change` | +14% | `cases.register` | July to September 2026 over the same months of 2025 |
+| `three.DL.place` | 6th | `normal.review` | its place on the review by dollars from normal |
+| `three.DL.sale.first` | May | `cases.sale` | the first month that fare shows up on this route |
+| `three.DL.sale.from_atlanta` | 15 | `cases.sale` | of those, the ones from Atlanta |
+| `three.DL.sale.frontier_without_it` | 8 | `cases.sale` | Delta's other routes from Atlanta, no longer than those, that Frontier flew and where nobody paid $59.40 |
+| `three.DL.sale.miles` | 692 | `cases.sale` | the longest of those routes |
+| `three.DL.sale.routes` | 15 | `cases.sale` | every Delta route where anyone paid it, June to August 2026 |
+| `three.DL.sale.september` | 11% | `cases.sale` | of its tickets bought 22 days or more ahead, the share that cost exactly $59.40, September 2026 |
+| `three.DL.sale.share` | 28% | `cases.sale` | of its tickets bought 22 days or more ahead, the share that cost exactly $59.40, June to August 2026 |
+| `three.DL.sale.with_frontier` | 15 | `cases.sale` | of those, the ones Frontier sold tickets on in the same months |
+| `three.DL.sale.without_frontier` | 62 | `cases.sale` | Delta's other routes from Atlanta, no longer than those, that Frontier didn't fly |
+| `three.DL.sale.without_frontier_tickets` | 0 | `cases.sale` | tickets at $59.40 on them |
+| `three.DL.seats` | 191 | `cases.register` | seats on its average flight, July to September 2026 |
+| `three.DL.seats_ago` | 193 | `cases.register` | the same in 2025 |
+| `three.DL.with.DL.fare` | $235 | `cases.register` | average each way, July to September 2026 |
+| `three.DL.with.DL.fare_ago` | $249 | `cases.register` | average each way, July to September 2025 |
+| `three.DL.with.DL.flights` | 2,113 | `cases.register` | both directions, July to September 2026 |
+| `three.DL.with.DL.flights_ago` | 1,884 | `cases.register` | both directions, July to September 2025 |
+| `three.DL.with.DL.gap` | -31% | `cases.register` | July to September 2026 |
+| `three.DL.with.DL.gap_ago` | -14% | `cases.register` | July to September 2025 |
+| `three.DL.with.DL.normal` | $339 | `cases.register` | average normal fare, July to September 2026 |
+| `three.DL.with.DL.normal_ago` | $289 | `cases.register` | average normal fare, July to September 2025 |
+| `three.DL.with.DL.passengers` | 75,600 | `cases.register` | estimated, July to September 2026. A round trip counts once |
+| `three.DL.with.DL.passengers_ago` | 57,000 | `cases.register` | estimated, July to September 2025. A round trip counts once |
+| `three.DL.with.F9.fare` | $135 | `cases.register` | average each way, July to September 2026 |
+| `three.DL.with.F9.fare_ago` | $78 | `cases.register` | average each way, July to September 2025 |
+| `three.DL.with.F9.fare_change` | +73% | `cases.register` | July to September 2026 over the same months of 2025 |
+| `three.DL.with.F9.flights` | 366 | `cases.register` | both directions, July to September 2026 |
+| `three.DL.with.F9.flights_ago` | 234 | `cases.register` | both directions, July to September 2025 |
+| `three.DL.with.F9.gap` | +2% | `cases.register` | July to September 2026 |
+| `three.DL.with.F9.gap_ago` | -23% | `cases.register` | July to September 2025 |
+| `three.DL.with.F9.late_change` | +108% | `cases.register` | Frontier's average late fare, July to September 2026 over the same months of 2025 |
+| `three.DL.with.F9.middle_ahead` | $51 | `cases.sale` | Frontier's middle ticket bought 22 days or more ahead, July to September 2026 |
+| `three.DL.with.F9.middle_ahead_ago` | $56 | `cases.sale` | Frontier's middle ticket bought 22 days or more ahead, July to September 2025 |
+| `three.DL.with.F9.normal` | $131 | `cases.register` | average normal fare, July to September 2026 |
+| `three.DL.with.F9.normal_ago` | $101 | `cases.register` | average normal fare, July to September 2025 |
+| `three.DL.with.F9.passengers` | 23,900 | `cases.register` | estimated, July to September 2026. A round trip counts once |
+| `three.DL.with.F9.passengers_ago` | 23,100 | `cases.register` | estimated, July to September 2025. A round trip counts once |
+| `three.DL.with.F9.passengers_change` | +3% | `cases.register` | July to September 2026 over the same months of 2025 |
+| `three.DL.with.NK.fare_ago` | $65 | `cases.register` | average each way, July to September 2025 |
+| `three.DL.with.NK.flights_ago` | 500 | `cases.register` | both directions, July to September 2025 |
+| `three.DL.with.NK.gap_ago` | -16% | `cases.register` | July to September 2025 |
+| `three.DL.with.NK.normal_ago` | $78 | `cases.register` | average normal fare, July to September 2025 |
+| `three.DL.with.NK.passengers_ago` | 51,300 | `cases.register` | estimated, July to September 2025. A round trip counts once |
+| `three.MX.ahead.fare` | $80 | `cases.register` | average each way, July to September 2026 |
+| `three.MX.ahead.fare_ago` | $66 | `cases.register` | average each way, July to September 2025 |
+| `three.MX.ahead.gap` | -18% | `cases.register` | July to September 2026 |
+| `three.MX.ahead.gap_ago` | -7% | `cases.register` | July to September 2025 |
+| `three.MX.ahead.normal` | $97 | `cases.register` | average normal fare, July to September 2026 |
+| `three.MX.ahead.normal_ago` | $71 | `cases.register` | average normal fare, July to September 2025 |
+| `three.MX.all.fare` | $96 | `cases.register` | average each way, July to September 2026 |
+| `three.MX.all.fare_ago` | $85 | `cases.register` | average each way, July to September 2025 |
+| `three.MX.all.gap` | -20% | `cases.register` | July to September 2026 |
+| `three.MX.all.gap_ago` | -8% | `cases.register` | July to September 2025 |
+| `three.MX.all.normal` | $121 | `cases.register` | average normal fare, July to September 2026 |
+| `three.MX.all.normal_ago` | $92 | `cases.register` | average normal fare, July to September 2025 |
+| `three.MX.began` | May 2025 | `cases.register` | its first month with 10 flights or more on the route. The flight counts used go back to January 2024 |
+| `three.MX.counted` | 71% | `cases.register` | of the people on its planes, the share on the tickets counted here, with a round trip counted both ways. Estimated from the sample |
+| `three.MX.early.fare` | $85 | `cases.register` | average each way, July to September 2026 |
+| `three.MX.early.fare_ago` | $61 | `cases.register` | average each way, July to September 2025 |
+| `three.MX.early.gap` | -7% | `cases.register` | July to September 2026 |
+| `three.MX.early.gap_ago` | -14% | `cases.register` | July to September 2025 |
+| `three.MX.early.normal` | $91 | `cases.register` | average normal fare, July to September 2026 |
+| `three.MX.early.normal_ago` | $72 | `cases.register` | average normal fare, July to September 2025 |
+| `three.MX.fare_change` | +14% | `cases.register` | July to September 2026 over the same months of 2025 |
+| `three.MX.flights_change` | +171% | `cases.register` | July to September 2026 over the same months of 2025 |
+| `three.MX.full` | 86% | `cases.register` | share of its seats filled, July to September 2026 |
+| `three.MX.late.fare` | $111 | `cases.register` | average each way, July to September 2026 |
+| `three.MX.late.fare_ago` | $96 | `cases.register` | average each way, July to September 2025 |
+| `three.MX.late.gap` | -22% | `cases.register` | July to September 2026 |
+| `three.MX.late.gap_ago` | -9% | `cases.register` | July to September 2025 |
+| `three.MX.late.normal` | $143 | `cases.register` | average normal fare, July to September 2026 |
+| `three.MX.late.normal_ago` | $105 | `cases.register` | average normal fare, July to September 2025 |
+| `three.MX.middle.fare` | $78 | `cases.register` | average each way, July to September 2026 |
+| `three.MX.middle.fare_ago` | $67 | `cases.register` | average each way, July to September 2025 |
+| `three.MX.middle.gap` | -20% | `cases.register` | July to September 2026 |
+| `three.MX.middle.gap_ago` | -6% | `cases.register` | July to September 2025 |
+| `three.MX.middle.normal` | $98 | `cases.register` | average normal fare, July to September 2026 |
+| `three.MX.middle.normal_ago` | $71 | `cases.register` | average normal fare, July to September 2025 |
+| `three.MX.month.202507.all` | +2% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202507.early` | -16% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202507.late` | +4% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202507.middle` | +2% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202508.all` | -4% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202508.early` | -23% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202508.late` | -2% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202508.middle` | -2% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202509.all` | -18% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202509.early` | -5% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202509.late` | -20% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202509.middle` | -13% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202510.all` | -11% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202510.early` | -16% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202510.late` | -12% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202510.middle` | -8% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202511.all` | -10% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202511.early` | -6% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202511.late` | -14% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202511.middle` | -5% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202512.all` | -15% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202512.early` | -12% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202512.late` | -16% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202512.middle` | -13% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202601.all` | -1% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202601.early` | -7% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202601.late` | -1% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202601.middle` | +5% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202602.all` | -12% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202602.early` | -21% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202602.late` | -17% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202602.middle` | +1% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202603.all` | -9% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202603.early` | +4% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202603.late` | -13% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202603.middle` | -6% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202604.all` | -16% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202604.early` | -9% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202604.late` | -18% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202604.middle` | -15% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202605.all` | -17% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202605.early` | -12% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202605.late` | -18% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202605.middle` | -16% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202606.all` | -21% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202606.early` | -1% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202606.late` | -25% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202606.middle` | -21% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202607.all` | -18% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202607.early` | -7% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202607.late` | -17% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202607.middle` | -22% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202608.all` | -22% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202608.early` | -5% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202608.late` | -24% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202608.middle` | -21% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202609.all` | -21% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202609.early` | -10% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202609.late` | -25% | `cases.register` | gap from normal in the month |
+| `three.MX.month.202609.middle` | -17% | `cases.register` | gap from normal in the month |
+| `three.MX.normal_change` | +31% | `cases.register` | July to September 2026 over the same months of 2025 |
+| `three.MX.passengers_change` | +142% | `cases.register` | July to September 2026 over the same months of 2025 |
+| `three.MX.people_change` | +192% | `cases.register` | July to September 2026 over the same months of 2025 |
+| `three.MX.place` | 596th | `normal.review` | its place on the review by dollars from normal |
+| `three.MX.seats` | 137 | `cases.register` | seats on its average flight, July to September 2026 |
+| `three.MX.seats_ago` | 137 | `cases.register` | the same in 2025 |
+| `three.MX.with.DL.fare` | $228 | `cases.register` | average each way, July to September 2026 |
+| `three.MX.with.DL.fare_ago` | $192 | `cases.register` | average each way, July to September 2025 |
+| `three.MX.with.DL.fare_change` | +19% | `cases.register` | July to September 2026 over the same months of 2025 |
+| `three.MX.with.DL.flights` | 477 | `cases.register` | both directions, July to September 2026 |
+| `three.MX.with.DL.flights_ago` | 620 | `cases.register` | both directions, July to September 2025 |
+| `three.MX.with.DL.gap` | +8% | `cases.register` | July to September 2026 |
+| `three.MX.with.DL.gap_ago` | +6% | `cases.register` | July to September 2025 |
+| `three.MX.with.DL.normal` | $211 | `cases.register` | average normal fare, July to September 2026 |
+| `three.MX.with.DL.normal_ago` | $181 | `cases.register` | average normal fare, July to September 2025 |
+| `three.MX.with.DL.passengers` | 23,900 | `cases.register` | estimated, July to September 2026. A round trip counts once |
+| `three.MX.with.DL.passengers_ago` | 28,500 | `cases.register` | estimated, July to September 2025. A round trip counts once |
+| `three.MX.with.DL.passengers_change` | -16% | `cases.register` | July to September 2026 over the same months of 2025 |
+| `three.MX.with.F9.fare` | $86 | `cases.register` | average each way, July to September 2026 |
+| `three.MX.with.F9.fare_ago` | $86 | `cases.register` | average each way, July to September 2025 |
+| `three.MX.with.F9.fare_change` | +0% | `cases.register` | July to September 2026 over the same months of 2025 |
+| `three.MX.with.F9.flights` | 381 | `cases.register` | both directions, July to September 2026 |
+| `three.MX.with.F9.flights_ago` | 274 | `cases.register` | both directions, July to September 2025 |
+| `three.MX.with.F9.flights_change` | +39% | `cases.register` | July to September 2026 over the same months of 2025 |
+| `three.MX.with.F9.gap` | -29% | `cases.register` | July to September 2026 |
+| `three.MX.with.F9.gap_ago` | -9% | `cases.register` | July to September 2025 |
+| `three.MX.with.F9.normal` | $121 | `cases.register` | average normal fare, July to September 2026 |
+| `three.MX.with.F9.normal_ago` | $94 | `cases.register` | average normal fare, July to September 2025 |
+| `three.MX.with.F9.passengers` | 34,000 | `cases.register` | estimated, July to September 2026. A round trip counts once |
+| `three.MX.with.F9.passengers_ago` | 25,300 | `cases.register` | estimated, July to September 2025. A round trip counts once |
+| `three.MX.with.F9.passengers_change` | +35% | `cases.register` | July to September 2026 over the same months of 2025 |
+| `three.MX.with.MX.fare` | $96 | `cases.register` | average each way, July to September 2026 |
+| `three.MX.with.MX.fare_ago` | $85 | `cases.register` | average each way, July to September 2025 |
+| `three.MX.with.MX.flights` | 395 | `cases.register` | both directions, July to September 2026 |
+| `three.MX.with.MX.flights_ago` | 146 | `cases.register` | both directions, July to September 2025 |
+| `three.MX.with.MX.gap` | -20% | `cases.register` | July to September 2026 |
+| `three.MX.with.MX.gap_ago` | -8% | `cases.register` | July to September 2025 |
+| `three.MX.with.MX.normal` | $121 | `cases.register` | average normal fare, July to September 2026 |
+| `three.MX.with.MX.normal_ago` | $92 | `cases.register` | average normal fare, July to September 2025 |
+| `three.MX.with.MX.passengers` | 22,300 | `cases.register` | estimated, July to September 2026. A round trip counts once |
+| `three.MX.with.MX.passengers_ago` | 9,200 | `cases.register` | estimated, July to September 2025. A round trip counts once |
+| `three.MX.with.WN.fare` | $208 | `cases.register` | average each way, July to September 2026 |
+| `three.MX.with.WN.fare_ago` | $155 | `cases.register` | average each way, July to September 2025 |
+| `three.MX.with.WN.fare_change` | +34% | `cases.register` | July to September 2026 over the same months of 2025 |
+| `three.MX.with.WN.flights` | 336 | `cases.register` | both directions, July to September 2026 |
+| `three.MX.with.WN.flights_ago` | 350 | `cases.register` | both directions, July to September 2025 |
+| `three.MX.with.WN.gap` | +12% | `cases.register` | July to September 2026 |
+| `three.MX.with.WN.gap_ago` | +6% | `cases.register` | July to September 2025 |
+| `three.MX.with.WN.normal` | $186 | `cases.register` | average normal fare, July to September 2026 |
+| `three.MX.with.WN.normal_ago` | $146 | `cases.register` | average normal fare, July to September 2025 |
+| `three.MX.with.WN.passengers` | 9,700 | `cases.register` | estimated, July to September 2026. A round trip counts once |
+| `three.MX.with.WN.passengers_ago` | 15,300 | `cases.register` | estimated, July to September 2025. A round trip counts once |
+| `three.MX.with.WN.passengers_change` | -37% | `cases.register` | July to September 2026 over the same months of 2025 |
+
 ## tickets
 
 | Key | Shown as | Made by | Note |
 |---|---|---|---|
 | `tickets.kept` | 123,834,221 | `cli.by_route` | tickets in the clean table, every month so far |
+| `tickets.kept_millions` | 124 million | `cli.by_route` | the same, rounded |
 
 ## windows
 

@@ -17,6 +17,7 @@ from .results import Results, fmt_int, fmt_pct, fmt_signed, fmt_usd
 ROUTES = config.ROOT / "results" / "routes.json"
 BY_MONTH = config.ROOT / "results" / "fares_by_month.json"
 WINDOWS = {"21AP": "late", "2290": "middle", "91UP": "early"}
+WINDOWS_IN_WORDS = {"late": "0 to 21 days ahead", "middle": "22 to 90 days ahead", "early": "91 days or more"}
 LEAST = 50
 MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
 

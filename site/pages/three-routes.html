@@ -1,0 +1,57 @@
+title: Three routes, worked through
+about: Delta from Atlanta to Detroit, American from New York to Los Angeles and Breeze from Orlando to Raleigh-Durham, each worked through to a decision on the price.
+---
+<h1>Three routes, worked through</h1>
+<p class="short"><b>In short.</b> I took three routes from the <a href="review.html">price review</a> and worked out what I'd do about each price. I'd test selling fewer of Delta's cheapest early seats from Atlanta to Detroit, leave American alone from New York JFK to Los Angeles, and look closer at Breeze from Orlando to Raleigh-Durham.</p>
+<p>Normal here is what the same airline tends to charge on similar routes, from a model that never saw the route. Half of Delta's routes are within {{ review.DL.typical }} of it, half of American's within {{ review.AA.typical }} and half of Breeze's within {{ review.MX.typical }}. Fares are each way, and everything is for July to September 2026 unless it says otherwise. Early means bought 22 days or more ahead, and late means 21 or less.</p>
+
+<section class="case" id="delta">
+<h2>Delta, Atlanta to Detroit: test a change</h2>
+<dl>
+<dt>The numbers</dt><dd>People paid {{ three.DL.all.fare }}, {{ down three.DL.all.gap }} below normal, against {{ down three.DL.all.gap_ago }} a year earlier. Late tickets were {{ down three.DL.late.gap }} below and early ones {{ down three.DL.ahead.gap }}. The gap peaked at {{ down three.DL.month.202606.all }} in June and was {{ down three.DL.month.202609.all }} in September.</dd>
+<dt>Rivals</dt><dd>Frontier went from {{ three.DL.flown.F9.202602 }} flights in February to {{ three.DL.flown.F9.202603 }} in March. Its late fares doubled in a year, but half its early tickets cost {{ three.DL.with.F9.middle_ahead }} or less. Spirit stopped on May 2.</dd>
+<dt>Likely reasons</dt><dd>Probably Frontier. The gap started growing in April. From June to August, {{ three.DL.sale.share }} of its early tickets cost exactly $59.40, a fare first seen here in {{ three.DL.sale.first }}. Delta sold it on {{ three.DL.sale.routes }} routes, all from Atlanta and flown by Frontier. Filling seats fits less well: in June, when the gap was widest, Delta's planes were {{ three.DL.june.full }} full.</dd>
+<dt>What I can't see</dt><dd>Seats left, flights or days.</dd>
+<dt>Check next</dt><dd>Whether those seats crowd out connecting passengers. Buying early, they paid about {{ three.DL.connecting }} for this flight, against {{ three.DL.ahead.fare }} nonstop.</dd>
+<dt>What I'd do</dt><dd>Sell fewer $59.40 seats on some of those {{ three.DL.sale.routes }} routes and compare them with the rest. By September they were down to {{ three.DL.sale.september }} of early tickets, so Delta may already be doing it.</dd>
+</dl>
+[[ delta_chart ]]
+[[ delta_windows ]]
+[[ delta_airlines ]]
+</section>
+
+<section class="case" id="american">
+<h2>American, New York JFK to Los Angeles: leave it alone</h2>
+<dl>
+<dt>The numbers</dt><dd>People paid {{ three.AA.all.fare }}, {{ up three.AA.all.gap }} above normal. That's down from {{ up three.AA.all.gap_ago }} a year earlier, because normal rose {{ up three.AA.normal_change }} and American's fare barely moved. Late tickets were {{ up three.AA.late.gap }} above, 22 to 90 days ahead {{ up three.AA.middle.gap }}, and 91 or more {{ up three.AA.early.gap }}. The low was {{ up three.AA.month.202603.all }} in March.</dd>
+<dt>Rivals</dt><dd>Delta was {{ up three.AA.with.DL.gap }} above its own normal and JetBlue {{ up three.AA.with.B6.gap }}. Frontier left after January.</dd>
+<dt>Likely reasons</dt><dd>Premium cabins, probably. American's planes averaged {{ three.AA.seats_ago }} seats here last summer, and its <a href="https://www.aerolopa.com/aa-a321t">102-seat layout</a> has 10 in first and 20 in business. The gap was smaller in months with bigger planes. From JFK to San Francisco and Orange County, on planes about that size, it was {{ up three.AA.SFO.gap }} and {{ up three.AA.SNA.gap }} above. Without the {{ three.AA.costly_tickets }} of tickets at $1,000 or more, its average here was {{ three.AA.rest }}.</dd>
+<dt>What I can't see</dt><dd>The cabin. I also leave out {{ three.AA.marked }} of American's tickets that the file marks as doubtful. They averaged {{ three.AA.marked_fare }}, so its real average is probably higher.</dd>
+<dt>Check next</dt><dd>The same comparison one cabin at a time.</dd>
+<dt>What I'd do</dt><dd>Leave it alone. The planes were {{ three.AA.full }} full, and I'd only come back if economy alone looked high.</dd>
+</dl>
+[[ american_chart ]]
+[[ american_windows ]]
+[[ american_airlines ]]
+</section>
+
+<section class="case" id="breeze">
+<h2>Breeze, Orlando to Raleigh-Durham: look closer</h2>
+<dl>
+<dt>The numbers</dt><dd>People paid {{ three.MX.all.fare }}, {{ down three.MX.all.gap }} below normal, against {{ down three.MX.all.gap_ago }} a year earlier, when it was new here. It was {{ down three.MX.late.gap }} for late tickets, {{ down three.MX.middle.gap }} for 22 to 90 days ahead and {{ down three.MX.early.gap }} for 91 or more. It's stayed near {{ down three.MX.month.202606.all }} since June.</dd>
+<dt>Rivals</dt><dd>Frontier averaged {{ three.MX.with.F9.fare }}, about the same as a year earlier, on {{ up three.MX.with.F9.flights_change }} more flights. Delta averaged {{ three.MX.with.DL.fare }} and Southwest {{ three.MX.with.WN.fare }}, and both sold fewer tickets.</dd>
+<dt>Likely reasons</dt><dd>Frontier may be holding it down. Its own gap here went from {{ down three.MX.with.F9.gap_ago }} to {{ down three.MX.with.F9.gap }} below normal. Breeze may also still be filling new seats: it started in {{ three.MX.began }} and flew {{ three.MX.with.MX.flights }} flights this summer, up from {{ three.MX.with.MX.flights_ago }}. Its fare rose {{ up three.MX.fare_change }}, and the gap grew because normal rose {{ up three.MX.normal_change }}.</dd>
+<dt>What I can't see</dt><dd>Bag and seat fees. Breeze charges them everywhere, so they'd only explain this gap if people here pay more of them.</dd>
+<dt>Check next</dt><dd>Fees per passenger, and how early the flights fill. One that's full weeks ahead was probably too cheap.</dd>
+<dt>What I'd do</dt><dd>Look closer before testing anything. The planes were {{ three.MX.full }} full, and a gap this size isn't rare at Breeze.</dd>
+</dl>
+[[ breeze_chart ]]
+[[ breeze_windows ]]
+[[ breeze_airlines ]]
+</section>
+
+<h2>How to read these</h2>
+<p>These aren't a random sample. I picked them after seeing the review, where American's route is {{ three.AA.place }} and Delta's is {{ three.DL.place }} of {{ review.compared }} by dollars from normal. Breeze's is {{ three.MX.place }}. The fares and flights are what the government recorded. The reasons are my reading of them, and nothing here tests a cause.</p>
+<p>I found Delta's $59.40 fare while working on this route, so I went looking for it elsewhere. Delta has {{ three.DL.sale.without_frontier }} other routes from Atlanta of {{ three.DL.sale.miles }} miles or less that Frontier didn't fly, and nobody on them paid it. It also has {{ three.DL.sale.frontier_without_it }} that Frontier did fly where nobody paid it. So the fare fits a response to Frontier, but Delta didn't use it everywhere Frontier flew, and it could have had another reason to pick those routes.</p>
+<p>Normal also depends on how many airlines and seats a route has, so it can rise when a rival leaves. Nonstop tickets are estimated from the government's 40% sample, and a round trip counts once. People connecting to another flight aren't in them. For Delta's connecting tickets I split the price by miles, which is a rough guide to what each flight brought in.</p>
+<p class="source">Sources: Bureau of Transportation Statistics, Origin and Destination Survey (DB1C) for fares and tickets, and T-100 for flights and seats.</p>

@@ -4733,7 +4733,7 @@
  "review.AS.first.route": {
   "note": "Alaska, HNL and PPG",
   "source": "normal.review",
-  "text": "Honolulu to Pago Pago",
+  "text": "Honolulu to Pago Pago, American Samoa",
   "value": "HNL-PPG"
  },
  "review.AS.first.year_ago": {
@@ -7766,11 +7766,2687 @@
   "text": "128",
   "value": 128
  },
+ "sql.compared": {
+  "note": "numbers from the queries in sql/ compared with this registry, all the same",
+  "source": "cli.sql",
+  "text": "143",
+  "value": 143
+ },
+ "three.AA.SFO.gap": {
+  "note": "American's gap from JFK to SFO, July to September 2026",
+  "source": "cases.register",
+  "text": "+49%",
+  "value": 0.49078141412003173
+ },
+ "three.AA.SFO.seats": {
+  "note": "seats on its average flight there",
+  "source": "cases.register",
+  "text": "105",
+  "value": 104.86823529411765
+ },
+ "three.AA.SNA.gap": {
+  "note": "American's gap from JFK to SNA, July to September 2026",
+  "source": "cases.register",
+  "text": "+67%",
+  "value": 0.6743949415119166
+ },
+ "three.AA.SNA.seats": {
+  "note": "seats on its average flight there",
+  "source": "cases.register",
+  "text": "102",
+  "value": 102.0
+ },
+ "three.AA.ahead.fare": {
+  "note": "average each way, July to September 2026",
+  "source": "cases.register",
+  "text": "$437",
+  "value": 437.2774671418292
+ },
+ "three.AA.ahead.fare_ago": {
+  "note": "average each way, July to September 2025",
+  "source": "cases.register",
+  "text": "$458",
+  "value": 458.32481568775313
+ },
+ "three.AA.ahead.gap": {
+  "note": "July to September 2026",
+  "source": "cases.register",
+  "text": "+37%",
+  "value": 0.3746794605637691
+ },
+ "three.AA.ahead.gap_ago": {
+  "note": "July to September 2025",
+  "source": "cases.register",
+  "text": "+74%",
+  "value": 0.7397918985146454
+ },
+ "three.AA.ahead.normal": {
+  "note": "average normal fare, July to September 2026",
+  "source": "cases.register",
+  "text": "$318",
+  "value": 318.0941300763289
+ },
+ "three.AA.ahead.normal_ago": {
+  "note": "average normal fare, July to September 2025",
+  "source": "cases.register",
+  "text": "$263",
+  "value": 263.4365731206415
+ },
+ "three.AA.all.fare": {
+  "note": "average each way, July to September 2026",
+  "source": "cases.register",
+  "text": "$562",
+  "value": 562.1955461256802
+ },
+ "three.AA.all.fare_ago": {
+  "note": "average each way, July to September 2025",
+  "source": "cases.register",
+  "text": "$559",
+  "value": 558.6306112846111
+ },
+ "three.AA.all.gap": {
+  "note": "July to September 2026",
+  "source": "cases.register",
+  "text": "+45%",
+  "value": 0.4529733401947651
+ },
+ "three.AA.all.gap_ago": {
+  "note": "July to September 2025",
+  "source": "cases.register",
+  "text": "+75%",
+  "value": 0.7492763784640415
+ },
+ "three.AA.all.normal": {
+  "note": "average normal fare, July to September 2026",
+  "source": "cases.register",
+  "text": "$387",
+  "value": 386.92764042753885
+ },
+ "three.AA.all.normal_ago": {
+  "note": "average normal fare, July to September 2025",
+  "source": "cases.register",
+  "text": "$319",
+  "value": 319.3495425663489
+ },
+ "three.AA.costly_money": {
+  "note": "share of what people paid that came from them",
+  "source": "cases.costly",
+  "text": "43%",
+  "value": 0.43461478
+ },
+ "three.AA.costly_tickets": {
+  "note": "share of its tickets that cost $1,000 or more each way",
+  "source": "cases.costly",
+  "text": "16%",
+  "value": 0.15511829332093238
+ },
+ "three.AA.counted": {
+  "note": "of the people on its planes, the share on the tickets counted here, with a round trip counted both ways. Estimated from the sample",
+  "source": "cases.register",
+  "text": "65%",
+  "value": 0.6489951267525771
+ },
+ "three.AA.early.fare": {
+  "note": "average each way, July to September 2026",
+  "source": "cases.register",
+  "text": "$363",
+  "value": 362.8110398050363
+ },
+ "three.AA.early.fare_ago": {
+  "note": "average each way, July to September 2025",
+  "source": "cases.register",
+  "text": "$381",
+  "value": 380.9316354604513
+ },
+ "three.AA.early.gap": {
+  "note": "July to September 2026",
+  "source": "cases.register",
+  "text": "+17%",
+  "value": 0.17362045126898984
+ },
+ "three.AA.early.gap_ago": {
+  "note": "July to September 2025",
+  "source": "cases.register",
+  "text": "+47%",
+  "value": 0.4658209943130145
+ },
+ "three.AA.early.normal": {
+  "note": "average normal fare, July to September 2026",
+  "source": "cases.register",
+  "text": "$309",
+  "value": 309.1383073741966
+ },
+ "three.AA.early.normal_ago": {
+  "note": "average normal fare, July to September 2025",
+  "source": "cases.register",
+  "text": "$260",
+  "value": 259.87595820933257
+ },
+ "three.AA.fare_change": {
+  "note": "July to September 2026 over the same months of 2025",
+  "source": "cases.register",
+  "text": "+1%",
+  "value": 0.006381560138409181
+ },
+ "three.AA.flights_change": {
+  "note": "July to September 2026 over the same months of 2025",
+  "source": "cases.register",
+  "text": "+9%",
+  "value": 0.0942698706099816
+ },
+ "three.AA.full": {
+  "note": "share of its seats filled, July to September 2026",
+  "source": "cases.register",
+  "text": "89%",
+  "value": 0.8937693035886746
+ },
+ "three.AA.late.fare": {
+  "note": "average each way, July to September 2026",
+  "source": "cases.register",
+  "text": "$662",
+  "value": 662.1470023021063
+ },
+ "three.AA.late.fare_ago": {
+  "note": "average each way, July to September 2025",
+  "source": "cases.register",
+  "text": "$638",
+  "value": 637.9820114856757
+ },
+ "three.AA.late.gap": {
+  "note": "July to September 2026",
+  "source": "cases.register",
+  "text": "+50%",
+  "value": 0.49805721989966467
+ },
+ "three.AA.late.gap_ago": {
+  "note": "July to September 2025",
+  "source": "cases.register",
+  "text": "+75%",
+  "value": 0.7547128332119133
+ },
+ "three.AA.late.normal": {
+  "note": "average normal fare, July to September 2026",
+  "source": "cases.register",
+  "text": "$442",
+  "value": 442.0038123419978
+ },
+ "three.AA.late.normal_ago": {
+  "note": "average normal fare, July to September 2025",
+  "source": "cases.register",
+  "text": "$364",
+  "value": 363.58200579058956
+ },
+ "three.AA.marked": {
+  "note": "share of its tickets here left out because the DollarCred field marks them",
+  "source": "cases.costly",
+  "text": "4%",
+  "value": 0.03990400714365443
+ },
+ "three.AA.marked_fare": {
+  "note": "their average each way",
+  "source": "cases.costly",
+  "text": "$3,079",
+  "value": 3079.3195454545507
+ },
+ "three.AA.middle.fare": {
+  "note": "average each way, July to September 2026",
+  "source": "cases.register",
+  "text": "$461",
+  "value": 460.98475301724096
+ },
+ "three.AA.middle.fare_ago": {
+  "note": "average each way, July to September 2025",
+  "source": "cases.register",
+  "text": "$484",
+  "value": 483.6737459324151
+ },
+ "three.AA.middle.gap": {
+  "note": "July to September 2026",
+  "source": "cases.register",
+  "text": "+44%",
+  "value": 0.4363342229472078
+ },
+ "three.AA.middle.gap_ago": {
+  "note": "July to September 2025",
+  "source": "cases.register",
+  "text": "+83%",
+  "value": 0.8279237835674444
+ },
+ "three.AA.middle.normal": {
+  "note": "average normal fare, July to September 2026",
+  "source": "cases.register",
+  "text": "$321",
+  "value": 320.9453243210681
+ },
+ "three.AA.middle.normal_ago": {
+  "note": "average normal fare, July to September 2025",
+  "source": "cases.register",
+  "text": "$265",
+  "value": 264.60279705341947
+ },
+ "three.AA.month.202507.all": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+67%",
+  "value": 0.6748470930385113
+ },
+ "three.AA.month.202507.early": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+35%",
+  "value": 0.34652730872039905
+ },
+ "three.AA.month.202507.late": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+72%",
+  "value": 0.7195722072750568
+ },
+ "three.AA.month.202507.middle": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+72%",
+  "value": 0.7186824910958038
+ },
+ "three.AA.month.202508.all": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+74%",
+  "value": 0.7378073953240505
+ },
+ "three.AA.month.202508.early": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+45%",
+  "value": 0.44572921663230125
+ },
+ "three.AA.month.202508.late": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+79%",
+  "value": 0.7908274100906711
+ },
+ "three.AA.month.202508.middle": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+71%",
+  "value": 0.7094466585819155
+ },
+ "three.AA.month.202509.all": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+84%",
+  "value": 0.8415696698277055
+ },
+ "three.AA.month.202509.early": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+76%",
+  "value": 0.7597099352907202
+ },
+ "three.AA.month.202509.late": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+75%",
+  "value": 0.7531505243044656
+ },
+ "three.AA.month.202509.middle": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+108%",
+  "value": 1.0791581301846933
+ },
+ "three.AA.month.202510.all": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+65%",
+  "value": 0.6532980913749669
+ },
+ "three.AA.month.202510.early": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+64%",
+  "value": 0.6446253424789801
+ },
+ "three.AA.month.202510.late": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+68%",
+  "value": 0.6789729076449007
+ },
+ "three.AA.month.202510.middle": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+61%",
+  "value": 0.608916543956022
+ },
+ "three.AA.month.202511.all": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+59%",
+  "value": 0.5859080615799792
+ },
+ "three.AA.month.202511.early": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+29%",
+  "value": 0.2895737568513861
+ },
+ "three.AA.month.202511.late": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+69%",
+  "value": 0.6882186840073445
+ },
+ "three.AA.month.202511.middle": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+50%",
+  "value": 0.5046777849785509
+ },
+ "three.AA.month.202512.all": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+56%",
+  "value": 0.5571487933019645
+ },
+ "three.AA.month.202512.early": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+31%",
+  "value": 0.3114567745585588
+ },
+ "three.AA.month.202512.late": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+67%",
+  "value": 0.6722846425258082
+ },
+ "three.AA.month.202512.middle": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+49%",
+  "value": 0.48996351643747094
+ },
+ "three.AA.month.202601.all": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+48%",
+  "value": 0.48256008005353523
+ },
+ "three.AA.month.202601.early": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+19%",
+  "value": 0.1907169756439695
+ },
+ "three.AA.month.202601.late": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+60%",
+  "value": 0.604918252680104
+ },
+ "three.AA.month.202601.middle": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+30%",
+  "value": 0.2951424483231817
+ },
+ "three.AA.month.202602.all": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+31%",
+  "value": 0.3110642997865294
+ },
+ "three.AA.month.202602.early": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+7%",
+  "value": 0.0743636931789502
+ },
+ "three.AA.month.202602.late": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+38%",
+  "value": 0.3830521242792575
+ },
+ "three.AA.month.202602.middle": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+19%",
+  "value": 0.19010179529160642
+ },
+ "three.AA.month.202603.all": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+28%",
+  "value": 0.27953822780775384
+ },
+ "three.AA.month.202603.early": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+2%",
+  "value": 0.019695180455536532
+ },
+ "three.AA.month.202603.late": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+37%",
+  "value": 0.36965735192684557
+ },
+ "three.AA.month.202603.middle": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+16%",
+  "value": 0.15547546822606906
+ },
+ "three.AA.month.202604.all": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+35%",
+  "value": 0.34951561650984053
+ },
+ "three.AA.month.202604.early": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+14%",
+  "value": 0.13850079386391934
+ },
+ "three.AA.month.202604.late": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+42%",
+  "value": 0.41814996179476216
+ },
+ "three.AA.month.202604.middle": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+27%",
+  "value": 0.2726126549231771
+ },
+ "three.AA.month.202605.all": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+33%",
+  "value": 0.3336898615348509
+ },
+ "three.AA.month.202605.early": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+26%",
+  "value": 0.256656062857076
+ },
+ "three.AA.month.202605.late": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+28%",
+  "value": 0.2836707861881742
+ },
+ "three.AA.month.202605.middle": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+44%",
+  "value": 0.4366565608205437
+ },
+ "three.AA.month.202606.all": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+33%",
+  "value": 0.32815220648801935
+ },
+ "three.AA.month.202606.early": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+32%",
+  "value": 0.32229960485478926
+ },
+ "three.AA.month.202606.late": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+42%",
+  "value": 0.4179215815960271
+ },
+ "three.AA.month.202606.middle": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+22%",
+  "value": 0.22350511479696933
+ },
+ "three.AA.month.202607.all": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+44%",
+  "value": 0.44182014197080255
+ },
+ "three.AA.month.202607.early": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+16%",
+  "value": 0.1633789394232299
+ },
+ "three.AA.month.202607.late": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+53%",
+  "value": 0.5327698733807134
+ },
+ "three.AA.month.202607.middle": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+34%",
+  "value": 0.3377273248295307
+ },
+ "three.AA.month.202608.all": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+45%",
+  "value": 0.44755486327603755
+ },
+ "three.AA.month.202608.early": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+8%",
+  "value": 0.07694471813010595
+ },
+ "three.AA.month.202608.late": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+50%",
+  "value": 0.5019794346764377
+ },
+ "three.AA.month.202608.middle": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+45%",
+  "value": 0.4528962629202844
+ },
+ "three.AA.month.202609.all": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+47%",
+  "value": 0.469709491209664
+ },
+ "three.AA.month.202609.early": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+33%",
+  "value": 0.3348892120657465
+ },
+ "three.AA.month.202609.late": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+46%",
+  "value": 0.4608855223160093
+ },
+ "three.AA.month.202609.middle": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+52%",
+  "value": 0.5203977662863919
+ },
+ "three.AA.normal_change": {
+  "note": "July to September 2026 over the same months of 2025",
+  "source": "cases.register",
+  "text": "+21%",
+  "value": 0.21161169456552376
+ },
+ "three.AA.passengers_change": {
+  "note": "July to September 2026 over the same months of 2025",
+  "source": "cases.register",
+  "text": "+43%",
+  "value": 0.4326879033937123
+ },
+ "three.AA.people_change": {
+  "note": "July to September 2026 over the same months of 2025",
+  "source": "cases.register",
+  "text": "+26%",
+  "value": 0.2593997372587329
+ },
+ "three.AA.place": {
+  "note": "its place on the review by dollars from normal",
+  "source": "normal.review",
+  "text": "2nd",
+  "value": 2
+ },
+ "three.AA.rest": {
+  "note": "its average without the tickets of $1,000 or more",
+  "source": "cases.costly",
+  "text": "$376",
+  "value": 376.2148594722864
+ },
+ "three.AA.seats": {
+  "note": "seats on its average flight, July to September 2026",
+  "source": "cases.register",
+  "text": "118",
+  "value": 117.76914414414415
+ },
+ "three.AA.seats_ago": {
+  "note": "the same in 2025",
+  "source": "cases.register",
+  "text": "102",
+  "value": 102.21072088724584
+ },
+ "three.AA.seats_and_gap": {
+  "note": "correlation over the 15 months between seats on its average flight and its gap from normal",
+  "source": "cases.register",
+  "text": "-0.77",
+  "value": -0.7674096847618099
+ },
+ "three.AA.with.AA.fare": {
+  "note": "average each way, July to September 2026",
+  "source": "cases.register",
+  "text": "$562",
+  "value": 562.1955461256802
+ },
+ "three.AA.with.AA.fare_ago": {
+  "note": "average each way, July to September 2025",
+  "source": "cases.register",
+  "text": "$559",
+  "value": 558.6306112846111
+ },
+ "three.AA.with.AA.flights": {
+  "note": "both directions, July to September 2026",
+  "source": "cases.register",
+  "text": "1,776",
+  "value": 1776
+ },
+ "three.AA.with.AA.flights_ago": {
+  "note": "both directions, July to September 2025",
+  "source": "cases.register",
+  "text": "1,623",
+  "value": 1623
+ },
+ "three.AA.with.AA.gap": {
+  "note": "July to September 2026",
+  "source": "cases.register",
+  "text": "+45%",
+  "value": 0.4529733401947651
+ },
+ "three.AA.with.AA.gap_ago": {
+  "note": "July to September 2025",
+  "source": "cases.register",
+  "text": "+75%",
+  "value": 0.7492763784640415
+ },
+ "three.AA.with.AA.normal": {
+  "note": "average normal fare, July to September 2026",
+  "source": "cases.register",
+  "text": "$387",
+  "value": 386.92764042753885
+ },
+ "three.AA.with.AA.normal_ago": {
+  "note": "average normal fare, July to September 2025",
+  "source": "cases.register",
+  "text": "$319",
+  "value": 319.3495425663489
+ },
+ "three.AA.with.AA.passengers": {
+  "note": "estimated, July to September 2026. A round trip counts once",
+  "source": "cases.register",
+  "text": "86,000",
+  "value": 86015.0
+ },
+ "three.AA.with.AA.passengers_ago": {
+  "note": "estimated, July to September 2025. A round trip counts once",
+  "source": "cases.register",
+  "text": "60,000",
+  "value": 60037.5
+ },
+ "three.AA.with.B6.fare": {
+  "note": "average each way, July to September 2026",
+  "source": "cases.register",
+  "text": "$388",
+  "value": 387.59060467017457
+ },
+ "three.AA.with.B6.fare_ago": {
+  "note": "average each way, July to September 2025",
+  "source": "cases.register",
+  "text": "$340",
+  "value": 339.9129984240403
+ },
+ "three.AA.with.B6.fare_change": {
+  "note": "July to September 2026 over the same months of 2025",
+  "source": "cases.register",
+  "text": "+14%",
+  "value": 0.1402641454348168
+ },
+ "three.AA.with.B6.flights": {
+  "note": "both directions, July to September 2026",
+  "source": "cases.register",
+  "text": "1,710",
+  "value": 1710
+ },
+ "three.AA.with.B6.flights_ago": {
+  "note": "both directions, July to September 2025",
+  "source": "cases.register",
+  "text": "1,808",
+  "value": 1808
+ },
+ "three.AA.with.B6.gap": {
+  "note": "July to September 2026",
+  "source": "cases.register",
+  "text": "+12%",
+  "value": 0.1249423560398557
+ },
+ "three.AA.with.B6.gap_ago": {
+  "note": "July to September 2025",
+  "source": "cases.register",
+  "text": "+15%",
+  "value": 0.15403102934811708
+ },
+ "three.AA.with.B6.normal": {
+  "note": "average normal fare, July to September 2026",
+  "source": "cases.register",
+  "text": "$345",
+  "value": 344.5426359752451
+ },
+ "three.AA.with.B6.normal_ago": {
+  "note": "average normal fare, July to September 2025",
+  "source": "cases.register",
+  "text": "$295",
+  "value": 294.5440718487861
+ },
+ "three.AA.with.B6.passengers": {
+  "note": "estimated, July to September 2026. A round trip counts once",
+  "source": "cases.register",
+  "text": "134,600",
+  "value": 134577.5
+ },
+ "three.AA.with.B6.passengers_ago": {
+  "note": "estimated, July to September 2025. A round trip counts once",
+  "source": "cases.register",
+  "text": "112,600",
+  "value": 112630.0
+ },
+ "three.AA.with.B6.passengers_change": {
+  "note": "July to September 2026 over the same months of 2025",
+  "source": "cases.register",
+  "text": "+19%",
+  "value": 0.19486371304270622
+ },
+ "three.AA.with.DL.fare": {
+  "note": "average each way, July to September 2026",
+  "source": "cases.register",
+  "text": "$549",
+  "value": 548.5218684219504
+ },
+ "three.AA.with.DL.fare_ago": {
+  "note": "average each way, July to September 2025",
+  "source": "cases.register",
+  "text": "$496",
+  "value": 496.07951998258375
+ },
+ "three.AA.with.DL.fare_change": {
+  "note": "July to September 2026 over the same months of 2025",
+  "source": "cases.register",
+  "text": "+11%",
+  "value": 0.10571359293608373
+ },
+ "three.AA.with.DL.flights": {
+  "note": "both directions, July to September 2026",
+  "source": "cases.register",
+  "text": "1,659",
+  "value": 1659
+ },
+ "three.AA.with.DL.flights_ago": {
+  "note": "both directions, July to September 2025",
+  "source": "cases.register",
+  "text": "1,690",
+  "value": 1690
+ },
+ "three.AA.with.DL.gap": {
+  "note": "July to September 2026",
+  "source": "cases.register",
+  "text": "+26%",
+  "value": 0.2639877365146286
+ },
+ "three.AA.with.DL.gap_ago": {
+  "note": "July to September 2025",
+  "source": "cases.register",
+  "text": "+36%",
+  "value": 0.364277631650491
+ },
+ "three.AA.with.DL.normal": {
+  "note": "average normal fare, July to September 2026",
+  "source": "cases.register",
+  "text": "$434",
+  "value": 433.96138473183845
+ },
+ "three.AA.with.DL.normal_ago": {
+  "note": "average normal fare, July to September 2025",
+  "source": "cases.register",
+  "text": "$364",
+  "value": 363.62065057273657
+ },
+ "three.AA.with.DL.passengers": {
+  "note": "estimated, July to September 2026. A round trip counts once",
+  "source": "cases.register",
+  "text": "147,300",
+  "value": 147270.0
+ },
+ "three.AA.with.DL.passengers_ago": {
+  "note": "estimated, July to September 2025. A round trip counts once",
+  "source": "cases.register",
+  "text": "155,100",
+  "value": 155072.5
+ },
+ "three.AA.with.DL.passengers_change": {
+  "note": "July to September 2026 over the same months of 2025",
+  "source": "cases.register",
+  "text": "-5%",
+  "value": -0.05031517516000583
+ },
+ "three.AA.with.F9.fare_ago": {
+  "note": "average each way, July to September 2025",
+  "source": "cases.register",
+  "text": "$197",
+  "value": 197.18404175728585
+ },
+ "three.AA.with.F9.flights_ago": {
+  "note": "both directions, July to September 2025",
+  "source": "cases.register",
+  "text": "184",
+  "value": 184
+ },
+ "three.AA.with.F9.gap_ago": {
+  "note": "July to September 2025",
+  "source": "cases.register",
+  "text": "+22%",
+  "value": 0.2188670493195708
+ },
+ "three.AA.with.F9.normal_ago": {
+  "note": "average normal fare, July to September 2025",
+  "source": "cases.register",
+  "text": "$162",
+  "value": 161.77649717199535
+ },
+ "three.AA.with.F9.passengers_ago": {
+  "note": "estimated, July to September 2025. A round trip counts once",
+  "source": "cases.register",
+  "text": "28,700",
+  "value": 28737.5
+ },
+ "three.DL.ahead.fare": {
+  "note": "average each way, July to September 2026",
+  "source": "cases.register",
+  "text": "$137",
+  "value": 137.14292972459558
+ },
+ "three.DL.ahead.fare_ago": {
+  "note": "average each way, July to September 2025",
+  "source": "cases.register",
+  "text": "$158",
+  "value": 158.37056139142442
+ },
+ "three.DL.ahead.gap": {
+  "note": "July to September 2026",
+  "source": "cases.register",
+  "text": "-49%",
+  "value": -0.48565485454206303
+ },
+ "three.DL.ahead.gap_ago": {
+  "note": "July to September 2025",
+  "source": "cases.register",
+  "text": "-27%",
+  "value": -0.27467374800624234
+ },
+ "three.DL.ahead.normal": {
+  "note": "average normal fare, July to September 2026",
+  "source": "cases.register",
+  "text": "$267",
+  "value": 266.6359951788659
+ },
+ "three.DL.ahead.normal_ago": {
+  "note": "average normal fare, July to September 2025",
+  "source": "cases.register",
+  "text": "$218",
+  "value": 218.34389828866608
+ },
+ "three.DL.all.fare": {
+  "note": "average each way, July to September 2026",
+  "source": "cases.register",
+  "text": "$235",
+  "value": 235.09114931692505
+ },
+ "three.DL.all.fare_ago": {
+  "note": "average each way, July to September 2025",
+  "source": "cases.register",
+  "text": "$249",
+  "value": 248.65746762653077
+ },
+ "three.DL.all.gap": {
+  "note": "July to September 2026",
+  "source": "cases.register",
+  "text": "-31%",
+  "value": -0.3063311020258178
+ },
+ "three.DL.all.gap_ago": {
+  "note": "July to September 2025",
+  "source": "cases.register",
+  "text": "-14%",
+  "value": -0.14039072222498283
+ },
+ "three.DL.all.normal": {
+  "note": "average normal fare, July to September 2026",
+  "source": "cases.register",
+  "text": "$339",
+  "value": 338.90974498567607
+ },
+ "three.DL.all.normal_ago": {
+  "note": "average normal fare, July to September 2025",
+  "source": "cases.register",
+  "text": "$289",
+  "value": 289.2680128699252
+ },
+ "three.DL.connecting": {
+  "note": "average for this flight on Delta's connecting tickets bought 22 days or more ahead, July to September 2026, splitting each ticket by miles",
+  "source": "cases.connecting",
+  "text": "$178",
+  "value": 177.96717612652796
+ },
+ "three.DL.counted": {
+  "note": "of the people on its planes, the share on the tickets counted here, with a round trip counted both ways. Estimated from the sample",
+  "source": "cases.register",
+  "text": "39%",
+  "value": 0.3898636167898101
+ },
+ "three.DL.early.fare": {
+  "note": "average each way, July to September 2026",
+  "source": "cases.register",
+  "text": "$131",
+  "value": 130.99659716599206
+ },
+ "three.DL.early.fare_ago": {
+  "note": "average each way, July to September 2025",
+  "source": "cases.register",
+  "text": "$159",
+  "value": 158.58863859649128
+ },
+ "three.DL.early.gap": {
+  "note": "July to September 2026",
+  "source": "cases.register",
+  "text": "-49%",
+  "value": -0.485223332537417
+ },
+ "three.DL.early.gap_ago": {
+  "note": "July to September 2025",
+  "source": "cases.register",
+  "text": "-25%",
+  "value": -0.252699203780435
+ },
+ "three.DL.early.normal": {
+  "note": "average normal fare, July to September 2026",
+  "source": "cases.register",
+  "text": "$254",
+  "value": 254.47267804831824
+ },
+ "three.DL.early.normal_ago": {
+  "note": "average normal fare, July to September 2025",
+  "source": "cases.register",
+  "text": "$212",
+  "value": 212.21526779946885
+ },
+ "three.DL.fare_change": {
+  "note": "July to September 2026 over the same months of 2025",
+  "source": "cases.register",
+  "text": "-5%",
+  "value": -0.05455825814964688
+ },
+ "three.DL.flights_change": {
+  "note": "July to September 2026 over the same months of 2025",
+  "source": "cases.register",
+  "text": "+12%",
+  "value": 0.12154989384288739
+ },
+ "three.DL.flown.F9.202602": {
+  "note": "flights that month, both directions, February 2026",
+  "source": "cases.register",
+  "text": "54",
+  "value": 54
+ },
+ "three.DL.flown.F9.202603": {
+  "note": "flights that month, both directions, March 2026",
+  "source": "cases.register",
+  "text": "109",
+  "value": 109
+ },
+ "three.DL.flown.NK.202504": {
+  "note": "flights that month, both directions, April 2025",
+  "source": "cases.register",
+  "text": "174",
+  "value": 174
+ },
+ "three.DL.flown.NK.202604": {
+  "note": "flights that month, both directions, April 2026",
+  "source": "cases.register",
+  "text": "87",
+  "value": 87
+ },
+ "three.DL.full": {
+  "note": "share of its seats filled, July to September 2026",
+  "source": "cases.register",
+  "text": "87%",
+  "value": 0.8743089269790945
+ },
+ "three.DL.june.flights_change": {
+  "note": "June 2026 over June 2025",
+  "source": "cases.register",
+  "text": "+2%",
+  "value": 0.024077046548956593
+ },
+ "three.DL.june.full": {
+  "note": "share of its seats filled in June 2026",
+  "source": "cases.register",
+  "text": "91%",
+  "value": 0.9141864674896851
+ },
+ "three.DL.late.fare": {
+  "note": "average each way, July to September 2026",
+  "source": "cases.register",
+  "text": "$377",
+  "value": 377.294805352796
+ },
+ "three.DL.late.fare_ago": {
+  "note": "average each way, July to September 2025",
+  "source": "cases.register",
+  "text": "$343",
+  "value": 342.5584373600783
+ },
+ "three.DL.late.gap": {
+  "note": "July to September 2026",
+  "source": "cases.register",
+  "text": "-15%",
+  "value": -0.1499278520698759
+ },
+ "three.DL.late.gap_ago": {
+  "note": "July to September 2025",
+  "source": "cases.register",
+  "text": "-6%",
+  "value": -0.056393751632994205
+ },
+ "three.DL.late.normal": {
+  "note": "average normal fare, July to September 2026",
+  "source": "cases.register",
+  "text": "$444",
+  "value": 443.83856861030773
+ },
+ "three.DL.late.normal_ago": {
+  "note": "average normal fare, July to September 2025",
+  "source": "cases.register",
+  "text": "$363",
+  "value": 363.031124426005
+ },
+ "three.DL.middle.fare": {
+  "note": "average each way, July to September 2026",
+  "source": "cases.register",
+  "text": "$138",
+  "value": 138.12675717711005
+ },
+ "three.DL.middle.fare_ago": {
+  "note": "average each way, July to September 2025",
+  "source": "cases.register",
+  "text": "$158",
+  "value": 158.3400618313871
+ },
+ "three.DL.middle.gap": {
+  "note": "July to September 2026",
+  "source": "cases.register",
+  "text": "-49%",
+  "value": -0.4857202983492288
+ },
+ "three.DL.middle.gap_ago": {
+  "note": "July to September 2025",
+  "source": "cases.register",
+  "text": "-28%",
+  "value": -0.27764909222649126
+ },
+ "three.DL.middle.normal": {
+  "note": "average normal fare, July to September 2026",
+  "source": "cases.register",
+  "text": "$269",
+  "value": 268.58294568838915
+ },
+ "three.DL.middle.normal_ago": {
+  "note": "average normal fare, July to September 2025",
+  "source": "cases.register",
+  "text": "$219",
+  "value": 219.2010283747497
+ },
+ "three.DL.month.202507.all": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-20%",
+  "value": -0.19927807082042093
+ },
+ "three.DL.month.202507.early": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-29%",
+  "value": -0.28791433856484094
+ },
+ "three.DL.month.202507.late": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-14%",
+  "value": -0.13992059449635397
+ },
+ "three.DL.month.202507.middle": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-28%",
+  "value": -0.28332107704845644
+ },
+ "three.DL.month.202508.all": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-12%",
+  "value": -0.11971738789267272
+ },
+ "three.DL.month.202508.early": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-25%",
+  "value": -0.24993592496677564
+ },
+ "three.DL.month.202508.late": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-3%",
+  "value": -0.034613425466199055
+ },
+ "three.DL.month.202508.middle": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-27%",
+  "value": -0.26897470555189373
+ },
+ "three.DL.month.202509.all": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-8%",
+  "value": -0.0840324564068945
+ },
+ "three.DL.month.202509.early": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-17%",
+  "value": -0.16928878496899646
+ },
+ "three.DL.month.202509.late": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+2%",
+  "value": 0.023911548299404117
+ },
+ "three.DL.month.202509.middle": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-28%",
+  "value": -0.2788098591253326
+ },
+ "three.DL.month.202510.all": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-10%",
+  "value": -0.09875619410202541
+ },
+ "three.DL.month.202510.early": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-23%",
+  "value": -0.23089098064172842
+ },
+ "three.DL.month.202510.late": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+1%",
+  "value": 0.010735627681571103
+ },
+ "three.DL.month.202510.middle": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-26%",
+  "value": -0.2578495621288879
+ },
+ "three.DL.month.202511.all": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-7%",
+  "value": -0.07222958960756032
+ },
+ "three.DL.month.202511.early": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-22%",
+  "value": -0.2195543021167311
+ },
+ "three.DL.month.202511.late": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+1%",
+  "value": 0.005717771985006781
+ },
+ "three.DL.month.202511.middle": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-19%",
+  "value": -0.19465713512331428
+ },
+ "three.DL.month.202512.all": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-12%",
+  "value": -0.11505682844890397
+ },
+ "three.DL.month.202512.early": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-21%",
+  "value": -0.21138894275016373
+ },
+ "three.DL.month.202512.late": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-6%",
+  "value": -0.061442811488720106
+ },
+ "three.DL.month.202512.middle": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-21%",
+  "value": -0.20756854270696024
+ },
+ "three.DL.month.202601.all": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-7%",
+  "value": -0.07156735354409771
+ },
+ "three.DL.month.202601.early": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-5%",
+  "value": -0.04831395591506393
+ },
+ "three.DL.month.202601.late": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-2%",
+  "value": -0.019506458408779515
+ },
+ "three.DL.month.202601.middle": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-23%",
+  "value": -0.23469671482207533
+ },
+ "three.DL.month.202602.all": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-12%",
+  "value": -0.11803256525954253
+ },
+ "three.DL.month.202602.early": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-25%",
+  "value": -0.2455642556638411
+ },
+ "three.DL.month.202602.late": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-3%",
+  "value": -0.02556675347157844
+ },
+ "three.DL.month.202602.middle": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-29%",
+  "value": -0.291641699822472
+ },
+ "three.DL.month.202603.all": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-11%",
+  "value": -0.11113301434263378
+ },
+ "three.DL.month.202603.early": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+6%",
+  "value": 0.056568026751340206
+ },
+ "three.DL.month.202603.late": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-6%",
+  "value": -0.05750177634797771
+ },
+ "three.DL.month.202603.middle": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-24%",
+  "value": -0.23677139794424984
+ },
+ "three.DL.month.202604.all": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-22%",
+  "value": -0.21780582229947176
+ },
+ "three.DL.month.202604.early": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-3%",
+  "value": -0.02823438096294928
+ },
+ "three.DL.month.202604.late": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-14%",
+  "value": -0.14104931937839094
+ },
+ "three.DL.month.202604.middle": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-33%",
+  "value": -0.3318779795829606
+ },
+ "three.DL.month.202605.all": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-37%",
+  "value": -0.3734920152031447
+ },
+ "three.DL.month.202605.early": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-17%",
+  "value": -0.1705776928027254
+ },
+ "three.DL.month.202605.late": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-30%",
+  "value": -0.2962636747655797
+ },
+ "three.DL.month.202605.middle": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-50%",
+  "value": -0.501698440232992
+ },
+ "three.DL.month.202606.all": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-44%",
+  "value": -0.4400511610200186
+ },
+ "three.DL.month.202606.early": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-27%",
+  "value": -0.27060856132011746
+ },
+ "three.DL.month.202606.late": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-35%",
+  "value": -0.34616959427429117
+ },
+ "three.DL.month.202606.middle": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-58%",
+  "value": -0.5753489638496083
+ },
+ "three.DL.month.202607.all": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-41%",
+  "value": -0.4104375274619594
+ },
+ "three.DL.month.202607.early": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-47%",
+  "value": -0.4726592558918834
+ },
+ "three.DL.month.202607.late": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-28%",
+  "value": -0.28075325574423804
+ },
+ "three.DL.month.202607.middle": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-55%",
+  "value": -0.5521930607931808
+ },
+ "three.DL.month.202608.all": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-26%",
+  "value": -0.2625683398653842
+ },
+ "three.DL.month.202608.early": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-54%",
+  "value": -0.5358742766979405
+ },
+ "three.DL.month.202608.late": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-6%",
+  "value": -0.061656127160260366
+ },
+ "three.DL.month.202608.middle": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-51%",
+  "value": -0.5079660228735114
+ },
+ "three.DL.month.202609.all": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-20%",
+  "value": -0.1990638966098366
+ },
+ "three.DL.month.202609.early": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-45%",
+  "value": -0.44652590121392044
+ },
+ "three.DL.month.202609.late": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-7%",
+  "value": -0.06842913677740659
+ },
+ "three.DL.month.202609.middle": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-36%",
+  "value": -0.35530023760312324
+ },
+ "three.DL.normal_change": {
+  "note": "July to September 2026 over the same months of 2025",
+  "source": "cases.register",
+  "text": "+17%",
+  "value": 0.17161155021337682
+ },
+ "three.DL.passengers_change": {
+  "note": "July to September 2026 over the same months of 2025",
+  "source": "cases.register",
+  "text": "+33%",
+  "value": 0.3270269083885695
+ },
+ "three.DL.people_change": {
+  "note": "July to September 2026 over the same months of 2025",
+  "source": "cases.register",
+  "text": "+14%",
+  "value": 0.13799351331833098
+ },
+ "three.DL.place": {
+  "note": "its place on the review by dollars from normal",
+  "source": "normal.review",
+  "text": "6th",
+  "value": 6
+ },
+ "three.DL.sale.first": {
+  "note": "the first month that fare shows up on this route",
+  "source": "cases.sale",
+  "text": "May",
+  "value": 202605
+ },
+ "three.DL.sale.from_atlanta": {
+  "note": "of those, the ones from Atlanta",
+  "source": "cases.sale",
+  "text": "15",
+  "value": 15
+ },
+ "three.DL.sale.frontier_without_it": {
+  "note": "Delta's other routes from Atlanta, no longer than those, that Frontier flew and where nobody paid $59.40",
+  "source": "cases.sale",
+  "text": "8",
+  "value": 8
+ },
+ "three.DL.sale.miles": {
+  "note": "the longest of those routes",
+  "source": "cases.sale",
+  "text": "692",
+  "value": 692
+ },
+ "three.DL.sale.routes": {
+  "note": "every Delta route where anyone paid it, June to August 2026",
+  "source": "cases.sale",
+  "text": "15",
+  "value": 15
+ },
+ "three.DL.sale.september": {
+  "note": "of its tickets bought 22 days or more ahead, the share that cost exactly $59.40, September 2026",
+  "source": "cases.sale",
+  "text": "11%",
+  "value": 0.10664851372815974
+ },
+ "three.DL.sale.share": {
+  "note": "of its tickets bought 22 days or more ahead, the share that cost exactly $59.40, June to August 2026",
+  "source": "cases.sale",
+  "text": "28%",
+  "value": 0.2783880929479067
+ },
+ "three.DL.sale.with_frontier": {
+  "note": "of those, the ones Frontier sold tickets on in the same months",
+  "source": "cases.sale",
+  "text": "15",
+  "value": 15
+ },
+ "three.DL.sale.without_frontier": {
+  "note": "Delta's other routes from Atlanta, no longer than those, that Frontier didn't fly",
+  "source": "cases.sale",
+  "text": "62",
+  "value": 62
+ },
+ "three.DL.sale.without_frontier_tickets": {
+  "note": "tickets at $59.40 on them",
+  "source": "cases.sale",
+  "text": "0",
+  "value": 0
+ },
+ "three.DL.seats": {
+  "note": "seats on its average flight, July to September 2026",
+  "source": "cases.register",
+  "text": "191",
+  "value": 191.0648367250355
+ },
+ "three.DL.seats_ago": {
+  "note": "the same in 2025",
+  "source": "cases.register",
+  "text": "193",
+  "value": 192.85668789808918
+ },
+ "three.DL.with.DL.fare": {
+  "note": "average each way, July to September 2026",
+  "source": "cases.register",
+  "text": "$235",
+  "value": 235.09114931692505
+ },
+ "three.DL.with.DL.fare_ago": {
+  "note": "average each way, July to September 2025",
+  "source": "cases.register",
+  "text": "$249",
+  "value": 248.65746762653077
+ },
+ "three.DL.with.DL.flights": {
+  "note": "both directions, July to September 2026",
+  "source": "cases.register",
+  "text": "2,113",
+  "value": 2113
+ },
+ "three.DL.with.DL.flights_ago": {
+  "note": "both directions, July to September 2025",
+  "source": "cases.register",
+  "text": "1,884",
+  "value": 1884
+ },
+ "three.DL.with.DL.gap": {
+  "note": "July to September 2026",
+  "source": "cases.register",
+  "text": "-31%",
+  "value": -0.3063311020258178
+ },
+ "three.DL.with.DL.gap_ago": {
+  "note": "July to September 2025",
+  "source": "cases.register",
+  "text": "-14%",
+  "value": -0.14039072222498283
+ },
+ "three.DL.with.DL.normal": {
+  "note": "average normal fare, July to September 2026",
+  "source": "cases.register",
+  "text": "$339",
+  "value": 338.90974498567607
+ },
+ "three.DL.with.DL.normal_ago": {
+  "note": "average normal fare, July to September 2025",
+  "source": "cases.register",
+  "text": "$289",
+  "value": 289.2680128699252
+ },
+ "three.DL.with.DL.passengers": {
+  "note": "estimated, July to September 2026. A round trip counts once",
+  "source": "cases.register",
+  "text": "75,600",
+  "value": 75577.5
+ },
+ "three.DL.with.DL.passengers_ago": {
+  "note": "estimated, July to September 2025. A round trip counts once",
+  "source": "cases.register",
+  "text": "57,000",
+  "value": 56952.5
+ },
+ "three.DL.with.F9.fare": {
+  "note": "average each way, July to September 2026",
+  "source": "cases.register",
+  "text": "$135",
+  "value": 134.5427317379036
+ },
+ "three.DL.with.F9.fare_ago": {
+  "note": "average each way, July to September 2025",
+  "source": "cases.register",
+  "text": "$78",
+  "value": 77.57295081081075
+ },
+ "three.DL.with.F9.fare_change": {
+  "note": "July to September 2026 over the same months of 2025",
+  "source": "cases.register",
+  "text": "+73%",
+  "value": 0.7344026536522239
+ },
+ "three.DL.with.F9.flights": {
+  "note": "both directions, July to September 2026",
+  "source": "cases.register",
+  "text": "366",
+  "value": 366
+ },
+ "three.DL.with.F9.flights_ago": {
+  "note": "both directions, July to September 2025",
+  "source": "cases.register",
+  "text": "234",
+  "value": 234
+ },
+ "three.DL.with.F9.gap": {
+  "note": "July to September 2026",
+  "source": "cases.register",
+  "text": "+2%",
+  "value": 0.02413222065348375
+ },
+ "three.DL.with.F9.gap_ago": {
+  "note": "July to September 2025",
+  "source": "cases.register",
+  "text": "-23%",
+  "value": -0.2344131198208561
+ },
+ "three.DL.with.F9.late_change": {
+  "note": "Frontier's average late fare, July to September 2026 over the same months of 2025",
+  "source": "cases.register",
+  "text": "+108%",
+  "value": 1.0840189825636108
+ },
+ "three.DL.with.F9.middle_ahead": {
+  "note": "Frontier's middle ticket bought 22 days or more ahead, July to September 2026",
+  "source": "cases.sale",
+  "text": "$51",
+  "value": 50.79
+ },
+ "three.DL.with.F9.middle_ahead_ago": {
+  "note": "Frontier's middle ticket bought 22 days or more ahead, July to September 2025",
+  "source": "cases.sale",
+  "text": "$56",
+  "value": 56.15
+ },
+ "three.DL.with.F9.normal": {
+  "note": "average normal fare, July to September 2026",
+  "source": "cases.register",
+  "text": "$131",
+  "value": 131.37242342795724
+ },
+ "three.DL.with.F9.normal_ago": {
+  "note": "average normal fare, July to September 2025",
+  "source": "cases.register",
+  "text": "$101",
+  "value": 101.32481736450215
+ },
+ "three.DL.with.F9.passengers": {
+  "note": "estimated, July to September 2026. A round trip counts once",
+  "source": "cases.register",
+  "text": "23,900",
+  "value": 23922.5
+ },
+ "three.DL.with.F9.passengers_ago": {
+  "note": "estimated, July to September 2025. A round trip counts once",
+  "source": "cases.register",
+  "text": "23,100",
+  "value": 23125.0
+ },
+ "three.DL.with.F9.passengers_change": {
+  "note": "July to September 2026 over the same months of 2025",
+  "source": "cases.register",
+  "text": "+3%",
+  "value": 0.034486486486486445
+ },
+ "three.DL.with.NK.fare_ago": {
+  "note": "average each way, July to September 2025",
+  "source": "cases.register",
+  "text": "$65",
+  "value": 64.95236282495262
+ },
+ "three.DL.with.NK.flights_ago": {
+  "note": "both directions, July to September 2025",
+  "source": "cases.register",
+  "text": "500",
+  "value": 500
+ },
+ "three.DL.with.NK.gap_ago": {
+  "note": "July to September 2025",
+  "source": "cases.register",
+  "text": "-16%",
+  "value": -0.16357355757708592
+ },
+ "three.DL.with.NK.normal_ago": {
+  "note": "average normal fare, July to September 2025",
+  "source": "cases.register",
+  "text": "$78",
+  "value": 77.6546024020979
+ },
+ "three.DL.with.NK.passengers_ago": {
+  "note": "estimated, July to September 2025. A round trip counts once",
+  "source": "cases.register",
+  "text": "51,300",
+  "value": 51257.5
+ },
+ "three.MX.ahead.fare": {
+  "note": "average each way, July to September 2026",
+  "source": "cases.register",
+  "text": "$80",
+  "value": 79.58506482791141
+ },
+ "three.MX.ahead.fare_ago": {
+  "note": "average each way, July to September 2025",
+  "source": "cases.register",
+  "text": "$66",
+  "value": 65.81306187766715
+ },
+ "three.MX.ahead.gap": {
+  "note": "July to September 2026",
+  "source": "cases.register",
+  "text": "-18%",
+  "value": -0.1766976243521553
+ },
+ "three.MX.ahead.gap_ago": {
+  "note": "July to September 2025",
+  "source": "cases.register",
+  "text": "-7%",
+  "value": -0.07460815326924986
+ },
+ "three.MX.ahead.normal": {
+  "note": "average normal fare, July to September 2026",
+  "source": "cases.register",
+  "text": "$97",
+  "value": 96.66565672823072
+ },
+ "three.MX.ahead.normal_ago": {
+  "note": "average normal fare, July to September 2025",
+  "source": "cases.register",
+  "text": "$71",
+  "value": 71.11912873467963
+ },
+ "three.MX.all.fare": {
+  "note": "average each way, July to September 2026",
+  "source": "cases.register",
+  "text": "$96",
+  "value": 96.24829556926547
+ },
+ "three.MX.all.fare_ago": {
+  "note": "average each way, July to September 2025",
+  "source": "cases.register",
+  "text": "$85",
+  "value": 84.55548492257542
+ },
+ "three.MX.all.gap": {
+  "note": "July to September 2026",
+  "source": "cases.register",
+  "text": "-20%",
+  "value": -0.2030574451511754
+ },
+ "three.MX.all.gap_ago": {
+  "note": "July to September 2025",
+  "source": "cases.register",
+  "text": "-8%",
+  "value": -0.084136776663713
+ },
+ "three.MX.all.normal": {
+  "note": "average normal fare, July to September 2026",
+  "source": "cases.register",
+  "text": "$121",
+  "value": 120.77193642586099
+ },
+ "three.MX.all.normal_ago": {
+  "note": "average normal fare, July to September 2025",
+  "source": "cases.register",
+  "text": "$92",
+  "value": 92.32326702076594
+ },
+ "three.MX.began": {
+  "note": "its first month with 10 flights or more on the route. The flight counts used go back to January 2024",
+  "source": "cases.register",
+  "text": "May 2025",
+  "value": 202505
+ },
+ "three.MX.counted": {
+  "note": "of the people on its planes, the share on the tickets counted here, with a round trip counted both ways. Estimated from the sample",
+  "source": "cases.register",
+  "text": "71%",
+  "value": 0.7073225661154365
+ },
+ "three.MX.early.fare": {
+  "note": "average each way, July to September 2026",
+  "source": "cases.register",
+  "text": "$85",
+  "value": 84.57556831922614
+ },
+ "three.MX.early.fare_ago": {
+  "note": "average each way, July to September 2025",
+  "source": "cases.register",
+  "text": "$61",
+  "value": 61.48346774193547
+ },
+ "three.MX.early.gap": {
+  "note": "July to September 2026",
+  "source": "cases.register",
+  "text": "-7%",
+  "value": -0.07462693684934929
+ },
+ "three.MX.early.gap_ago": {
+  "note": "July to September 2025",
+  "source": "cases.register",
+  "text": "-14%",
+  "value": -0.14172845790774435
+ },
+ "three.MX.early.normal": {
+  "note": "average normal fare, July to September 2026",
+  "source": "cases.register",
+  "text": "$91",
+  "value": 91.39618569754847
+ },
+ "three.MX.early.normal_ago": {
+  "note": "average normal fare, July to September 2025",
+  "source": "cases.register",
+  "text": "$72",
+  "value": 71.63638164217102
+ },
+ "three.MX.fare_change": {
+  "note": "July to September 2026 over the same months of 2025",
+  "source": "cases.register",
+  "text": "+14%",
+  "value": 0.13828565535868864
+ },
+ "three.MX.flights_change": {
+  "note": "July to September 2026 over the same months of 2025",
+  "source": "cases.register",
+  "text": "+171%",
+  "value": 1.7054794520547945
+ },
+ "three.MX.full": {
+  "note": "share of its seats filled, July to September 2026",
+  "source": "cases.register",
+  "text": "86%",
+  "value": 0.8614108343803119
+ },
+ "three.MX.late.fare": {
+  "note": "average each way, July to September 2026",
+  "source": "cases.register",
+  "text": "$111",
+  "value": 111.37464369783896
+ },
+ "three.MX.late.fare_ago": {
+  "note": "average each way, July to September 2025",
+  "source": "cases.register",
+  "text": "$96",
+  "value": 96.13871428571434
+ },
+ "three.MX.late.gap": {
+  "note": "July to September 2026",
+  "source": "cases.register",
+  "text": "-22%",
+  "value": -0.21927192464638112
+ },
+ "three.MX.late.gap_ago": {
+  "note": "July to September 2025",
+  "source": "cases.register",
+  "text": "-9%",
+  "value": -0.08810928660561645
+ },
+ "three.MX.late.normal": {
+  "note": "average normal fare, July to September 2026",
+  "source": "cases.register",
+  "text": "$143",
+  "value": 142.65484643599314
+ },
+ "three.MX.late.normal_ago": {
+  "note": "average normal fare, July to September 2025",
+  "source": "cases.register",
+  "text": "$105",
+  "value": 105.42789050658455
+ },
+ "three.MX.middle.fare": {
+  "note": "average each way, July to September 2026",
+  "source": "cases.register",
+  "text": "$78",
+  "value": 78.37653001464135
+ },
+ "three.MX.middle.fare_ago": {
+  "note": "average each way, July to September 2025",
+  "source": "cases.register",
+  "text": "$67",
+  "value": 67.03767335766426
+ },
+ "three.MX.middle.gap": {
+  "note": "July to September 2026",
+  "source": "cases.register",
+  "text": "-20%",
+  "value": -0.1997638247621507
+ },
+ "three.MX.middle.gap_ago": {
+  "note": "July to September 2025",
+  "source": "cases.register",
+  "text": "-6%",
+  "value": -0.0554458987119808
+ },
+ "three.MX.middle.normal": {
+  "note": "average normal fare, July to September 2026",
+  "source": "cases.register",
+  "text": "$98",
+  "value": 97.94174824869168
+ },
+ "three.MX.middle.normal_ago": {
+  "note": "average normal fare, July to September 2025",
+  "source": "cases.register",
+  "text": "$71",
+  "value": 70.9728254488016
+ },
+ "three.MX.month.202507.all": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+2%",
+  "value": 0.019801518135287965
+ },
+ "three.MX.month.202507.early": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-16%",
+  "value": -0.16011096944694425
+ },
+ "three.MX.month.202507.late": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+4%",
+  "value": 0.039571903874016545
+ },
+ "three.MX.month.202507.middle": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+2%",
+  "value": 0.017321117260357344
+ },
+ "three.MX.month.202508.all": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-4%",
+  "value": -0.035640062216905743
+ },
+ "three.MX.month.202508.early": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-23%",
+  "value": -0.2272148045628991
+ },
+ "three.MX.month.202508.late": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-2%",
+  "value": -0.018313791541908042
+ },
+ "three.MX.month.202508.middle": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-2%",
+  "value": -0.01988170073271267
+ },
+ "three.MX.month.202509.all": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-18%",
+  "value": -0.1758542253441735
+ },
+ "three.MX.month.202509.early": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-5%",
+  "value": -0.05433881605712698
+ },
+ "three.MX.month.202509.late": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-20%",
+  "value": -0.19615610412485007
+ },
+ "three.MX.month.202509.middle": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-13%",
+  "value": -0.13427311039631729
+ },
+ "three.MX.month.202510.all": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-11%",
+  "value": -0.11099571138150399
+ },
+ "three.MX.month.202510.early": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-16%",
+  "value": -0.15823805519685907
+ },
+ "three.MX.month.202510.late": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-12%",
+  "value": -0.12096530770456915
+ },
+ "three.MX.month.202510.middle": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-8%",
+  "value": -0.08171399637954546
+ },
+ "three.MX.month.202511.all": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-10%",
+  "value": -0.10222891383308508
+ },
+ "three.MX.month.202511.early": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-6%",
+  "value": -0.06275005167161285
+ },
+ "three.MX.month.202511.late": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-14%",
+  "value": -0.14191043852315444
+ },
+ "three.MX.month.202511.middle": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-5%",
+  "value": -0.053633555158773105
+ },
+ "three.MX.month.202512.all": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-15%",
+  "value": -0.14540348346273024
+ },
+ "three.MX.month.202512.early": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-12%",
+  "value": -0.11910833270118548
+ },
+ "three.MX.month.202512.late": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-16%",
+  "value": -0.16121676220393033
+ },
+ "three.MX.month.202512.middle": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-13%",
+  "value": -0.12663051950776139
+ },
+ "three.MX.month.202601.all": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-1%",
+  "value": -0.005807606869164816
+ },
+ "three.MX.month.202601.early": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-7%",
+  "value": -0.0691377850007645
+ },
+ "three.MX.month.202601.late": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-1%",
+  "value": -0.014477066357143631
+ },
+ "three.MX.month.202601.middle": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+5%",
+  "value": 0.04681979937648273
+ },
+ "three.MX.month.202602.all": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-12%",
+  "value": -0.12199950922039082
+ },
+ "three.MX.month.202602.early": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-21%",
+  "value": -0.2071281727249964
+ },
+ "three.MX.month.202602.late": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-17%",
+  "value": -0.1742240687923967
+ },
+ "three.MX.month.202602.middle": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+1%",
+  "value": 0.010444179636897033
+ },
+ "three.MX.month.202603.all": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-9%",
+  "value": -0.09202519327633885
+ },
+ "three.MX.month.202603.early": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "+4%",
+  "value": 0.041406123854140775
+ },
+ "three.MX.month.202603.late": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-13%",
+  "value": -0.12792754560613584
+ },
+ "three.MX.month.202603.middle": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-6%",
+  "value": -0.056063165387103764
+ },
+ "three.MX.month.202604.all": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-16%",
+  "value": -0.16080286257213927
+ },
+ "three.MX.month.202604.early": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-9%",
+  "value": -0.09253997558277527
+ },
+ "three.MX.month.202604.late": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-18%",
+  "value": -0.17964379098883732
+ },
+ "three.MX.month.202604.middle": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-15%",
+  "value": -0.14909929496150476
+ },
+ "three.MX.month.202605.all": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-17%",
+  "value": -0.17148823914514877
+ },
+ "three.MX.month.202605.early": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-12%",
+  "value": -0.11707528536437428
+ },
+ "three.MX.month.202605.late": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-18%",
+  "value": -0.18362629767673733
+ },
+ "three.MX.month.202605.middle": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-16%",
+  "value": -0.16075551908637442
+ },
+ "three.MX.month.202606.all": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-21%",
+  "value": -0.20858231611055356
+ },
+ "three.MX.month.202606.early": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-1%",
+  "value": -0.010079782947921445
+ },
+ "three.MX.month.202606.late": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-25%",
+  "value": -0.24751417238728635
+ },
+ "three.MX.month.202606.middle": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-21%",
+  "value": -0.20964703357075054
+ },
+ "three.MX.month.202607.all": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-18%",
+  "value": -0.18058072583109475
+ },
+ "three.MX.month.202607.early": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-7%",
+  "value": -0.06525922166451348
+ },
+ "three.MX.month.202607.late": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-17%",
+  "value": -0.17109804351407498
+ },
+ "three.MX.month.202607.middle": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-22%",
+  "value": -0.22492264191610145
+ },
+ "three.MX.month.202608.all": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-22%",
+  "value": -0.22029168975098035
+ },
+ "three.MX.month.202608.early": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-5%",
+  "value": -0.05079633101409142
+ },
+ "three.MX.month.202608.late": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-24%",
+  "value": -0.23913585402935178
+ },
+ "three.MX.month.202608.middle": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-21%",
+  "value": -0.21425749254648407
+ },
+ "three.MX.month.202609.all": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-21%",
+  "value": -0.20942073560584162
+ },
+ "three.MX.month.202609.early": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-10%",
+  "value": -0.09930323571804389
+ },
+ "three.MX.month.202609.late": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-25%",
+  "value": -0.24798584987958816
+ },
+ "three.MX.month.202609.middle": {
+  "note": "gap from normal in the month",
+  "source": "cases.register",
+  "text": "-17%",
+  "value": -0.16681066276107248
+ },
+ "three.MX.normal_change": {
+  "note": "July to September 2026 over the same months of 2025",
+  "source": "cases.register",
+  "text": "+31%",
+  "value": 0.30814192698246035
+ },
+ "three.MX.passengers_change": {
+  "note": "July to September 2026 over the same months of 2025",
+  "source": "cases.register",
+  "text": "+142%",
+  "value": 1.421896223852214
+ },
+ "three.MX.people_change": {
+  "note": "July to September 2026 over the same months of 2025",
+  "source": "cases.register",
+  "text": "+192%",
+  "value": 1.9232553765126341
+ },
+ "three.MX.place": {
+  "note": "its place on the review by dollars from normal",
+  "source": "normal.review",
+  "text": "596th",
+  "value": 596
+ },
+ "three.MX.seats": {
+  "note": "seats on its average flight, July to September 2026",
+  "source": "cases.register",
+  "text": "137",
+  "value": 137.02278481012658
+ },
+ "three.MX.seats_ago": {
+  "note": "the same in 2025",
+  "source": "cases.register",
+  "text": "137",
+  "value": 137.0
+ },
+ "three.MX.with.DL.fare": {
+  "note": "average each way, July to September 2026",
+  "source": "cases.register",
+  "text": "$228",
+  "value": 228.4838516345351
+ },
+ "three.MX.with.DL.fare_ago": {
+  "note": "average each way, July to September 2025",
+  "source": "cases.register",
+  "text": "$192",
+  "value": 192.10505737058804
+ },
+ "three.MX.with.DL.fare_change": {
+  "note": "July to September 2026 over the same months of 2025",
+  "source": "cases.register",
+  "text": "+19%",
+  "value": 0.1893692688879558
+ },
+ "three.MX.with.DL.flights": {
+  "note": "both directions, July to September 2026",
+  "source": "cases.register",
+  "text": "477",
+  "value": 477
+ },
+ "three.MX.with.DL.flights_ago": {
+  "note": "both directions, July to September 2025",
+  "source": "cases.register",
+  "text": "620",
+  "value": 620
+ },
+ "three.MX.with.DL.gap": {
+  "note": "July to September 2026",
+  "source": "cases.register",
+  "text": "+8%",
+  "value": 0.08362590860924746
+ },
+ "three.MX.with.DL.gap_ago": {
+  "note": "July to September 2025",
+  "source": "cases.register",
+  "text": "+6%",
+  "value": 0.06044953042571777
+ },
+ "three.MX.with.DL.normal": {
+  "note": "average normal fare, July to September 2026",
+  "source": "cases.register",
+  "text": "$211",
+  "value": 210.8512262573871
+ },
+ "three.MX.with.DL.normal_ago": {
+  "note": "average normal fare, July to September 2025",
+  "source": "cases.register",
+  "text": "$181",
+  "value": 181.1543612956926
+ },
+ "three.MX.with.DL.passengers": {
+  "note": "estimated, July to September 2026. A round trip counts once",
+  "source": "cases.register",
+  "text": "23,900",
+  "value": 23860.0
+ },
+ "three.MX.with.DL.passengers_ago": {
+  "note": "estimated, July to September 2025. A round trip counts once",
+  "source": "cases.register",
+  "text": "28,500",
+  "value": 28542.5
+ },
+ "three.MX.with.DL.passengers_change": {
+  "note": "July to September 2026 over the same months of 2025",
+  "source": "cases.register",
+  "text": "-16%",
+  "value": -0.1640536042743278
+ },
+ "three.MX.with.F9.fare": {
+  "note": "average each way, July to September 2026",
+  "source": "cases.register",
+  "text": "$86",
+  "value": 85.5170780939775
+ },
+ "three.MX.with.F9.fare_ago": {
+  "note": "average each way, July to September 2025",
+  "source": "cases.register",
+  "text": "$86",
+  "value": 85.5914158504007
+ },
+ "three.MX.with.F9.fare_change": {
+  "note": "July to September 2026 over the same months of 2025",
+  "source": "cases.register",
+  "text": "+0%",
+  "value": -0.0008685188308267255
+ },
+ "three.MX.with.F9.flights": {
+  "note": "both directions, July to September 2026",
+  "source": "cases.register",
+  "text": "381",
+  "value": 381
+ },
+ "three.MX.with.F9.flights_ago": {
+  "note": "both directions, July to September 2025",
+  "source": "cases.register",
+  "text": "274",
+  "value": 274
+ },
+ "three.MX.with.F9.flights_change": {
+  "note": "July to September 2026 over the same months of 2025",
+  "source": "cases.register",
+  "text": "+39%",
+  "value": 0.3905109489051095
+ },
+ "three.MX.with.F9.gap": {
+  "note": "July to September 2026",
+  "source": "cases.register",
+  "text": "-29%",
+  "value": -0.2933817521706338
+ },
+ "three.MX.with.F9.gap_ago": {
+  "note": "July to September 2025",
+  "source": "cases.register",
+  "text": "-9%",
+  "value": -0.08803461611548491
+ },
+ "three.MX.with.F9.normal": {
+  "note": "average normal fare, July to September 2026",
+  "source": "cases.register",
+  "text": "$121",
+  "value": 121.02302531341947
+ },
+ "three.MX.with.F9.normal_ago": {
+  "note": "average normal fare, July to September 2025",
+  "source": "cases.register",
+  "text": "$94",
+  "value": 93.85379901792346
+ },
+ "three.MX.with.F9.passengers": {
+  "note": "estimated, July to September 2026. A round trip counts once",
+  "source": "cases.register",
+  "text": "34,000",
+  "value": 33997.5
+ },
+ "three.MX.with.F9.passengers_ago": {
+  "note": "estimated, July to September 2025. A round trip counts once",
+  "source": "cases.register",
+  "text": "25,300",
+  "value": 25267.5
+ },
+ "three.MX.with.F9.passengers_change": {
+  "note": "July to September 2026 over the same months of 2025",
+  "source": "cases.register",
+  "text": "+35%",
+  "value": 0.3455031166518254
+ },
+ "three.MX.with.MX.fare": {
+  "note": "average each way, July to September 2026",
+  "source": "cases.register",
+  "text": "$96",
+  "value": 96.24829556926547
+ },
+ "three.MX.with.MX.fare_ago": {
+  "note": "average each way, July to September 2025",
+  "source": "cases.register",
+  "text": "$85",
+  "value": 84.55548492257542
+ },
+ "three.MX.with.MX.flights": {
+  "note": "both directions, July to September 2026",
+  "source": "cases.register",
+  "text": "395",
+  "value": 395
+ },
+ "three.MX.with.MX.flights_ago": {
+  "note": "both directions, July to September 2025",
+  "source": "cases.register",
+  "text": "146",
+  "value": 146
+ },
+ "three.MX.with.MX.gap": {
+  "note": "July to September 2026",
+  "source": "cases.register",
+  "text": "-20%",
+  "value": -0.2030574451511754
+ },
+ "three.MX.with.MX.gap_ago": {
+  "note": "July to September 2025",
+  "source": "cases.register",
+  "text": "-8%",
+  "value": -0.084136776663713
+ },
+ "three.MX.with.MX.normal": {
+  "note": "average normal fare, July to September 2026",
+  "source": "cases.register",
+  "text": "$121",
+  "value": 120.77193642586099
+ },
+ "three.MX.with.MX.normal_ago": {
+  "note": "average normal fare, July to September 2025",
+  "source": "cases.register",
+  "text": "$92",
+  "value": 92.32326702076594
+ },
+ "three.MX.with.MX.passengers": {
+  "note": "estimated, July to September 2026. A round trip counts once",
+  "source": "cases.register",
+  "text": "22,300",
+  "value": 22287.5
+ },
+ "three.MX.with.MX.passengers_ago": {
+  "note": "estimated, July to September 2025. A round trip counts once",
+  "source": "cases.register",
+  "text": "9,200",
+  "value": 9202.5
+ },
+ "three.MX.with.WN.fare": {
+  "note": "average each way, July to September 2026",
+  "source": "cases.register",
+  "text": "$208",
+  "value": 207.85033066391108
+ },
+ "three.MX.with.WN.fare_ago": {
+  "note": "average each way, July to September 2025",
+  "source": "cases.register",
+  "text": "$155",
+  "value": 155.44824710298667
+ },
+ "three.MX.with.WN.fare_change": {
+  "note": "July to September 2026 over the same months of 2025",
+  "source": "cases.register",
+  "text": "+34%",
+  "value": 0.3371030843867109
+ },
+ "three.MX.with.WN.flights": {
+  "note": "both directions, July to September 2026",
+  "source": "cases.register",
+  "text": "336",
+  "value": 336
+ },
+ "three.MX.with.WN.flights_ago": {
+  "note": "both directions, July to September 2025",
+  "source": "cases.register",
+  "text": "350",
+  "value": 350
+ },
+ "three.MX.with.WN.gap": {
+  "note": "July to September 2026",
+  "source": "cases.register",
+  "text": "+12%",
+  "value": 0.11860650409928652
+ },
+ "three.MX.with.WN.gap_ago": {
+  "note": "July to September 2025",
+  "source": "cases.register",
+  "text": "+6%",
+  "value": 0.061352099701164065
+ },
+ "three.MX.with.WN.normal": {
+  "note": "average normal fare, July to September 2026",
+  "source": "cases.register",
+  "text": "$186",
+  "value": 185.81183812378626
+ },
+ "three.MX.with.WN.normal_ago": {
+  "note": "average normal fare, July to September 2025",
+  "source": "cases.register",
+  "text": "$146",
+  "value": 146.46246721211077
+ },
+ "three.MX.with.WN.passengers": {
+  "note": "estimated, July to September 2026. A round trip counts once",
+  "source": "cases.register",
+  "text": "9,700",
+  "value": 9677.5
+ },
+ "three.MX.with.WN.passengers_ago": {
+  "note": "estimated, July to September 2025. A round trip counts once",
+  "source": "cases.register",
+  "text": "15,300",
+  "value": 15317.5
+ },
+ "three.MX.with.WN.passengers_change": {
+  "note": "July to September 2026 over the same months of 2025",
+  "source": "cases.register",
+  "text": "-37%",
+  "value": -0.3682062999836788
+ },
  "tickets.kept": {
   "note": "tickets in the clean table, every month so far",
   "source": "cli.by_route",
   "text": "123,834,221",
   "value": 123834221
+ },
+ "tickets.kept_millions": {
+  "note": "the same, rounded",
+  "source": "cli.by_route",
+  "text": "124 million",
+  "value": 124
  },
  "windows.G4.early_over_middle": {
   "note": "Allegiant, bought 91 or more days ahead against 22 to 90. 597 routes and months, weighted by everyone who flew",

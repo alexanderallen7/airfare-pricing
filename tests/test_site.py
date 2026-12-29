@@ -9,7 +9,7 @@ from fares.results import SLOT, Results, fill
 
 NUMBER = re.compile(r"[+-]?\$\d[\d,.]*|\d[\d,.]*%|\d+,\d{3}|\d+\.\d+")
 # Settings and definitions, which are not results.
-FIXED = {"index": set(), "forecasts": {"95%"}, "routes": set(), "review": {"$15", "$30"}, "rivals": {"95%"}, "simulator": {"$10", "1%", "2,000", "20,000"}, "planner": {"$5", "80%", "5%", "40%"}, "methods": {"1%"}}
+FIXED = {"index": set(), "forecasts": {"95%"}, "routes": set(), "review": {"$15", "$30"}, "three-routes": {"$1,000", "$59.40", "40%"}, "rivals": {"95%"}, "simulator": {"$10", "1%", "2,000", "20,000"}, "planner": {"$5", "80%", "5%", "40%"}, "methods": {"1%"}}
 
 
 @pytest.fixture(scope="module")
@@ -45,6 +45,40 @@ def test_every_link_inside_the_site_leads_somewhere(built):
         for link in re.findall(r'(?:href|src)="([^"]+)"', page.read_text(encoding="utf-8")):
             if not link.startswith(("http", "#")):
                 assert (built / link.split("#")[0]).exists(), f"{page.name} links to {link}"
+
+
+def test_no_two_things_on_a_page_share_an_id(built):
+    """A chart finds its numbers by id, so a section with the same one leaves it blank."""
+    for page in built.glob("*.html"):
+        ids = re.findall(r'\sid="([^"]+)"', page.read_text(encoding="utf-8"))
+        assert len(ids) == len(set(ids)), page.name
+        for name in re.findall(r'data-spec="([^"]+)"', page.read_text(encoding="utf-8")):
+            assert f'<script type="application/json" id="{name}">' in page.read_text(encoding="utf-8")
+
+
+def test_each_route_is_worked_through_in_under_200_words(built):
+    page = (built / "three-routes.html").read_text(encoding="utf-8")
+    parts = re.findall(r'<section class="case".*?</dl>', page, re.S)
+    assert len(parts) == 3
+    for p in parts:
+        assert len(re.sub(r"<[^>]+>", " ", p).split()) < 200
+        assert re.findall(r"<dt>(.*?)</dt>", p) == ["The numbers", "Rivals", "Likely reasons", "What I can't see", "Check next", "What I'd do"]
+    for page in ("index", "review"):
+        assert 'href="three-routes.html"' in (built / f"{page}.html").read_text(encoding="utf-8").split("<main", 1)[1]
+
+
+def test_the_review_opens_on_dollars_with_percent_second(built):
+    page = (built / "review.html").read_text(encoding="utf-8")
+    assert page.index('id="by-dollars" aria-pressed="true"') < page.index('id="by-percent" aria-pressed="false"')
+    rows = [(d, p, bool(h)) for p, d, h in re.findall(r'<tr role="row" data-a="\w+" data-p="(\d*)" data-d="(\d*)"( hidden)?>', page)]
+    assert [int(d) for d, _, hidden in rows if not hidden] == list(range(100)) and all(hidden == (d == "") for d, _, hidden in rows)      # the order without any script, too
+    assert sum(p != "" for _, p, _ in rows) == 275
+
+
+def test_the_pacific_islands_have_their_own_names(built):
+    city = json.loads((built / "data" / "routes.json").read_text(encoding="utf-8"))["places"]
+    assert (city["GUM"], city["PPG"], city["SPN"]) == ("Guam", "Pago Pago, American Samoa", "Saipan, Northern Mariana Islands")
+    assert not [c for c in city.values() if c.endswith(", TT")]
 
 
 def test_a_sentence_and_its_number_have_to_agree():
