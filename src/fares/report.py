@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 
 from . import ahead as A
-from . import bts, config, demand, grade, models, normal, outside, rivals, saved, simulate, tables, windows
+from . import bts, config, demand, grade, models, normal, outside, planner, rivals, saved, simulate, tables, windows
 from .results import Results, fmt_int, fmt_pct, fmt_points, fmt_signed, fmt_usd
 
 BUILDING = [202509, 202510, 202511, 202512]
@@ -434,3 +434,43 @@ def register_rivals(r: Results, fares: pd.DataFrame, flows: pd.DataFrame, t100: 
 
 def _points(v: float) -> str:
     return f"{v * 100:+.1f}"
+
+
+PLANNER = config.ROOT / "results" / "planner.json"
+
+
+def register_planner(r: Results, fares: pd.DataFrame) -> dict:
+    """The noise in each airline's routes, and how big a test of a $5 higher price would have to be."""
+    src, d = "planner.routes_needed", planner.by_route(fares)
+    last = sorted(fares.month.unique())[-12:]
+    f = fares[fares.month.isin(last)]
+    out = {"carry": planner.CARRY, "airlines": {}, "example": {"dollars": 5, "weeks": 12}}
+    enough = 0
+    for a in sorted(NAMES):
+        if a == rivals.SPIRIT:
+            continue
+        g, mine = d[d.airline == a], f[f.airline == a]
+        late = mine.pax[mine.win == "21AP"].sum() / mine.pax.sum()
+        fare = float(np.average(mine.fare, weights=mine.pax))
+        one = {"name": NAMES[a], "fare": round(fare, 2), "routes": int(g[g.month.isin(last[-3:])].groupby(["a", "b"]).ngroups), "sensitivity": {c: round(float((1 - late) * e[0] + late * e[1]), 4) for c, e in simulate.CASES.items()}, "noise": {}}
+        for o in planner.OUTCOMES:
+            v = planner.spreads(g, o)
+            one["noise"][o] = {c: [round(x, 8) for x in planner.fit_weeks(v, k)] for c, k in planner.CARRY.items()}
+            r.add(f"planner.{a}.{o}.month", v[1] ** 0.5, fmt_pct(v[1] ** 0.5, 0), "planner.spreads", "typical change in one month between the airline's routes, beyond its average change")
+        drop = one["sensitivity"]["middle"] * 5 / fare
+        comes, drift = one["noise"]["passengers"]["half"]
+        need = {k: planner.routes_needed(k, 12, drop, comes, drift, 0.5) for k in ("split", "switch")}
+        r.add(f"planner.{a}.routes", one["routes"], fmt_int(one["routes"]), src, "routes with at least 100 sampled passengers in a month, July to September 2026")
+        r.add(f"planner.{a}.drop", drop, fmt_pct(drop), src, f"fewer passengers expected from a $5 higher price, on an average fare of {fmt_usd(fare)}")
+        r.add(f"planner.{a}.split", need["split"], fmt_int(need["split"]), src, "routes for a plain split, 12 weeks before and 12 during")
+        r.add(f"planner.{a}.switch", need["switch"], fmt_int(need["switch"]), src, "routes for a switchback over 12 weeks")
+        enough += need["split"] <= one["routes"]
+        one["example"] = {"drop": round(drop, 6), **need}
+        out["airlines"][a] = one
+    n = len(out["airlines"])
+    r.add("planner.airlines", n, fmt_int(n), src, "airlines in the planner")
+    r.add("planner.split_possible", enough, fmt_int(enough), src, "of those, with enough routes for the plain split")
+    can = [a for a, x in out["airlines"].items() if x["example"]["switch"] <= x["routes"]]
+    r.add("planner.switch_possible", len(can), fmt_int(len(can)), src, "of those, with enough routes for the switchback")
+    config.save_text(PLANNER, json.dumps(out, indent=1) + "\n")
+    return out

@@ -3452,6 +3452,486 @@
   "text": "11.7%",
   "value": 0.11741879405224186
  },
+ "planner.AA.drop": {
+  "note": "fewer passengers expected from a $5 higher price, on an average fare of $292",
+  "source": "planner.routes_needed",
+  "text": "1.9%",
+  "value": 0.01888768414417074
+ },
+ "planner.AA.fare.month": {
+  "note": "typical change in one month between the airline's routes, beyond its average change",
+  "source": "planner.spreads",
+  "text": "7%",
+  "value": 0.06696854844776223
+ },
+ "planner.AA.passengers.month": {
+  "note": "typical change in one month between the airline's routes, beyond its average change",
+  "source": "planner.spreads",
+  "text": "24%",
+  "value": 0.23554598719977804
+ },
+ "planner.AA.revenue.month": {
+  "note": "typical change in one month between the airline's routes, beyond its average change",
+  "source": "planner.spreads",
+  "text": "24%",
+  "value": 0.23807669742840268
+ },
+ "planner.AA.routes": {
+  "note": "routes with at least 100 sampled passengers in a month, July to September 2026",
+  "source": "planner.routes_needed",
+  "text": "845",
+  "value": 845
+ },
+ "planner.AA.split": {
+  "note": "routes for a plain split, 12 weeks before and 12 during",
+  "source": "planner.routes_needed",
+  "text": "5,862",
+  "value": 5862
+ },
+ "planner.AA.switch": {
+  "note": "routes for a switchback over 12 weeks",
+  "source": "planner.routes_needed",
+  "text": "188",
+  "value": 188
+ },
+ "planner.AS.drop": {
+  "note": "fewer passengers expected from a $5 higher price, on an average fare of $252",
+  "source": "planner.routes_needed",
+  "text": "2.3%",
+  "value": 0.02255722615595383
+ },
+ "planner.AS.fare.month": {
+  "note": "typical change in one month between the airline's routes, beyond its average change",
+  "source": "planner.spreads",
+  "text": "8%",
+  "value": 0.0817604916188626
+ },
+ "planner.AS.passengers.month": {
+  "note": "typical change in one month between the airline's routes, beyond its average change",
+  "source": "planner.spreads",
+  "text": "26%",
+  "value": 0.2555905827273305
+ },
+ "planner.AS.revenue.month": {
+  "note": "typical change in one month between the airline's routes, beyond its average change",
+  "source": "planner.spreads",
+  "text": "26%",
+  "value": 0.26237800165723874
+ },
+ "planner.AS.routes": {
+  "note": "routes with at least 100 sampled passengers in a month, July to September 2026",
+  "source": "planner.routes_needed",
+  "text": "299",
+  "value": 299
+ },
+ "planner.AS.split": {
+  "note": "routes for a plain split, 12 weeks before and 12 during",
+  "source": "planner.routes_needed",
+  "text": "4,980",
+  "value": 4980
+ },
+ "planner.AS.switch": {
+  "note": "routes for a switchback over 12 weeks",
+  "source": "planner.routes_needed",
+  "text": "152",
+  "value": 152
+ },
+ "planner.B6.drop": {
+  "note": "fewer passengers expected from a $5 higher price, on an average fare of $231",
+  "source": "planner.routes_needed",
+  "text": "2.5%",
+  "value": 0.02457811603310859
+ },
+ "planner.B6.fare.month": {
+  "note": "typical change in one month between the airline's routes, beyond its average change",
+  "source": "planner.spreads",
+  "text": "11%",
+  "value": 0.10670129637104596
+ },
+ "planner.B6.passengers.month": {
+  "note": "typical change in one month between the airline's routes, beyond its average change",
+  "source": "planner.spreads",
+  "text": "35%",
+  "value": 0.35460762852322936
+ },
+ "planner.B6.revenue.month": {
+  "note": "typical change in one month between the airline's routes, beyond its average change",
+  "source": "planner.spreads",
+  "text": "38%",
+  "value": 0.38087145345412254
+ },
+ "planner.B6.routes": {
+  "note": "routes with at least 100 sampled passengers in a month, July to September 2026",
+  "source": "planner.routes_needed",
+  "text": "179",
+  "value": 179
+ },
+ "planner.B6.split": {
+  "note": "routes for a plain split, 12 weeks before and 12 during",
+  "source": "planner.routes_needed",
+  "text": "6,192",
+  "value": 6192
+ },
+ "planner.B6.switch": {
+  "note": "routes for a switchback over 12 weeks",
+  "source": "planner.routes_needed",
+  "text": "246",
+  "value": 246
+ },
+ "planner.DL.drop": {
+  "note": "fewer passengers expected from a $5 higher price, on an average fare of $312",
+  "source": "planner.routes_needed",
+  "text": "1.8%",
+  "value": 0.01774622718050468
+ },
+ "planner.DL.fare.month": {
+  "note": "typical change in one month between the airline's routes, beyond its average change",
+  "source": "planner.spreads",
+  "text": "7%",
+  "value": 0.07292952278627401
+ },
+ "planner.DL.passengers.month": {
+  "note": "typical change in one month between the airline's routes, beyond its average change",
+  "source": "planner.spreads",
+  "text": "21%",
+  "value": 0.20600245046190258
+ },
+ "planner.DL.revenue.month": {
+  "note": "typical change in one month between the airline's routes, beyond its average change",
+  "source": "planner.spreads",
+  "text": "22%",
+  "value": 0.21585999987933663
+ },
+ "planner.DL.routes": {
+  "note": "routes with at least 100 sampled passengers in a month, July to September 2026",
+  "source": "planner.routes_needed",
+  "text": "694",
+  "value": 694
+ },
+ "planner.DL.split": {
+  "note": "routes for a plain split, 12 weeks before and 12 during",
+  "source": "planner.routes_needed",
+  "text": "5,148",
+  "value": 5148
+ },
+ "planner.DL.switch": {
+  "note": "routes for a switchback over 12 weeks",
+  "source": "planner.routes_needed",
+  "text": "158",
+  "value": 158
+ },
+ "planner.F9.drop": {
+  "note": "fewer passengers expected from a $5 higher price, on an average fare of $124",
+  "source": "planner.routes_needed",
+  "text": "4.4%",
+  "value": 0.04387296035439688
+ },
+ "planner.F9.fare.month": {
+  "note": "typical change in one month between the airline's routes, beyond its average change",
+  "source": "planner.spreads",
+  "text": "15%",
+  "value": 0.15118958865770707
+ },
+ "planner.F9.passengers.month": {
+  "note": "typical change in one month between the airline's routes, beyond its average change",
+  "source": "planner.spreads",
+  "text": "41%",
+  "value": 0.413876409058875
+ },
+ "planner.F9.revenue.month": {
+  "note": "typical change in one month between the airline's routes, beyond its average change",
+  "source": "planner.spreads",
+  "text": "43%",
+  "value": 0.4262508587052645
+ },
+ "planner.F9.routes": {
+  "note": "routes with at least 100 sampled passengers in a month, July to September 2026",
+  "source": "planner.routes_needed",
+  "text": "274",
+  "value": 274
+ },
+ "planner.F9.split": {
+  "note": "routes for a plain split, 12 weeks before and 12 during",
+  "source": "planner.routes_needed",
+  "text": "2,414",
+  "value": 2414
+ },
+ "planner.F9.switch": {
+  "note": "routes for a switchback over 12 weeks",
+  "source": "planner.routes_needed",
+  "text": "102",
+  "value": 102
+ },
+ "planner.G4.drop": {
+  "note": "fewer passengers expected from a $5 higher price, on an average fare of $93",
+  "source": "planner.routes_needed",
+  "text": "5.6%",
+  "value": 0.05579201973681817
+ },
+ "planner.G4.fare.month": {
+  "note": "typical change in one month between the airline's routes, beyond its average change",
+  "source": "planner.spreads",
+  "text": "18%",
+  "value": 0.18302254650812314
+ },
+ "planner.G4.passengers.month": {
+  "note": "typical change in one month between the airline's routes, beyond its average change",
+  "source": "planner.spreads",
+  "text": "30%",
+  "value": 0.30020318106368044
+ },
+ "planner.G4.revenue.month": {
+  "note": "typical change in one month between the airline's routes, beyond its average change",
+  "source": "planner.spreads",
+  "text": "36%",
+  "value": 0.35533374217585356
+ },
+ "planner.G4.routes": {
+  "note": "routes with at least 100 sampled passengers in a month, July to September 2026",
+  "source": "planner.routes_needed",
+  "text": "497",
+  "value": 497
+ },
+ "planner.G4.split": {
+  "note": "routes for a plain split, 12 weeks before and 12 during",
+  "source": "planner.routes_needed",
+  "text": "810",
+  "value": 810
+ },
+ "planner.G4.switch": {
+  "note": "routes for a switchback over 12 weeks",
+  "source": "planner.routes_needed",
+  "text": "32",
+  "value": 32
+ },
+ "planner.MX.drop": {
+  "note": "fewer passengers expected from a $5 higher price, on an average fare of $128",
+  "source": "planner.routes_needed",
+  "text": "4.4%",
+  "value": 0.043770119018575825
+ },
+ "planner.MX.fare.month": {
+  "note": "typical change in one month between the airline's routes, beyond its average change",
+  "source": "planner.spreads",
+  "text": "14%",
+  "value": 0.1385632146026967
+ },
+ "planner.MX.passengers.month": {
+  "note": "typical change in one month between the airline's routes, beyond its average change",
+  "source": "planner.spreads",
+  "text": "23%",
+  "value": 0.23430095853495717
+ },
+ "planner.MX.revenue.month": {
+  "note": "typical change in one month between the airline's routes, beyond its average change",
+  "source": "planner.spreads",
+  "text": "28%",
+  "value": 0.28026660563061184
+ },
+ "planner.MX.routes": {
+  "note": "routes with at least 100 sampled passengers in a month, July to September 2026",
+  "source": "planner.routes_needed",
+  "text": "285",
+  "value": 285
+ },
+ "planner.MX.split": {
+  "note": "routes for a plain split, 12 weeks before and 12 during",
+  "source": "planner.routes_needed",
+  "text": "982",
+  "value": 982
+ },
+ "planner.MX.switch": {
+  "note": "routes for a switchback over 12 weeks",
+  "source": "planner.routes_needed",
+  "text": "30",
+  "value": 30
+ },
+ "planner.SY.drop": {
+  "note": "fewer passengers expected from a $5 higher price, on an average fare of $166",
+  "source": "planner.routes_needed",
+  "text": "3.5%",
+  "value": 0.0353470921886092
+ },
+ "planner.SY.fare.month": {
+  "note": "typical change in one month between the airline's routes, beyond its average change",
+  "source": "planner.spreads",
+  "text": "11%",
+  "value": 0.10714781616585019
+ },
+ "planner.SY.passengers.month": {
+  "note": "typical change in one month between the airline's routes, beyond its average change",
+  "source": "planner.spreads",
+  "text": "59%",
+  "value": 0.5940801026818856
+ },
+ "planner.SY.revenue.month": {
+  "note": "typical change in one month between the airline's routes, beyond its average change",
+  "source": "planner.spreads",
+  "text": "62%",
+  "value": 0.6200577041481831
+ },
+ "planner.SY.routes": {
+  "note": "routes with at least 100 sampled passengers in a month, July to September 2026",
+  "source": "planner.routes_needed",
+  "text": "60",
+  "value": 60
+ },
+ "planner.SY.split": {
+  "note": "routes for a plain split, 12 weeks before and 12 during",
+  "source": "planner.routes_needed",
+  "text": "15,862",
+  "value": 15862
+ },
+ "planner.SY.switch": {
+  "note": "routes for a switchback over 12 weeks",
+  "source": "planner.routes_needed",
+  "text": "298",
+  "value": 298
+ },
+ "planner.UA.drop": {
+  "note": "fewer passengers expected from a $5 higher price, on an average fare of $297",
+  "source": "planner.routes_needed",
+  "text": "1.9%",
+  "value": 0.018507227122393492
+ },
+ "planner.UA.fare.month": {
+  "note": "typical change in one month between the airline's routes, beyond its average change",
+  "source": "planner.spreads",
+  "text": "7%",
+  "value": 0.07119750930308251
+ },
+ "planner.UA.passengers.month": {
+  "note": "typical change in one month between the airline's routes, beyond its average change",
+  "source": "planner.spreads",
+  "text": "24%",
+  "value": 0.24013840130989994
+ },
+ "planner.UA.revenue.month": {
+  "note": "typical change in one month between the airline's routes, beyond its average change",
+  "source": "planner.spreads",
+  "text": "25%",
+  "value": 0.24744040772335835
+ },
+ "planner.UA.routes": {
+  "note": "routes with at least 100 sampled passengers in a month, July to September 2026",
+  "source": "planner.routes_needed",
+  "text": "653",
+  "value": 653
+ },
+ "planner.UA.split": {
+  "note": "routes for a plain split, 12 weeks before and 12 during",
+  "source": "planner.routes_needed",
+  "text": "7,052",
+  "value": 7052
+ },
+ "planner.UA.switch": {
+  "note": "routes for a switchback over 12 weeks",
+  "source": "planner.routes_needed",
+  "text": "208",
+  "value": 208
+ },
+ "planner.WN.drop": {
+  "note": "fewer passengers expected from a $5 higher price, on an average fare of $234",
+  "source": "planner.routes_needed",
+  "text": "2.4%",
+  "value": 0.024163956608516293
+ },
+ "planner.WN.fare.month": {
+  "note": "typical change in one month between the airline's routes, beyond its average change",
+  "source": "planner.spreads",
+  "text": "8%",
+  "value": 0.08063691590982965
+ },
+ "planner.WN.passengers.month": {
+  "note": "typical change in one month between the airline's routes, beyond its average change",
+  "source": "planner.spreads",
+  "text": "27%",
+  "value": 0.2678514258158628
+ },
+ "planner.WN.revenue.month": {
+  "note": "typical change in one month between the airline's routes, beyond its average change",
+  "source": "planner.spreads",
+  "text": "27%",
+  "value": 0.27414684336185896
+ },
+ "planner.WN.routes": {
+  "note": "routes with at least 100 sampled passengers in a month, July to September 2026",
+  "source": "planner.routes_needed",
+  "text": "813",
+  "value": 813
+ },
+ "planner.WN.split": {
+  "note": "routes for a plain split, 12 weeks before and 12 during",
+  "source": "planner.routes_needed",
+  "text": "4,694",
+  "value": 4694
+ },
+ "planner.WN.switch": {
+  "note": "routes for a switchback over 12 weeks",
+  "source": "planner.routes_needed",
+  "text": "142",
+  "value": 142
+ },
+ "planner.XP.drop": {
+  "note": "fewer passengers expected from a $5 higher price, on an average fare of $100",
+  "source": "planner.routes_needed",
+  "text": "5.7%",
+  "value": 0.05702195296371332
+ },
+ "planner.XP.fare.month": {
+  "note": "typical change in one month between the airline's routes, beyond its average change",
+  "source": "planner.spreads",
+  "text": "13%",
+  "value": 0.13008361086163375
+ },
+ "planner.XP.passengers.month": {
+  "note": "typical change in one month between the airline's routes, beyond its average change",
+  "source": "planner.spreads",
+  "text": "30%",
+  "value": 0.3007770318860808
+ },
+ "planner.XP.revenue.month": {
+  "note": "typical change in one month between the airline's routes, beyond its average change",
+  "source": "planner.spreads",
+  "text": "33%",
+  "value": 0.32762008543977633
+ },
+ "planner.XP.routes": {
+  "note": "routes with at least 100 sampled passengers in a month, July to September 2026",
+  "source": "planner.routes_needed",
+  "text": "51",
+  "value": 51
+ },
+ "planner.XP.split": {
+  "note": "routes for a plain split, 12 weeks before and 12 during",
+  "source": "planner.routes_needed",
+  "text": "820",
+  "value": 820
+ },
+ "planner.XP.switch": {
+  "note": "routes for a switchback over 12 weeks",
+  "source": "planner.routes_needed",
+  "text": "34",
+  "value": 34
+ },
+ "planner.airlines": {
+  "note": "airlines in the planner",
+  "source": "planner.routes_needed",
+  "text": "11",
+  "value": 11
+ },
+ "planner.split_possible": {
+  "note": "of those, with enough routes for the plain split",
+  "source": "planner.routes_needed",
+  "text": "0",
+  "value": 0
+ },
+ "planner.switch_possible": {
+  "note": "of those, with enough routes for the switchback",
+  "source": "planner.routes_needed",
+  "text": "9",
+  "value": 9
+ },
  "rehearsal.202609.clean.graded": {
   "note": "of 10,286 forecasts",
   "source": "grading.score",
