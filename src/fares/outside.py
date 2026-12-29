@@ -78,6 +78,24 @@ def t100(first: int = 2023, last: int | None = None, again: bool = False) -> pd.
     return pd.concat(parts, ignore_index=True)
 
 
+def by_operator(raw: pd.DataFrame) -> pd.DataFrame:
+    """The same flights by the airline that flew them, which for a small jet is often not the airline that sold them."""
+    d = raw[(raw.origin_country == "US") & (raw.dest_country == "US") & (raw["class"] == "F") & (raw.seats > 0) & (raw.origin != raw.dest)]
+    d = d.assign(a=d[["origin", "dest"]].min(axis=1), b=d[["origin", "dest"]].max(axis=1), month=d.year * 100 + d.month, operator=d.unique_carrier.str.strip())
+    return d.groupby(["month", "a", "b", "operator"], as_index=False).agg(flights=("departures_performed", "sum"), seats=("seats", "sum"), flown=("passengers", "sum"))
+
+
+def t100_by_operator(first: int = 2025, last: int = 2026, again: bool = False) -> pd.DataFrame:
+    parts = []
+    for year in range(first, last + 1):
+        path = config.TABLES / "t100_operators" / f"{year}.parquet"
+        if again or not path.exists():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            by_operator(fetch_t100(year)).to_parquet(path, index=False)
+        parts.append(pd.read_parquet(path))
+    return pd.concat(parts, ignore_index=True)
+
+
 def fetch_index(name: str, first: int, last: int) -> pd.DataFrame:
     """One BLS index by month, for at most ten years. A month BLS has no value for is left out."""
     r = requests.post(BLS, json={"seriesid": [INDEXES[name]], "startyear": str(first), "endyear": str(last)}, headers=AGENT, timeout=60)
