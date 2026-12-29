@@ -31,6 +31,7 @@ about: How the airfare forecasts and comparisons work, what they leave out, and 
 <li>One test replaces everything after a forecast's cutoff with random numbers and makes sure no forecast changes.</li>
 <li>Another scrambles a route's own fares and makes sure its normal fare doesn't move.</li>
 <li>I tried the grading on September 2026 before October needed it, and it gave the same score as the test: {{ rehearsal.202609.clean.model }}.</li>
+<li>Six <a href="https://github.com/alexanderallen7/airfare-pricing/tree/main/sql">SQL queries</a> work out the main results again, written separately from the Python. They take its forecasts and normal fares as given, and a test compares {{ sql.compared }} of their numbers with the ones here.</li>
 <li>Every number on this site comes from one file the code writes. The build stops if a number is missing.</li>
 </ul>
 
