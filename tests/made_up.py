@@ -44,7 +44,7 @@ def scramble_after(known: A.Known, month: int, seed: int = 9) -> A.Known:
     f, t, x = known.fares.copy(), known.t100.copy(), known.index.copy()
     late = f.month >= month
     f.loc[late, "fare"], f.loc[late, "sd"] = r.uniform(20, 900, late.sum()), r.uniform(1, 400, late.sum())
-    f.loc[late, "pax"], f.loc[late, "one_way"] = r.integers(1, 5000, late.sum()), r.uniform(0, 1, late.sum())
+    f.loc[late, "pax"], f.loc[late, "one_way"] = r.integers(1, 5000, late.sum()).astype(f.pax.dtype), r.uniform(0, 1, late.sum())
     late = t.month >= month
     for c in ("seats", "flown", "flights"):
         t.loc[late, c] = r.uniform(1, 90000, late.sum())

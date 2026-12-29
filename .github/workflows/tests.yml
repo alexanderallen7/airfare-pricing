@@ -1,0 +1,33 @@
+name: Tests
+
+# Runs on made-up fares and small sample files. It never downloads the real ones.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: |
+            pyproject.toml
+            constraints.txt
+      - name: Install
+        run: pip install -e ".[dev]" -c constraints.txt
+      - name: Tests
+        run: python -m pytest
+      # Fails if a saved forecast was changed, or a page shows a number that is not in the registry.
+      - name: Saved forecasts and pages
+        run: python -m fares check
