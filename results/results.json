@@ -8412,7 +8412,13 @@
   "note": "its average without the tickets of $1,000 or more",
   "source": "cases.costly",
   "text": "$376",
-  "value": 376.2148594722864
+  "value": 376.21485947228587
+ },
+ "three.AA.rest_and_normal": {
+  "note": "that average next to its normal fare, which includes some expensive tickets from other routes",
+  "source": "cases.costly",
+  "text": "-3%",
+  "value": -0.02768678128917279
  },
  "three.AA.seats": {
   "note": "seats on its average flight, July to September 2026",
@@ -8742,7 +8748,7 @@
   "note": "average for this flight on Delta's connecting tickets bought 22 days or more ahead, July to September 2026, splitting each ticket by miles",
   "source": "cases.connecting",
   "text": "$178",
-  "value": 177.96717612652796
+  "value": 177.96717612652782
  },
  "three.DL.counted": {
   "note": "of the people on its planes, the share on the tickets counted here, with a round trip counted both ways. Estimated from the sample",
@@ -9296,23 +9302,41 @@
   "text": "6th",
   "value": 6
  },
- "three.DL.sale.first": {
-  "note": "the first month that fare shows up on this route",
+ "three.DL.sale.elsewhere_most": {
+  "note": "the largest share at $58 to $60 on any Delta route away from Atlanta",
   "source": "cases.sale",
-  "text": "May",
-  "value": 202605
+  "text": "7%",
+  "value": 0.07117617364967188
+ },
+ "three.DL.sale.elsewhere_without": {
+  "note": "routes away from Atlanta, not flown by Frontier, where it was 1% or more",
+  "source": "cases.sale",
+  "text": "8",
+  "value": 8
  },
  "three.DL.sale.from_atlanta": {
   "note": "of those, the ones from Atlanta",
   "source": "cases.sale",
-  "text": "15",
-  "value": 15
+  "text": "10",
+  "value": 10
  },
  "three.DL.sale.frontier_without_it": {
-  "note": "Delta's other routes from Atlanta, no longer than those, that Frontier flew and where nobody paid $59.40",
+  "note": "Delta's other routes from Atlanta, no longer than those, that Frontier flew and where the fare was under 10% of early tickets",
   "source": "cases.sale",
-  "text": "8",
-  "value": 8
+  "text": "13",
+  "value": 13
+ },
+ "three.DL.sale.gap": {
+  "note": "gap from normal on tickets bought 22 days or more ahead, June to August 2026",
+  "source": "cases.sale",
+  "text": "-54%",
+  "value": -0.5403849596871946
+ },
+ "three.DL.sale.gap_without": {
+  "note": "the same without the tickets at $58 to $60",
+  "source": "cases.sale",
+  "text": "-45%",
+  "value": -0.44777097065044247
  },
  "three.DL.sale.miles": {
   "note": "the longest of those routes",
@@ -9321,28 +9345,34 @@
   "value": 692
  },
  "three.DL.sale.routes": {
-  "note": "every Delta route where anyone paid it, June to August 2026",
+  "note": "Delta routes where 10% or more of those tickets were at $58 to $60, June to August 2026",
   "source": "cases.sale",
-  "text": "15",
-  "value": 15
+  "text": "10",
+  "value": 10
  },
  "three.DL.sale.september": {
-  "note": "of its tickets bought 22 days or more ahead, the share that cost exactly $59.40, September 2026",
+  "note": "of its tickets bought 22 days or more ahead, the share at $58 to $60, September 2026",
   "source": "cases.sale",
   "text": "11%",
   "value": 0.10664851372815974
  },
  "three.DL.sale.share": {
-  "note": "of its tickets bought 22 days or more ahead, the share that cost exactly $59.40, June to August 2026",
+  "note": "of its tickets bought 22 days or more ahead, the share at $58 to $60, June to August 2026",
   "source": "cases.sale",
   "text": "28%",
-  "value": 0.2783880929479067
+  "value": 0.2803624765858351
+ },
+ "three.DL.sale.share_ago": {
+  "note": "of its tickets bought 22 days or more ahead, the share at $58 to $60, July and August 2025",
+  "source": "cases.sale",
+  "text": "10%",
+  "value": 0.10467994813155723
  },
  "three.DL.sale.with_frontier": {
   "note": "of those, the ones Frontier sold tickets on in the same months",
   "source": "cases.sale",
-  "text": "15",
-  "value": 15
+  "text": "10",
+  "value": 10
  },
  "three.DL.sale.without_frontier": {
   "note": "Delta's other routes from Atlanta, no longer than those, that Frontier didn't fly",
@@ -9350,11 +9380,11 @@
   "text": "62",
   "value": 62
  },
- "three.DL.sale.without_frontier_tickets": {
-  "note": "tickets at $59.40 on them",
+ "three.DL.sale.without_frontier_most": {
+  "note": "the largest share at $58 to $60 on any of them",
   "source": "cases.sale",
-  "text": "0",
-  "value": 0
+  "text": "0.7%",
+  "value": 0.006622516556291391
  },
  "three.DL.seats": {
   "note": "seats on its average flight, July to September 2026",
@@ -9367,6 +9397,18 @@
   "source": "cases.register",
   "text": "193",
   "value": 192.85668789808918
+ },
+ "three.DL.test.split": {
+  "note": "the smallest drop in passengers a 12-week split test on that many Delta routes would find 80% of the time",
+  "source": "planner.smallest",
+  "text": "33%",
+  "value": 0.331439333875841
+ },
+ "three.DL.test.switch": {
+  "note": "the smallest drop in passengers a 12-week switch test on that many Delta routes would find 80% of the time",
+  "source": "planner.smallest",
+  "text": "7%",
+  "value": 0.06775930583622669
  },
  "three.DL.with.DL.fare": {
   "note": "average each way, July to September 2026",

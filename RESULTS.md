@@ -1445,6 +1445,7 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `three.AA.people_change` | +26% | `cases.register` | July to September 2026 over the same months of 2025 |
 | `three.AA.place` | 2nd | `normal.review` | its place on the review by dollars from normal |
 | `three.AA.rest` | $376 | `cases.costly` | its average without the tickets of $1,000 or more |
+| `three.AA.rest_and_normal` | -3% | `cases.costly` | that average next to its normal fare, which includes some expensive tickets from other routes |
 | `three.AA.seats` | 118 | `cases.register` | seats on its average flight, July to September 2026 |
 | `three.AA.seats_ago` | 102 | `cases.register` | the same in 2025 |
 | `three.AA.seats_and_gap` | -0.77 | `cases.register` | correlation over the 15 months between seats on its average flight and its gap from normal |
@@ -1592,18 +1593,24 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `three.DL.passengers_change` | +33% | `cases.register` | July to September 2026 over the same months of 2025 |
 | `three.DL.people_change` | +14% | `cases.register` | July to September 2026 over the same months of 2025 |
 | `three.DL.place` | 6th | `normal.review` | its place on the review by dollars from normal |
-| `three.DL.sale.first` | May | `cases.sale` | the first month that fare shows up on this route |
-| `three.DL.sale.from_atlanta` | 15 | `cases.sale` | of those, the ones from Atlanta |
-| `three.DL.sale.frontier_without_it` | 8 | `cases.sale` | Delta's other routes from Atlanta, no longer than those, that Frontier flew and where nobody paid $59.40 |
+| `three.DL.sale.elsewhere_most` | 7% | `cases.sale` | the largest share at $58 to $60 on any Delta route away from Atlanta |
+| `three.DL.sale.elsewhere_without` | 8 | `cases.sale` | routes away from Atlanta, not flown by Frontier, where it was 1% or more |
+| `three.DL.sale.from_atlanta` | 10 | `cases.sale` | of those, the ones from Atlanta |
+| `three.DL.sale.frontier_without_it` | 13 | `cases.sale` | Delta's other routes from Atlanta, no longer than those, that Frontier flew and where the fare was under 10% of early tickets |
+| `three.DL.sale.gap` | -54% | `cases.sale` | gap from normal on tickets bought 22 days or more ahead, June to August 2026 |
+| `three.DL.sale.gap_without` | -45% | `cases.sale` | the same without the tickets at $58 to $60 |
 | `three.DL.sale.miles` | 692 | `cases.sale` | the longest of those routes |
-| `three.DL.sale.routes` | 15 | `cases.sale` | every Delta route where anyone paid it, June to August 2026 |
-| `three.DL.sale.september` | 11% | `cases.sale` | of its tickets bought 22 days or more ahead, the share that cost exactly $59.40, September 2026 |
-| `three.DL.sale.share` | 28% | `cases.sale` | of its tickets bought 22 days or more ahead, the share that cost exactly $59.40, June to August 2026 |
-| `three.DL.sale.with_frontier` | 15 | `cases.sale` | of those, the ones Frontier sold tickets on in the same months |
+| `three.DL.sale.routes` | 10 | `cases.sale` | Delta routes where 10% or more of those tickets were at $58 to $60, June to August 2026 |
+| `three.DL.sale.september` | 11% | `cases.sale` | of its tickets bought 22 days or more ahead, the share at $58 to $60, September 2026 |
+| `three.DL.sale.share` | 28% | `cases.sale` | of its tickets bought 22 days or more ahead, the share at $58 to $60, June to August 2026 |
+| `three.DL.sale.share_ago` | 10% | `cases.sale` | of its tickets bought 22 days or more ahead, the share at $58 to $60, July and August 2025 |
+| `three.DL.sale.with_frontier` | 10 | `cases.sale` | of those, the ones Frontier sold tickets on in the same months |
 | `three.DL.sale.without_frontier` | 62 | `cases.sale` | Delta's other routes from Atlanta, no longer than those, that Frontier didn't fly |
-| `three.DL.sale.without_frontier_tickets` | 0 | `cases.sale` | tickets at $59.40 on them |
+| `three.DL.sale.without_frontier_most` | 0.7% | `cases.sale` | the largest share at $58 to $60 on any of them |
 | `three.DL.seats` | 191 | `cases.register` | seats on its average flight, July to September 2026 |
 | `three.DL.seats_ago` | 193 | `cases.register` | the same in 2025 |
+| `three.DL.test.split` | 33% | `planner.smallest` | the smallest drop in passengers a 12-week split test on that many Delta routes would find 80% of the time |
+| `three.DL.test.switch` | 7% | `planner.smallest` | the smallest drop in passengers a 12-week switch test on that many Delta routes would find 80% of the time |
 | `three.DL.with.DL.fare` | $235 | `cases.register` | average each way, July to September 2026 |
 | `three.DL.with.DL.fare_ago` | $249 | `cases.register` | average each way, July to September 2025 |
 | `three.DL.with.DL.flights` | 2,113 | `cases.register` | both directions, July to September 2026 |
