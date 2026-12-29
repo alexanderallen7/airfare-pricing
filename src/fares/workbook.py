@@ -92,7 +92,7 @@ def register(r: Results, fares: pd.DataFrame, routes: pd.DataFrame) -> None:
     ago = (fares["Passengers a year ago"] * fares["Fare a year ago"]).where(both, 0)
     price = (fares.Passengers * (fares.Fare - fares["Fare a year ago"])).where(both, 0)
     for key, v, note in (("passengers", fares.Passengers.sum(), "estimated passengers, July to September 2026"), ("revenue", paid.sum(), "what they paid, taxes included"), ("normal", usual.sum(), "what normal fares would have come to"),
-                         ("revenue_ago", ago.sum(), "a year earlier, in windows that can be compared"), ("price_effect", price.sum(), "of the change in revenue that came from fares")):
+                         ("revenue_matched", paid.where(both, 0).sum(), "of that, on routes and windows that also have a fare from a year earlier"), ("revenue_ago", ago.sum(), "a year earlier, on those same routes and windows"), ("price_effect", price.sum(), "of the change in revenue that came from fares")):
         r.add(f"workbook.{key}", round(float(v), 2), fmt_int(v) if key == "passengers" else ("-" if v < 0 else "") + f"${abs(v) / 1e9:.2f} billion", src, note)
     for a, g in fares.groupby("Airline"):
         r.add(f"workbook.{a}.revenue", round(float((g.Passengers * g.Fare).sum()), 2), f"${(g.Passengers * g.Fare).sum() / 1e6:,.0f} million", src, f"{a}, July to September 2026")
@@ -231,7 +231,7 @@ def write(path: Path, fares: pd.DataFrame, routes: pd.DataFrame, r: Results) -> 
         ws.write(f"{c}13", "", w.look(**line))
     w.put(ws, "H13", f'=IF(Flown,{of("Revenue at normal fares")}/C13,"")', USD, **line), w.put(ws, "I13", '=IF(Flown,E13/H13-1,"")', SIGNED, **line)
     w.say(ws, "B14", "Passengers are estimates: the file holds 40% of tickets, so each counts as 2.5. A blank means fewer than 50 tickets in a month, or no flights a year ago.")
-    ws.write("B16", "Why revenue changed from a year ago", w.look(bold=True, font_size=13, font_color=INK))
+    ws.write("B16", "Why revenue changed from a year ago, taxes included", w.look(bold=True, font_size=13, font_color=INK))
     w.heads(ws, "B17", ["", "Dollars", "Share of last year"])
     n0, r0, n1, r1, pr = (f"SUMIFS(Fares[{c}],Fares[Airline],Airline,Fares[Route],Route_,Fares[Fare a year ago],\">0\")" for c in ("Passengers a year ago", "Revenue a year ago", "Passengers", "Revenue", "From fares"))
     steps = [("Revenue a year ago", f'=IF(Flown,{r0},"")'), ("More or fewer passengers (volume)", f'=IF(N(C18)=0,"",({n1}-{n0})*C18/{n0})'), ("When they bought (mix)", '=IF(N(C18)=0,"",C22-C18-C19-C21)'),
@@ -276,7 +276,7 @@ def write(path: Path, fares: pd.DataFrame, routes: pd.DataFrame, r: Results) -> 
         w.put(ws, f"{c}18", f'=IF($F$9=0,"",{c}17/$F$9-1)', SIGNED)
         w.put(ws, f"{c}19", "=" + "+".join(f"N($G${k})*(1+$D${k})^(1+{at(k)})" for k in (6, 7, 8)), USD0, bold=True)
         w.put(ws, f"{c}20", f'=IF($G$9=0,"",{c}19/$G$9-1)', SIGNED, bold=True), w.put(ws, f"{c}21", f'=IF($G$9=0,"",{c}19-$G$9)', "+$#,##0;-$#,##0;$0", bold=True)
-    w.say(ws, "B22", "Three months of tickets. It leaves out seats, costs and what rivals would do, and it doesn't know whether the planes are full.")
+    w.say(ws, "B22", "Three months of nonstop tickets, taxes included. It leaves out seats, costs and full planes. The studies are of whole markets: if rivals don't match a higher fare, more people would leave than this says.")
     ws.set_column("B:B", 34), ws.set_column("C:G", 15)
     chart = w.book.add_chart({"type": "bar"})
     chart.add_series({"name": "Change in revenue", "categories": "='What if'!$C$16:$E$16", "values": "='What if'!$C$20:$E$20", "fill": {"color": "#D9822B"}, "gap": 60, "data_labels": {"value": True, "num_format": SIGNED}})
@@ -301,8 +301,9 @@ def write(path: Path, fares: pd.DataFrame, routes: pd.DataFrame, r: Results) -> 
     res = lambda k: f'XLOOKUP("{k}",Results[Name],Results[Value])'                                             # noqa: E731
     checks = [("Fares: rows", "ROWS(Fares[Fare])", res("workbook.rows"), 0), ("Routes: rows", "ROWS(Routes[Route])", res("workbook.routes"), 0), ("Routes, against the published list", "ROWS(Routes[Route])", res("review.compared"), 0),
               ("Routes worth a look", 'COUNTIFS(Routes[Worth a look],"Yes")', res("workbook.marked"), 0), ("Passengers", "SUM(Fares[Passengers])", res("workbook.passengers"), 0.5),
-              ("Revenue", "SUM(Fares[Revenue])", res("workbook.revenue"), 100), ("Revenue at normal fares", "SUM(Fares[Revenue at normal fares])", res("workbook.normal"), 100),
-              ("Revenue a year ago", "SUM(Fares[Revenue a year ago])", res("workbook.revenue_ago"), 100), ("Change that came from fares", "SUM(Fares[From fares])", res("workbook.price_effect"), 100)]
+              ("Revenue, taxes included", "SUM(Fares[Revenue])", res("workbook.revenue"), 100), ("Revenue at normal fares", "SUM(Fares[Revenue at normal fares])", res("workbook.normal"), 100),
+              ("Revenue where both years have a fare", 'SUMIFS(Fares[Revenue],Fares[Fare a year ago],">0")', res("workbook.revenue_matched"), 100),
+              ("Revenue a year ago, in the same places", "SUM(Fares[Revenue a year ago])", res("workbook.revenue_ago"), 100), ("Change that came from fares", "SUM(Fares[From fares])", res("workbook.price_effect"), 100)]
     for a in names:
         checks += [(f"{a}: revenue", f'SUMIFS(Fares[Revenue],Fares[Airline],"{a}")', res(f"workbook.{a}.revenue"), 100), (f"{a}: passengers", f'SUMIFS(Fares[Passengers],Fares[Airline],"{a}")', res(f"workbook.{a}.passengers"), 0.5)]
     checks += [("PivotTable: passengers, no button pressed", f'IFERROR(GETPIVOTDATA("Passengers ",Airlines!${PIVOT_AT[0]}${PIVOT_AT[1:]}),0)', "SUM(Fares[Passengers])", 0.5), ("PivotTable: revenue, no button pressed", f'IFERROR(GETPIVOTDATA("Revenue ",Airlines!${PIVOT_AT[0]}${PIVOT_AT[1:]}),0)', "SUM(Fares[Revenue])", 1),
@@ -332,7 +333,7 @@ def write(path: Path, fares: pd.DataFrame, routes: pd.DataFrame, r: Results) -> 
     w.enter(ws, "B12", "Yellow, blue text"), ws.write("C12", "A cell for you to change", w.look()), ws.write("B13", "Black", w.look()), ws.write("C13", "A formula", w.look()), ws.write("B14", "Gray", w.look(font_color=STORED)), ws.write("C14", "Stored data, on the Fares, Routes and Results sheets", w.look())
     ws.write("B16", "Read this first", w.look(bold=True, font_size=13, font_color=INK))
     notes = ["Fares are what people paid each way, taxes included, without bag or seat fees. That matters most for Allegiant, Frontier and Breeze.",
-             "Only nonstop trips on one airline count: one-way tickets, and half of each round trip. Averages need at least 50 sampled tickets in a month.",
+             "Only nonstop trips on one airline count: one-way tickets, and half of each round trip. Connecting passengers are left out, so passengers and revenue are lower than a route's totals. Averages need at least 50 sampled tickets in a month.",
              "A normal fare is what similar routes cost, from a model that never saw the route. A fare far from it is worth a look, and can have a good reason.",
              "The file shows the month a ticket was used, and not the day, the cabin or how full the plane was.",
              "Source: Bureau of Transportation Statistics, Origin and Destination Survey (DB1C). The checks sheet says: "]
