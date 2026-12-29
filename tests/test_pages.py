@@ -31,17 +31,18 @@ def test_the_wording_rules():
 def test_the_registry_holds_the_whole_test():
     for month in report.BUILDING + report.TEST:
         for m in ("last_month", "regression", "groups"):
-            assert f"test.{month}.{m}" in r.entries
-    assert r.entries["decision.adds"]["source"] == "grade.decide"
+            assert f"first.test.{month}.{m}" in r.entries and f"clean.test.{month}.{m}" in r.entries
+    assert r.entries["clean.decision.adds"]["source"] == "grade.decide"
 
 
 @pytest.mark.data
 def test_the_registry_matches_the_saved_test_run():
-    if not report.WALK.exists():
+    if not all(p.exists() for p in report.WALKS.values()):
         pytest.skip("needs the full test run")
     import pandas as pd
     from fares import models
-    d = pd.read_parquet(report.WALK)
-    d = d[d.month.isin(report.TEST)]
-    for m in ("last_month", "regression", "trees"):
-        assert models.miss(d, m) == pytest.approx(r.entries[f"test.all.{m}"]["value"], abs=1e-12)
+    for table, path in report.WALKS.items():
+        d = pd.read_parquet(path)
+        d = d[d.month.isin(report.TEST)]
+        for m in ("last_month", "regression", "trees"):
+            assert models.miss(d, m) == pytest.approx(r.entries[f"{table}.test.all.{m}"]["value"], abs=1e-12)

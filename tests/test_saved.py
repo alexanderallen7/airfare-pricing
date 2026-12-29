@@ -23,7 +23,7 @@ def made(tmp_path_factory):
 
 def test_the_record_matches_the_file(made):
     f = pd.read_csv(made[3] / "2026-10" / "forecast.csv")
-    assert list(f.columns) == saved.COLUMNS and len(f) == made[2]["groups"] and saved.check(202610)
+    assert list(f.columns) == saved.COLUMNS and len(f) == made[2]["groups"] and saved.check("2026-10")
     assert (f.low < f.forecast).all() and (f.forecast < f.high).all() and (f.passengers_last_month >= 100).all()
     assert b"\r" not in (made[3] / "2026-10" / "forecast.csv").read_bytes()
 
@@ -32,9 +32,9 @@ def test_a_changed_forecast_is_noticed(made):
     p = made[3] / "2026-10" / "forecast.csv"
     b = p.read_bytes()
     p.write_bytes(b.replace(b"0-21 days", b"0-22 days", 1))
-    assert not saved.check(202610)
+    assert not saved.check("2026-10")
     p.write_bytes(b)
-    assert saved.check(202610)
+    assert saved.check("2026-10")
 
 
 def test_a_forecast_is_never_written_twice_or_late(made):

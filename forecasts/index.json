@@ -1,0 +1,9 @@
+[
+ {
+  "name": "2026-10",
+  "month": 202610,
+  "table": "first",
+  "status": "main",
+  "why": "The first forecast. It was made from the first table of fares, which counts near-zero fares such as Frontier's flight passes and splits Palm Beach in two. It is graded on that table."
+ }
+]

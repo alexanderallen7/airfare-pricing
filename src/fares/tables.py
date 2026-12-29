@@ -19,7 +19,7 @@ MIN_FARE = 15.0
 SAME_AIRLINE = {"HA": "AS"}                      # Hawaiian's tickets were filed under Alaska's code from January 2026
 
 SAME_AIRPORT = {"PBI": "DJT"}                    # Palm Beach's code changed in August 2026
-PASS_FARE = 1.0                                  # an airline's own part under this, each way, is a flight pass or the like
+NEAR_ZERO = 1.0                                  # an airline's own part under this, each way, is a pass, a companion ticket or the like
 
 COLUMNS = ("RpYear", "RpMonth", "CouponSeg", "TotalAmt", "TaxAmt", "DollarCred", "NumPax", "PurWinGrp", "Apt_1", "Apt_2", "Apt_3",
            "MktCarrier_1", "MktCarrier_2", "ViaApt_1", "ViaApt_2", "Coupon_SegDist_1")
@@ -38,8 +38,8 @@ def _airport(column: str, clean: bool) -> str:
 def legs_sql(source: str, clean: bool = False) -> str:
     """Every ticket with what the plan needs to keep it or leave it out. `why` is null for the ones that stay.
 
-    The clean version (plan, amendments 11 and 12) also leaves out flight-pass tickets and gives a renamed airport
-    one code. The forecasts saved before it keep the first version, so they are graded on what they forecast.
+    The clean version (plan, amendments 11, 12 and 19) also leaves out near-zero fares and gives a renamed airport one
+    code. The first October 2026 forecast keeps the first version, so it is graded on what it forecast.
     """
     blank = "coalesce(trim({0}), '') = ''"
     one = "CouponSeg = 1"
@@ -54,8 +54,7 @@ def legs_sql(source: str, clean: bool = False) -> str:
                 when not ({blank.format('ViaApt_1')} and ({one} or {blank.format('ViaApt_2')})) then 'a stop on the way'
                 when TotalAmt is null then 'no amount'
                 when TotalAmt / CouponSeg < {MIN_FARE} then 'under $15 each way'
-                when TotalAmt <= TaxAmt then 'tax is the whole price'
-                {f"when (TotalAmt - TaxAmt) / CouponSeg < {PASS_FARE} then 'a flight pass'" if clean else ''}
+                when {f"(TotalAmt - TaxAmt) / CouponSeg < {NEAR_ZERO} then 'a near-zero fare'" if clean else "TotalAmt <= TaxAmt then 'tax is the whole price'"}
                 when DollarCred = 0 then 'marked in DollarCred'
                 when trim(PurWinGrp) not in {WINDOWS} or PurWinGrp is null then 'an unknown booking window'
            end as why
@@ -72,6 +71,10 @@ GROUPS = """
 FLOWS = """
     select month, airline, origin, case when origin = a then b else a end as dest, win, one_way, sum(pax)::int as pax, sum(fare * pax) as dollars
     from legs where why is null group by all"""
+
+
+ZEROS = """
+    select month, airline, fare - tax <= 0 as exactly_zero, sum(pax)::int as pax from legs where why = 'a near-zero fare' group by all"""
 
 
 def build(source: Path, con=None, clean: bool = False) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -105,6 +108,9 @@ def ensure(release: Release, con=None, again: bool = False, clean: bool = False)
             flows = config.TABLES / "flows" / fares.name
             flows.parent.mkdir(parents=True, exist_ok=True)
             con.execute(FLOWS).fetchdf().sort_values(["month", "airline", "origin", "dest", "win", "one_way"]).to_parquet(flows, index=False)
+            zeros = config.TABLES / "zeros" / fares.name
+            zeros.parent.mkdir(parents=True, exist_ok=True)
+            con.execute(ZEROS).fetchdf().sort_values(["month", "airline", "exactly_zero"]).to_parquet(zeros, index=False)
 
 
 def on_record() -> dict[int, Release]:
@@ -117,6 +123,12 @@ def load(releases: dict[int, Release] | None = None, clean: bool = False) -> pd.
     releases = releases or on_record()
     df = pd.concat([pd.read_parquet(paths(r, clean)[0]) for r in releases.values()], ignore_index=True)
     return df
+
+
+def load_zeros(releases: dict[int, Release] | None = None) -> pd.DataFrame:
+    """Near-zero fares by airline and month, and whether the airline's own part was exactly nothing."""
+    releases = releases or on_record()
+    return pd.concat([pd.read_parquet(config.TABLES / "zeros" / paths(r)[0].name) for r in releases.values()], ignore_index=True)
 
 
 def load_flows(releases: dict[int, Release] | None = None) -> pd.DataFrame:

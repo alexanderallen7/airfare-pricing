@@ -12,12 +12,14 @@ from .results import Results, fmt_int, fmt_pct, fmt_points, fmt_signed, fmt_usd
 
 BUILDING = [202509, 202510, 202511, 202512]
 TEST = [202601 + i for i in range(9)]
-WALK = config.TABLES / "walk.parquet"
+WALKS = {"first": config.TABLES / "walk.parquet", "clean": config.TABLES / "walk_clean.parquet"}      # the test on each table of fares
 ROUTES = config.ROOT / "results" / "routes_against_normal.csv"
+BY_DOLLARS = config.ROOT / "results" / "routes_by_dollars.csv"
+TOP_DOLLARS = 100
 NAMES = {"AA": "American", "AS": "Alaska", "B6": "JetBlue", "DL": "Delta", "F9": "Frontier", "G4": "Allegiant", "MX": "Breeze", "NK": "Spirit", "SY": "Sun Country",
          "UA": "United", "WN": "Southwest", "XP": "Avelo"}
 PLACES = {"AUS": "Austin", "BRD": "Brainerd, Minn.", "FLL": "Fort Lauderdale", "GUM": "Guam", "HNL": "Honolulu", "HSV": "Huntsville", "IAD": "Washington Dulles", "ILM": "Wilmington, N.C.",
-          "JFK": "New York JFK", "LAS": "Las Vegas", "MSP": "Minneapolis", "OGS": "Ogdensburg, N.Y.", "ONT": "Ontario, Calif.", "PPG": "Pago Pago", "SAN": "San Diego", "SJU": "San Juan",
+          "JFK": "New York JFK", "LAX": "Los Angeles", "SFO": "San Francisco", "EWR": "Newark", "ATL": "Atlanta", "DTW": "Detroit", "LAS": "Las Vegas", "MSP": "Minneapolis", "OGS": "Ogdensburg, N.Y.", "ONT": "Ontario, Calif.", "PPG": "Pago Pago", "SAN": "San Diego", "SJU": "San Juan",
           "SNA": "Orange County", "STS": "Santa Rosa", "STX": "St. Croix", "TPA": "Tampa"}                    # the airports the README names
 
 
@@ -42,8 +44,9 @@ def register_data(r: Results, counts: pd.DataFrame) -> None:
     r.add("data.fare_with_marked", float(back), fmt_usd(back), src, "the same with the marked expensive tickets put back")
 
 
-def register_test(r: Results, d: pd.DataFrame, known: A.Known) -> dict:
-    """The month-by-month test, the decision and the scores beside it. Returns the short version a saved forecast carries."""
+def register_test(r: Results, d: pd.DataFrame, known: A.Known, top: str) -> dict:
+    """The month-by-month test on one table of fares, the decision and the scores beside it. `top` is `first` or `clean`.
+    Returns the short version a saved forecast carries."""
     src, the = "report.register_test", grade.THE_MODEL
     test = d[d.month.isin(TEST)]
     if sorted(test.month.unique()) != TEST:
@@ -52,47 +55,47 @@ def register_test(r: Results, d: pd.DataFrame, known: A.Known) -> dict:
         for m in models.METHODS:
             v = models.miss(g, m)
             if np.isfinite(v):
-                r.add(f"test.{month}.{m}", v, fmt_pct(v, 2), src)
-        r.add(f"test.{month}.groups", len(grade.graded(g)), fmt_int(len(grade.graded(g))), src)
+                r.add(f"{top}.test.{month}.{m}", v, fmt_pct(v, 2), src)
+        r.add(f"{top}.test.{month}.groups", len(grade.graded(g)), fmt_int(len(grade.graded(g))), src)
         s = grade.other_scores(g, the)["signed"]
-        r.add(f"test.{month}.signed", s, fmt_signed(s), src, "average signed miss of the model. Plus means it called fares too high")
+        r.add(f"{top}.test.{month}.signed", s, fmt_signed(s), src, "average signed miss of the model. Plus means it called fares too high")
     second = test[test.moved.notna()]
     for m in models.METHODS:
         if m != "moved":
-            r.add(f"test.all.{m}", models.miss(test, m), fmt_pct(models.miss(test, m), 2), src, "January to September 2026")
-        r.add(f"test.second.{m}", models.miss(second, m), fmt_pct(models.miss(second, m), 2), src, "August and September 2026")
-    r.add("test.all.groups", len(grade.graded(test)), fmt_int(len(grade.graded(test))), src)
+            r.add(f"{top}.test.all.{m}", models.miss(test, m), fmt_pct(models.miss(test, m), 2), src, "January to September 2026")
+        r.add(f"{top}.test.second.{m}", models.miss(second, m), fmt_pct(models.miss(second, m), 2), src, "August and September 2026")
+    r.add(f"{top}.test.all.groups", len(grade.graded(test)), fmt_int(len(grade.graded(test))), src)
 
     choice = grade.decide(test)
     for k in ("last_month", "moved", "check"):
         c = choice[k]
-        r.add(f"decision.{k}.gap", c["gap"], fmt_points(-c["gap"]), "grade.decide", "how much smaller the model's miss is")
-        r.add(f"decision.{k}.interval", [c["low"], c["high"]], f"{fmt_points(-c['high'])[:-7]} to {fmt_points(-c['low'])}", "grade.decide", f"95% interval over {c['airline_months']} airline-months")
-        r.add(f"decision.{k}.airline_months", c["airline_months"], fmt_int(c["airline_months"]), "grade.decide")
-    r.add("decision.adds", choice["adds"], "yes" if choice["adds"] else "no", "grade.decide", "whether the model beat both simple rules")
+        r.add(f"{top}.decision.{k}.gap", c["gap"], fmt_points(-c["gap"]), "grade.decide", "how much smaller the model's miss is")
+        r.add(f"{top}.decision.{k}.interval", [c["low"], c["high"]], f"{fmt_points(-c['high'])[:-7]} to {fmt_points(-c['low'])}", "grade.decide", f"95% interval over {c['airline_months']} airline-months")
+        r.add(f"{top}.decision.{k}.airline_months", c["airline_months"], fmt_int(c["airline_months"]), "grade.decide")
+    r.add(f"{top}.decision.adds", choice["adds"], "yes" if choice["adds"] else "no", "grade.decide", "whether the model beat both simple rules")
     won = sum(models.miss(g, the) < models.miss(g, "last_month") for _, g in test.groupby("month"))
-    r.add("decision.months_won", won, f"{won} of {len(TEST)}", src, "test months where the model's miss was smaller than last month's fare gave")
+    r.add(f"{top}.decision.months_won", won, f"{won} of {len(TEST)}", src, "test months where the model's miss was smaller than last month's fare gave")
 
     for m in ("last_month", the):
         o = grade.other_scores(test, m)
-        r.add(f"scores.{m}.dollars", o["dollars"], fmt_usd(o["dollars"], 2), "grade.other_scores", "average miss in dollars")
-        r.add(f"scores.{m}.within10", o["within10"], fmt_pct(o["within10"], 0), "grade.other_scores", "passengers in groups called within 10%")
+        r.add(f"{top}.scores.{m}.dollars", o["dollars"], fmt_usd(o["dollars"], 2), "grade.other_scores", "average miss in dollars")
+        r.add(f"{top}.scores.{m}.within10", o["within10"], fmt_pct(o["within10"], 0), "grade.other_scores", "passengers in groups called within 10%")
     v = grade.unavoidable(test, known)
-    r.add("scores.unavoidable", v, fmt_pct(v), "grade.unavoidable", "the miss a perfect forecast would still have, because each average is a sample")
+    r.add(f"{top}.scores.unavoidable", v, fmt_pct(v), "grade.unavoidable", "the miss a perfect forecast would still have, because each average is a sample")
 
     h = grade.held(d, the, TEST)
     every = float(np.average(h.held, weights=h.groups))
-    r.add("ranges.held", every, fmt_pct(every, 0), "grade.held", "made to hold 80%")
+    r.add(f"{top}.ranges.held", every, fmt_pct(every, 0), "grade.held", "made to hold 80%")
     for m, v in h.held.items():
-        r.add(f"ranges.{m}", float(v), fmt_pct(v, 0), "grade.held")
-    r.add("ranges.worst", float(h.held.min()), fmt_pct(h.held.min(), 0), "grade.held")
-    r.add("ranges.best", float(h.held.max()), fmt_pct(h.held.max(), 0), "grade.held")
+        r.add(f"{top}.ranges.{m}", float(v), fmt_pct(v, 0), "grade.held")
+    r.add(f"{top}.ranges.worst", float(h.held.min()), fmt_pct(h.held.min(), 0), "grade.held")
+    r.add(f"{top}.ranges.best", float(h.held.max()), fmt_pct(h.held.max(), 0), "grade.held")
 
     g = grade.graded(test)
     for airline, x in g.groupby("airline"):
         if len(x) >= 500:
-            r.add(f"airline.{airline}.model", models.miss(x, the), fmt_pct(models.miss(x, the)), src, f"{len(x):,} groups")
-            r.add(f"airline.{airline}.last_month", models.miss(x, "last_month"), fmt_pct(models.miss(x, "last_month")), src)
+            r.add(f"{top}.airline.{airline}.model", models.miss(x, the), fmt_pct(models.miss(x, the)), src, f"{len(x):,} groups")
+            r.add(f"{top}.airline.{airline}.last_month", models.miss(x, "last_month"), fmt_pct(models.miss(x, "last_month")), src)
     return {"months": [TEST[0], TEST[-1]], "miss": {m: round(models.miss(test, m), 4) for m in ("last_month", the)},
             "miss_august_september": {m: round(models.miss(second, m), 4) for m in ("last_month", "moved", the)}, "beat_both_simple_rules": choice["adds"], "ranges_held": round(every, 3)}
 
@@ -117,10 +120,10 @@ def register_reissues(r: Results) -> None:
     r.add("reissues.largest", max(moved), fmt_pct(max(moved), 2), src, "the largest of those months")
 
 
-def register_forecast(r: Results, month: int) -> None:
-    src, k = "saved.write", f"forecast.{month}"
-    d = json.loads((saved.folder(month) / "record.json").read_text(encoding="utf-8"))
-    f = pd.read_csv(saved.folder(month) / "forecast.csv")
+def register_forecast(r: Results, name: str) -> None:
+    src, k = "saved.write", f"forecast.{name}"
+    d = json.loads((saved.folder(name) / "record.json").read_text(encoding="utf-8"))
+    f = pd.read_csv(saved.folder(name) / "forecast.csv")
     r.add(f"{k}.groups", len(f), fmt_int(len(f)), src, "one airline, one route, one booking window")
     r.add(f"{k}.airlines", int(f.airline.nunique()), str(f.airline.nunique()), src)
     routes = len(f[["airport_1", "airport_2"]].drop_duplicates())
@@ -128,26 +131,40 @@ def register_forecast(r: Results, month: int) -> None:
     r.add(f"{k}.sha256", d["sha256"], d["sha256"], src)
     r.add(f"{k}.saved_at", d["saved_at"], d["saved_at"], src)
     r.add(f"{k}.method", d["method"], d["method"], src)
-    for name, s in d["summary"].items():
-        key = {"all": "all", "0-21 days": "late", "22-90 days": "middle", "91+ days": "early"}[name]
+    late = f[(f.airline == "F9") & (f.booking_window == "0-21 days")]
+    v = float(np.average(late.forecast, weights=late.passengers_last_month))
+    r.add(f"{k}.frontier_late", v, fmt_usd(v), src, "Frontier, bought 0 to 21 days ahead")
+    for part, s in d["summary"].items():
+        key = {"all": "all", "0-21 days": "late", "22-90 days": "middle", "91+ days": "early"}[part]
         r.add(f"{k}.{key}.last_month", s["fare_last_month"], fmt_usd(s["fare_last_month"]), src, "weighted by last month's passengers")
         r.add(f"{k}.{key}.fare", s["forecast"], fmt_usd(s["forecast"]), src, "weighted by last month's passengers")
         r.add(f"{k}.{key}.change", s["change"], fmt_signed(s["change"]), src)
 
 
-def register_passes(r: Results, counts: pd.DataFrame, fares: pd.DataFrame, before: pd.DataFrame) -> None:
-    """The flight-pass tickets that the clean table leaves out, and what they did to Frontier's late fares."""
-    src, month = "report.register_passes", TEST[-1]
+def register_near_zero(r: Results, counts: pd.DataFrame, zeros: pd.DataFrame, fares: pd.DataFrame, before: pd.DataFrame) -> None:
+    """The near-zero fares left out of the clean table: which airlines they are at, and what they did to Frontier's late fares."""
+    src, month = "report.register_near_zero", TEST[-1]
     n = counts.groupby("why").tickets.sum()
-    r.add("passes.tickets", int(n["a flight pass"]), fmt_int(n["a flight pass"]), src, "the airline's own part is under $1 each way")
     r.add("clean.kept", int(n["kept"]), fmt_int(n["kept"]), src, "tickets in the clean table")
+    r.add("near_zero.tickets", int(zeros.pax.sum()), fmt_int(zeros.pax.sum()), src, "the airline's own part is under $1 each way, and the whole price is $15 or more")
+    if int(zeros.pax.sum()) != int(n["a near-zero fare"]):
+        raise ValueError("the near-zero counts do not add up")
+    exact = int(zeros[zeros.exactly_zero].pax.sum())
+    r.add("near_zero.exactly_zero", exact, fmt_int(exact), src, "the airline's own part is nothing. The first table leaves these out too")
+    r.add("near_zero.new", int(zeros.pax.sum()) - exact, fmt_int(zeros.pax.sum() - exact), src, "above nothing and under $1. Only the clean table leaves these out")
+    for a, g in zeros.groupby("airline"):
+        if a in NAMES and g.pax.sum() >= 100:
+            r.add(f"near_zero.{a}.all", int(g.pax.sum()), fmt_int(g.pax.sum()), src, NAMES[a])
+            r.add(f"near_zero.{a}.new", int(g[~g.exactly_zero].pax.sum()), fmt_int(g[~g.exactly_zero].pax.sum()), src, f"{NAMES[a]}, above nothing and under $1")
+    delta = int(zeros[(zeros.airline == "DL") & (zeros.month == month)].pax.sum())
+    r.add("near_zero.DL.last_month", delta, fmt_int(delta), src, f"Delta in {month}. Nearly all are round trips that paid every flat tax")
     late = lambda d: d[(d.airline == "F9") & (d.win == "21AP") & (d.month == month)]                            # noqa: E731
     old, new = late(before), late(fares)
     share = 1 - new.pax.sum() / old.pax.sum()
-    r.add("passes.frontier_late_share", float(share), fmt_pct(share, 0), src, f"of Frontier's late tickets in {month}")
+    r.add("near_zero.frontier_late_share", float(share), fmt_pct(share, 0), src, f"of Frontier's late tickets in {month}")
     for name, d in (("with", old), ("without", new)):
         v = float(np.average(d.fare, weights=d.pax))
-        r.add(f"passes.frontier_late_fare_{name}", v, fmt_usd(v), src)
+        r.add(f"near_zero.frontier_late_fare_{name}", v, fmt_usd(v), src)
 
 
 def register_normal(r: Results, d: pd.DataFrame) -> pd.DataFrame:
@@ -184,10 +201,24 @@ def register_normal(r: Results, d: pd.DataFrame) -> pd.DataFrame:
         r.add(f"{k}.gap", float(t.gap), fmt_signed(t.gap, 0), "normal.review")
         r.add(f"{k}.passengers", float(t.passengers), fmt_int(round(t.passengers, -2)), "normal.review", "estimated, July to September 2026")
         r.add(f"{k}.year_ago", None if pd.isna(t.gap_year_ago) else float(t.gap_year_ago), "none" if pd.isna(t.gap_year_ago) else fmt_signed(t.gap_year_ago, 0), "normal.review", "the gap in the same months of 2025")
-    out = pd.DataFrame({"airline": v.airline, "rank": v["rank"], "airport_1": v.a, "airport_2": v.b, "miles": v.miles.round().astype(int), "airlines_on_route": v.airlines.round().astype(int),
+    v["rank_by_dollars"] = v.dollars.abs().rank(ascending=False, method="first").astype(int)
+    top = v[v.rank_by_dollars <= TOP_DOLLARS]
+    r.add("review.top_dollars", len(top), fmt_int(len(top)), src, "routes furthest from normal in dollars, over every airline")
+    r.add("review.top_dollars_marked", int((top["rank"] <= normal.LISTED).sum()), fmt_int((top["rank"] <= normal.LISTED).sum()), src, "of those, also on the percentage list")
+    for t in top[top.rank_by_dollars <= 5].itertuples():
+        k = f"review.dollars.{t.rank_by_dollars}"
+        r.add(f"{k}.route", f"{t.a}-{t.b}", f"{PLACES.get(t.a, t.a)} to {PLACES.get(t.b, t.b)}", "normal.review", f"{t.a} and {t.b}")
+        r.add(f"{k}.airline", t.airline, NAMES[t.airline], "normal.review")
+        r.add(f"{k}.fare", float(t.fare), fmt_usd(t.fare), "normal.review")
+        r.add(f"{k}.normal", float(t.normal_fare), fmt_usd(t.normal_fare), "normal.review")
+        r.add(f"{k}.gap", float(t.gap), fmt_signed(t.gap, 0), "normal.review")
+        r.add(f"{k}.dollars", float(t.dollars), ("-" if t.dollars < 0 else "+") + f"${abs(t.dollars) / 1e6:.1f} million", "normal.review", "estimated, July to September 2026")
+    out = pd.DataFrame({"airline": v.airline, "rank": v["rank"], "rank_by_dollars": v.rank_by_dollars, "airport_1": v.a, "airport_2": v.b, "miles": v.miles.round().astype(int), "airlines_on_route": v.airlines.round().astype(int),
                         "passengers_estimated": v.passengers.round().astype(int), "fare": v.fare, "normal_fare": v.normal_fare, "gap": v.gap, "gap_0_21_days": v.gap_21AP, "gap_22_90_days": v.gap_2290,
                         "gap_91_or_more_days": v.gap_91UP, "gap_year_ago": v.gap_year_ago, "dollars_from_normal": v.dollars.round().astype(int), "worth_a_look": v["rank"] <= normal.LISTED})
-    config.save_text(ROUTES, out.round({"fare": 2, "normal_fare": 2} | {c: 3 for c in out if c.startswith("gap")}).to_csv(index=False, lineterminator="\n"))
+    out = out.round({"fare": 2, "normal_fare": 2} | {c: 3 for c in out if c.startswith("gap")})
+    config.save_text(ROUTES, out.to_csv(index=False, lineterminator="\n"))
+    config.save_text(BY_DOLLARS, out[out.rank_by_dollars <= TOP_DOLLARS].sort_values("rank_by_dollars").to_csv(index=False, lineterminator="\n"))
     return v
 
 
@@ -218,3 +249,20 @@ def register_windows(r: Results, fares: pd.DataFrame, flows: pd.DataFrame, t100:
     m = windows.mix(fares, "G4", "AZA", "LSE", 202602)
     r.add("allegiant.new_route.late", float(m["21AP"]), fmt_pct(m["21AP"], 0), "windows.mix", "La Crosse to Mesa, February 2026. On sale 80 days before its first flight")
     r.add("allegiant.new_route.early", float(m["91UP"]), fmt_pct(m["91UP"], 0), "windows.mix")
+
+
+def register_rehearsal(r: Results, month: int, table: str, g: dict) -> None:
+    """The grading command tried on a month whose numbers were already out."""
+    k = f"rehearsal.{month}.{table}"
+    for m, name in (("forecast", "model"), ("fare_last_month", "last_month"), ("rule_last_month_moved", "moved")):
+        r.add(f"{k}.{name}", g["miss"][m], fmt_pct(g["miss"][m], 2), "grading.score", f"{month} forecast from what was public the day before, graded on {g['graded']:,} groups")
+    r.add(f"{k}.graded", g["graded"], fmt_int(g["graded"]), "grading.score", f"of {g['forecasts']:,} forecasts")
+
+
+def register_grades(r: Results, grades: list[dict]) -> None:
+    for g in grades:
+        s, k = g["first_release"], f"grade.{g['name']}"
+        for m, name in (("forecast", "model"), ("fare_last_month", "last_month"), ("rule_last_month_moved", "moved")):
+            r.add(f"{k}.{name}", s["miss"][m], fmt_pct(s["miss"][m], 2), "grading.grade_one", f"first release of {g['month']}, {g['table']} table")
+        r.add(f"{k}.graded", s["graded"], fmt_int(s["graded"]), "grading.grade_one")
+        r.add(f"{k}.ranges_held", s["ranges_held"], fmt_pct(s["ranges_held"], 0), "grading.grade_one", "made to hold 80%")

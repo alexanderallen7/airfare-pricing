@@ -2,8 +2,10 @@
 
   fetch FILE...            download the ticket files with these names and record each release
   tables                   build the fares table for every release on record
-  test                     run the month-by-month test and register its numbers
+  test                     run the month-by-month test on both tables of fares and register its numbers
   forecast MONTH RELEASE   save the forecast for MONTH (yyyymm), expected to be published on RELEASE (yyyy-mm-dd)
+  grade                    grade every saved forecast whose month is out
+  rehearse MONTH           make MONTH's forecast from what was public before it, and grade it, without saving either
   normal                   predict every fare from similar routes, write the review list and register its numbers
   results                  write RESULTS.md and README.md from the registry
   check                    check saved forecasts against their records, and the pages against the registry
@@ -11,21 +13,24 @@
 from __future__ import annotations
 
 import argparse
+import io
 import subprocess
 import sys
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 
 import pandas as pd
 
-from . import ahead, bts, config, grade, models, normal, outside, report, saved, tables
+from . import ahead, bts, config, grade, grading, models, normal, outside, report, saved, tables
 from .results import Results, fill
 
 TEMPLATE = config.ROOT / "docs" / "README.template.md"
 README = config.ROOT / "README.md"
 
 
-def known() -> ahead.Known:
-    return ahead.Known(tables.load(), outside.t100(2022), outside.wide())
+def known(table: str = "first") -> ahead.Known:
+    """Everything the forecasts use, on the first table of fares or the clean one."""
+    clean, t100 = table == "clean", outside.t100(2022)
+    return ahead.Known(tables.load(clean=clean), normal.one_code(t100) if clean else t100, outside.wide())
 
 
 def pages(r: Results) -> dict:
@@ -48,32 +53,59 @@ def build(a) -> None:
     print(len(tables.load()), "groups by month")
 
 
+def _walk(table: str) -> pd.DataFrame:
+    return models.walk(known(table), report.BUILDING + report.TEST)
+
+
 def test(a) -> None:
-    k = known()
-    d = models.walk(k, report.BUILDING + report.TEST)
-    d.to_parquet(report.WALK, index=False)
+    with ProcessPoolExecutor(2) as pool:
+        walks = dict(zip(report.WALKS, pool.map(_walk, report.WALKS)))
     r = Results.load()
-    r.drop("data.", "test.", "decision.", "scores.", "ranges.", "airline.", "reissues.")
+    r.drop("data.", "first.", "clean.test", "clean.decision", "clean.scores", "clean.ranges", "clean.airline", "reissues.")
     report.register_data(r, tables.load_counts())
-    report.register_test(r, d, k)
+    for table, d in walks.items():
+        d.to_parquet(report.WALKS[table], index=False)
+        report.register_test(r, d, known(table), table)
+        print(table, (models.table(d) * 100).round(2).to_string(), sep="\n")
     report.register_reissues(r)
     r.save()
-    print((models.table(d) * 100).round(2).to_string())
 
 
 def forecast(a) -> None:
     dirty = subprocess.run(["git", "status", "--porcelain", "src", "inputs", "releases", "docs/plan.md"], cwd=config.ROOT, capture_output=True, text=True, check=True).stdout
     if dirty:
         sys.exit(f"commit these first, so the record points at the code that made the forecast:\n{dirty}")
-    k = known()
-    past = pd.read_parquet(report.WALK)
+    k, name = known(a.table), a.name or saved.named(a.month)
+    past = pd.read_parquet(report.WALKS[a.table])
     choice = grade.decide(past[past.month.isin(report.TEST)])["publish"]
     r = Results.load()
-    d = saved.write(k, a.month, past, choice, report.register_test(Results(), past, k), a.release)
-    r.drop(f"forecast.{a.month}.")
-    report.register_forecast(r, a.month)
+    d = saved.write(k, a.month, past, choice, report.register_test(Results(), past, k, a.table), a.release, name, a.table)
+    saved.enter(name, a.month, a.table, a.why)
+    r.drop(f"forecast.{name}.")
+    report.register_forecast(r, name)
     r.save()
     print(d["groups"], "forecasts saved", d["saved_at"], d["sha256"])
+
+
+def rehearse(a) -> None:
+    r = Results.load()
+    for table in report.WALKS:
+        k, past = known(table), pd.read_parquet(report.WALKS[table])
+        f = saved.make(k.before(a.month), a.month, past[past.month < a.month], grade.THE_MODEL)
+        f = pd.read_csv(io.StringIO(f.to_csv(index=False, float_format="%.2f")))                   # graded on the cents a file would hold
+        g = grading.score(f, k.fares[k.fares.month == a.month])
+        report.register_rehearsal(r, a.month, table, g)
+        print(table, g["graded"], "graded of", g["forecasts"], {m: round(100 * v, 2) for m, v in g["miss"].items()}, "ranges held", round(g["ranges_held"], 3))
+    r.save()
+
+
+def grades(a) -> None:
+    done = grading.grade_all()
+    r = Results.load()
+    r.drop("grade.")
+    report.register_grades(r, done)
+    r.save()
+    print("\n".join(f"{g['name']}: {100 * g['first_release']['miss']['forecast']:.2f}%, last month's fare {100 * g['first_release']['miss']['fare_last_month']:.2f}%" for g in done) or "no saved forecast has its month out yet")
 
 
 def similar(a) -> None:
@@ -81,8 +113,8 @@ def similar(a) -> None:
     d = normal.predict(normal.frame(fares, normal.traits(fares, flows, t100, tables.load_cities())))
     d.to_parquet(config.TABLES / "normal.parquet", index=False)
     r = Results.load()
-    r.drop("passes.", "clean.", "normal.", "review.", "late.", "allegiant.")
-    report.register_passes(r, tables.load_counts(clean=True), fares, tables.load())
+    r.drop("near_zero.", "clean.kept", "normal.", "review.", "late.", "allegiant.")
+    report.register_near_zero(r, tables.load_counts(clean=True), tables.load_zeros(), fares, tables.load())
     report.register_normal(r, d)
     report.register_windows(r, fares, flows, t100, config.connect())
     r.save()
@@ -95,7 +127,7 @@ def results(a) -> None:
 
 
 def check(a) -> None:
-    bad = [p.name for p in sorted(config.FORECASTS.glob("*")) if p.is_dir() and not saved.check(int(p.name.replace("-", "")))]
+    bad = [p.name for p in sorted(config.FORECASTS.glob("*")) if p.is_dir() and not saved.check(p.name)]
     bad += [p.name for p, text in pages(Results.load()).items() if not p.exists() or p.read_text(encoding="utf-8") != text]
     if bad:
         sys.exit(f"does not match: {', '.join(bad)}")
@@ -105,7 +137,7 @@ def check(a) -> None:
 def main() -> None:
     p = argparse.ArgumentParser(prog="python -m fares", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(required=True)
-    for name, f in (("fetch", fetch), ("tables", build), ("test", test), ("forecast", forecast), ("normal", similar), ("results", results), ("check", check)):
+    for name, f in (("fetch", fetch), ("tables", build), ("test", test), ("forecast", forecast), ("grade", grades), ("rehearse", rehearse), ("normal", similar), ("results", results), ("check", check)):
         s = sub.add_parser(name)
         s.set_defaults(run=f)
         if name == "fetch":
@@ -113,5 +145,10 @@ def main() -> None:
         if name == "forecast":
             s.add_argument("month", type=int)
             s.add_argument("release")
+            s.add_argument("--name", help="the folder's name, if it is not the month's")
+            s.add_argument("--table", choices=("first", "clean"), default="clean")
+            s.add_argument("--why", default="The month's forecast.")
+        if name == "rehearse":
+            s.add_argument("month", type=int)
     a = p.parse_args()
     a.run(a)
