@@ -1,0 +1,26 @@
+title: Price review
+about: The routes at each U.S. airline where fares are furthest from what similar routes cost, by percentage and by dollars.
+scripts: review.js
+---
+<h1>Routes worth a look</h1>
+<p class="short"><b>In short.</b> For {{ review.compared }} airline routes, I compared what people paid in July to September 2026 with what similar routes cost. These are the ones furthest from normal in either direction, and a big gap doesn't mean the price is wrong.</p>
+
+<form class="pick" id="filters" autocomplete="off">
+<div class="field"><span>Furthest from normal</span><div class="switch"><button type="button" id="by-percent" aria-pressed="true">In percent</button><button type="button" id="by-dollars" aria-pressed="false">In dollars</button></div></div>
+<label for="airline">Airline<select id="airline"><option value="">All airlines</option>[[ airline_options ]]</select></label>
+</form>
+<p id="count" class="quiet" aria-live="polite">The 25 routes furthest from normal at each airline, in percent.</p>
+[[ review_table ]]
+<p class="source">Source: Bureau of Transportation Statistics, Origin and Destination Survey (DB1C). Fares are averages each way over July to September 2026, taxes included. Dollars are estimated for all passengers over those three months. "New" means the airline didn't have enough tickets on the route a year earlier.</p>
+
+<h2>Why a fare can be far from normal for a good reason</h2>
+<ul>
+<li><b>The cabin isn't in the file.</b> New York JFK to Los Angeles and San Francisco top the dollar list, and those planes have a lot of first class seats.</li>
+<li><b>New routes often open on sale.</b> They look low until the sale ends.</li>
+<li><b>The day and time aren't in the file either.</b> A route flown only on busy days will look high.</li>
+</ul>
+<p>These gaps tend to last. Of the listed routes that also flew a year earlier, {{ review.same_side }} were on the same side of normal then.</p>
+
+<h2>How normal is worked out</h2>
+<p>A model predicts each fare from distance, month, booking window, the airlines on the route, seats, airport size and how much of the traffic is vacation travel. It never sees the route it's predicting. On routes it hadn't seen, it missed by {{ normal.trees }} on average, against {{ normal.curve }} for a plain curve of fare against distance. A gap smaller than that is ordinary.</p>
+<p>Download <a href="downloads/routes_against_normal.csv">every route</a> or <a href="downloads/routes_by_dollars.csv">the dollar list</a>.</p>

@@ -108,6 +108,22 @@ def fetch_index(name: str, first: int, last: int) -> pd.DataFrame:
     return pd.DataFrame(rows, columns=["series", "month", "value", "preliminary"]).sort_values("month", ignore_index=True)
 
 
+def refresh_series(first: int, last: int, today: dt.date | None = None) -> bool:
+    """Bring both price indexes up to date in the committed file. BLS revises the producer index for four months, so
+    a changed value replaces the old one. Fuel stays as it is, because no forecast uses it. True if anything changed."""
+    old = series().set_index(["series", "month"])
+    new = pd.concat([fetch_index(n, first, last) for n in INDEXES]).set_index(["series", "month"])
+    was = old.reindex(new.index)
+    moved = new[(was.value != new.value) | (was.preliminary.astype("boolean").fillna(True) != new.preliminary)]
+    if not len(moved):
+        return False
+    d = pd.concat([old.drop(moved.index, errors="ignore"), moved.assign(read=(today or dt.date.today()).isoformat())]).reset_index()
+    order = list(dict.fromkeys(old.reset_index().series))
+    d = d.assign(o=d.series.map(order.index)).sort_values(["o", "month"]).drop(columns="o")
+    config.save_text(SERIES, d[["series", "month", "value", "preliminary", "read"]].to_csv(index=False, lineterminator="\n"))
+    return True
+
+
 def series() -> pd.DataFrame:
     """Fuel and both indexes by month: series, month, value, preliminary, read."""
     return pd.read_csv(SERIES)

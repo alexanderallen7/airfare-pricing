@@ -1,0 +1,30 @@
+title: Airfare forecasts, saved before the government publishes the real fares
+about: A forecast of next month's U.S. airfares by airline, route and how early people buy, saved with proof of its date and graded in public.
+---
+<h1>Next month's airfares, forecast before they're published</h1>
+<p class="short"><b>In short.</b> I forecast what people will pay for U.S. flights each month, and save the forecast before the government publishes the real fares. {{ current.which }}</p>
+
+[[ home_chart ]]
+
+<div class="findings">
+<section class="finding">
+<h2>Buying in the last three weeks cost about {{ up windows.late_over_middle }} more</h2>
+<p>That's next to buying 22 to 90 days ahead, on the same airline, route and month. Going even earlier didn't help: tickets bought 91 days or more ahead cost about the same as those bought 22 to 90 days ahead. Allegiant is the exception, where late buyers paid less. <a href="routes.html">See the fares on one route</a>.</p>
+</section>
+<section class="finding">
+<h2>In a nine-month test, the model beat last month's fare by a little</h2>
+<p>Over January to September 2026 the model missed by {{ clean.test.all.regression }} on average, and guessing that fares stay where they were missed by {{ clean.test.all.last_month }}. {{ scores.note }} <a href="forecasts.html">See the forecasts and scores</a>.</p>
+</section>
+<section class="finding">
+<h2>When a new airline joined a route, the others got cheaper</h2>
+<p>On {{ rivals.new_entry.late.routes }} routes, the other airlines' fares fell {{ down rivals.new_entry.late }} for late buyers and {{ down rivals.new_entry.middle }} for people buying 22 to 90 days ahead, compared with similar routes where nothing changed. <a href="rivals.html">See what happened, and what happened after Spirit stopped flying</a>.</p>
+</section>
+</div>
+
+<h2>What else is here</h2>
+<ul>
+<li><a href="review.html">Price review</a>: the routes at each airline where fares are furthest from what similar routes cost.</li>
+<li><a href="simulator.html">Simulator</a>: sell one made-up flight with three ways of setting the fare.</li>
+<li><a href="planner.html">Test planner</a>: how many routes and weeks an airline would need to test a price change.</li>
+<li><a href="methods.html">Methods</a>: how it all works, its limits, and an Excel workbook you can download.</li>
+</ul>

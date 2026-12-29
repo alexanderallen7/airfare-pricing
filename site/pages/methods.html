@@ -1,0 +1,48 @@
+title: Methods, limits and downloads
+about: How the airfare forecasts and comparisons work, what they leave out, and the files behind them.
+---
+<h1>How it works, and what to download</h1>
+<p class="short"><b>In short.</b> Everything here comes from {{ clean.kept }} real tickets the government released for [[ month_range ]]. I wrote down the rules before looking at results, and every change since is logged with whether I'd already seen a result.</p>
+
+<h2>Downloads</h2>
+<ul>
+<li><a href="downloads/Route_Pricing_Workbook.xlsx">Route pricing workbook</a> (Excel, 3 MB): pick an airline and route, see why its revenue changed, and try new fares. {{ workbook.compared }} of its numbers were checked against Python.</li>
+<li><a href="downloads/routes_against_normal.csv">Every route next to its normal fare</a> (CSV)</li>
+<li><a href="downloads/results.json">Every number on this site</a>, with the function that made it (JSON)</li>
+<li>The saved forecasts are on the <a href="forecasts.html">Forecasts page</a>.</li>
+<li>The <a href="https://github.com/alexanderallen7/airfare-pricing/blob/main/docs/plan.md">plan and its log of changes</a> are on GitHub.</li>
+</ul>
+
+<h2>Airline pricing on one page</h2>
+<ul>
+<li><b>Same seat, many prices.</b> An airline sells the seats on a flight at several fares and opens or closes them as the date gets closer. The person next to you may have paid half as much.</li>
+<li><b>Booking window.</b> How long before the trip a ticket was bought. The government's file has three: up to 21 days, 22 to 90 days, and 91 days or more. People who buy late are more often traveling for work and care less about price.</li>
+<li><b>Load factor.</b> The share of seats filled. An empty seat earns nothing once the door closes, and a seat sold too cheaply can't be sold again to someone who'd have paid more.</li>
+<li><b>Elasticity.</b> How much passengers drop when the price goes up 1%. Below 1, a higher fare brings in more money. Above 1, it brings in less.</li>
+<li><b>Price, mix and volume.</b> Revenue on a route can change because fares moved, because more people bought early or late, or because there were more people. The workbook splits any route that way.</li>
+</ul>
+
+<h2>The forecast</h2>
+<p>A forecast covers one airline, one route and one booking window for one month. The change from last month has two parts. One is the airline's: what its fares did a year earlier, and what two government price indexes say about the month. Those indexes come out before the tickets do. The other is the route's own, from a regression on ten inputs such as how full its flights ran at this time in past years.</p>
+<p>I picked that model on late 2025, before scoring any month of 2026. Two other methods are saved in each forecast file and get graded too.</p>
+
+<h2>How the numbers are checked</h2>
+<ul>
+<li>One test replaces everything after a forecast's cutoff with random numbers and makes sure no forecast changes.</li>
+<li>Another scrambles a route's own fares and makes sure its normal fare doesn't move.</li>
+<li>I tried the grading on September 2026 before October needed it, and it gave the same score as the test: {{ rehearsal.202609.clean.model }}.</li>
+<li>Every number on this site comes from one file the code writes. The build stops if a number is missing.</li>
+</ul>
+
+<h2>Limits</h2>
+<ul>
+<li>Fares are what people paid, taxes included, without bag or seat fees. That makes Allegiant, Frontier and Breeze look cheaper than a trip with bags would be.</li>
+<li>Only nonstop trips on one airline count: one-way tickets, and half of each round trip.</li>
+<li>Award tickets, passes and a small group of very expensive tickets the government marks are left out.</li>
+<li>The file has no travel day, time, cabin or flight number. It can't show how a single flight's price changed.</li>
+<li>The data starts in July 2025, so the model has seen most months of the year only once.</li>
+<li>No average here rests on fewer than 50 sampled tickets, so small routes are missing.</li>
+</ul>
+
+<h2>Who did related work first</h2>
+<p><a href="https://doi.org/10.2139/ssrn.7166900">Alexander Luttmann</a> used these same tickets to show how fares rise as a trip gets closer. <a href="https://dx.doi.org/10.2139/ssrn.7191701">Donna and Guler</a> studied Spirit's shutdown. The simulator's third method goes back to Gallego and van Ryzin (1994), and the closest real study of it is by <a href="https://cowles.yale.edu/sites/default/files/2022-09/d2103-r.pdf">Kevin Williams</a>. The ranges for how people respond to price come from Gillen, Morrison and Stewart, as reported by InterVISTAS for the International Air Transport Association.</p>

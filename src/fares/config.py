@@ -15,7 +15,7 @@ FORECASTS = ROOT / "forecasts"              # saved forecasts, committed and nev
 RESULTS_JSON = ROOT / "results" / "results.json"
 RESULTS_MD = ROOT / "RESULTS.md"
 
-MIN_FREE_GB = 20                            # stop rather than fill the laptop's drive
+MIN_FREE_GB = float(os.environ.get("FARES_MIN_FREE_GB", 20))      # stop rather than fill the laptop's drive. A rented runner is smaller
 
 
 def save_text(path: Path, text: str, tries: int = 6, wait: float = 0.1) -> None:

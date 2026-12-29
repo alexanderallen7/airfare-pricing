@@ -1,0 +1,25 @@
+title: Rivals and fares
+about: What happened to other airlines' fares when a new airline joined a route, when one left, and after Spirit stopped flying.
+---
+<h1>When a rival comes or goes</h1>
+<p class="short"><b>In short.</b> When a new airline started a route, the airlines already there got cheaper for people buying up to 90 days ahead. After Spirit stopped flying on May 2, 2026, the other airlines on its routes didn't clearly raise fares more than they did elsewhere.</p>
+
+[[ rivals_chart ]]
+
+<h2>A new airline arrives</h2>
+<p>On {{ rivals.new_entry.late.routes }} routes, other airlines' fares fell {{ down rivals.new_entry.late }} for late buyers and {{ down rivals.new_entry.middle }} for people buying 22 to 90 days ahead. People who bought even earlier saw no clear change. The drop came in the month the new airline started and was still there months later.</p>
+[[ entry_months ]]
+<p>This only counts airlines that weren't on the route a year earlier. Airlines that come back every season are a different story: when they return, other airlines' fares don't fall, probably because they come back when demand is high.</p>
+
+<h2>An airline leaves</h2>
+<p>When an airline left for good, late fares at the others ended up {{ up rivals.lasting_exit.late }} higher than on similar routes. I wouldn't credit that to the airline leaving, because late fares on those routes were already climbing faster before it left.</p>
+
+<h2>Spirit</h2>
+<p>I compared July to September 2026 with the same months of 2025, on {{ rivals.spirit.late.routes }} routes where Spirit had been flying. Fares rose a lot everywhere, and jet fuel had gone from {{ demand.fuel.202601 }} a gallon in January to {{ demand.fuel.202604 }} in April. So the question is whether they rose more on Spirit's old routes.</p>
+[[ spirit_table ]]
+<p>The like-for-like differences are small and every interval includes zero. The data can't rule out a rise of several percent either, so this is "not clear" and not "nothing happened."</p>
+<p>People on those routes did end up paying more on average, because Spirit's cheap tickets were gone. With Spirit's own tickets counted, the average fare for people buying 22 to 90 days ahead rose {{ up rivals.spirit_route.middle }} more than on similar routes.</p>
+<p>Late buyers weren't hit harder than early ones. The gap between the two was {{ rivals.spirit.late_less_early }} (95% interval {{ rivals.spirit.late_less_early.interval }}). For tickets bought 22 days or more ahead, Spirit's routes were already moving differently the winter before, so those two rows are weaker evidence. <a href="https://dx.doi.org/10.2139/ssrn.7191701">Donna and Guler</a> studied the shutdown with older quarterly data and found the cheapest fares rose while the average didn't.</p>
+
+<h2>How the comparison works</h2>
+<p>Each route that changed is compared with routes where the same airlines kept flying, after allowing for airline, distance, vacation traffic and size. Routes between the same two cities as a changed one are left out. The intervals come from redrawing whole routes 500 times. I also checked whether the two groups were moving together before the change, and say so in the table where they weren't.</p>

@@ -212,6 +212,35 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `clean.test.second.steady` | 8.14% | `report.register_test` | August and September 2026 |
 | `clean.test.second.trees` | 6.52% | `report.register_test` | August and September 2026 |
 
+## current
+
+| Key | Shown as | Made by | Note |
+|---|---|---|---|
+| `current.all.change` | +3.6% | `sitedata.register` |  |
+| `current.all.fare` | $274 | `sitedata.register` | weighted by last month's passengers |
+| `current.all.last_month` | $265 | `sitedata.register` | weighted by last month's passengers |
+| `current.due_on` | January 15, 2027 | `sitedata.register` |  |
+| `current.early.change` | +1.2% | `sitedata.register` |  |
+| `current.early.fare` | $236 | `sitedata.register` | weighted by last month's passengers |
+| `current.early.last_month` | $233 | `sitedata.register` | weighted by last month's passengers |
+| `current.groups` | 9,707 | `sitedata.register` | one airline, one route, one booking window |
+| `current.last_month_short` | September | `sitedata.register` |  |
+| `current.late.change` | +3.0% | `sitedata.register` |  |
+| `current.late.fare` | $326 | `sitedata.register` | weighted by last month's passengers |
+| `current.late.last_month` | $316 | `sitedata.register` | weighted by last month's passengers |
+| `current.middle.change` | +5.0% | `sitedata.register` |  |
+| `current.middle.fare` | $226 | `sitedata.register` | weighted by last month's passengers |
+| `current.middle.last_month` | $215 | `sitedata.register` | weighted by last month's passengers |
+| `current.month_name` | October 2026 | `sitedata.register` |  |
+| `current.month_short` | October | `sitedata.register` |  |
+| `current.name` | 2026-10-clean | `sitedata.register` |  |
+| `current.proof` | waiting for a Bitcoin block | `sitedata.register` |  |
+| `current.routes` | 2,904 | `sitedata.register` | airport pairs |
+| `current.saved_on` | December 28, 2026 | `sitedata.register` |  |
+| `current.sha256` | cd869b88f31588d2ea4a8b8bf67a8c2c2d667096ce8ad98d1c737b8593a982f5 | `sitedata.register` |  |
+| `current.when` | The real fares should be out around January 15, 2027. | `sitedata.register` |  |
+| `current.which` | The current one is for October 2026, with the real fares expected around January 15, 2027. | `sitedata.register` |  |
+
 ## data
 
 | Key | Shown as | Made by | Note |
@@ -561,6 +590,71 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `late.others` | 11 | `report.register_windows` | airlines other than Allegiant |
 | `late.others_high` | 70% | `report.register_windows` | the largest |
 | `late.others_low` | 28% | `report.register_windows` | the smallest of their gaps |
+
+## monthly
+
+| Key | Shown as | Made by | Note |
+|---|---|---|---|
+| `monthly.202507.all` | $212 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202507.early` | $219 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202507.late` | $240 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202507.middle` | $177 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202508.all` | $207 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202508.early` | $203 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202508.late` | $245 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202508.middle` | $165 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202509.all` | $212 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202509.early` | $195 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202509.late` | $253 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202509.middle` | $168 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202510.all` | $217 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202510.early` | $191 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202510.late` | $256 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202510.middle` | $180 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202511.all` | $230 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202511.early` | $220 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202511.late` | $260 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202511.middle` | $201 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202512.all` | $237 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202512.early` | $249 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202512.late` | $264 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202512.middle` | $207 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202601.all` | $229 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202601.early` | $226 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202601.late` | $265 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202601.middle` | $180 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202602.all` | $237 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202602.early` | $236 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202602.late` | $273 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202602.middle` | $193 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202603.all` | $256 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202603.early` | $261 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202603.late` | $289 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202603.middle` | $218 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202604.all` | $249 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202604.early` | $242 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202604.late` | $288 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202604.middle` | $213 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202605.all` | $252 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202605.early` | $228 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202605.late` | $294 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202605.middle` | $211 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202606.all` | $267 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202606.early` | $258 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202606.late` | $301 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202606.middle` | $232 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202607.all` | $262 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202607.early` | $251 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202607.late` | $295 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202607.middle` | $225 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202608.all` | $258 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202608.early` | $235 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202608.late` | $302 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202608.middle` | $209 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202609.all` | $265 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202609.early` | $233 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202609.late` | $316 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
+| `monthly.202609.middle` | $215 | `sitedata.by_month` | average fare each way, over groups with at least 100 sampled passengers |
 
 ## near_zero
 
@@ -1087,6 +1181,13 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `rivals.spirit_travelers.middle.interval` | -9.2% to -0.5% | `rivals.average` | 95%, from 500 redraws of whole routes |
 | `rivals.spirit_travelers.middle.routes` | 118 | `rivals.average` | routes that changed |
 
+## scores
+
+| Key | Shown as | Made by | Note |
+|---|---|---|---|
+| `scores.graded` | 0 | `sitedata.register` | main forecasts graded so far |
+| `scores.note` | No saved forecast has been graded yet. The first grade comes when October 2026's tickets are out. | `sitedata.register` |  |
+
 ## sim
 
 | Key | Shown as | Made by | Note |
@@ -1150,6 +1251,41 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `sim.middle.seats_over_fixed` | +5.7% | `simulate.solve` | simulated: average revenue |
 | `sim.middle.seats_over_ladder` | +1.1% | `simulate.solve` | simulated: average revenue |
 | `sim.seats` | 128 | `report.flight_settings` | average seats on a domestic flight, 202510 to 202609 |
+
+## windows
+
+| Key | Shown as | Made by | Note |
+|---|---|---|---|
+| `windows.AA.early_over_middle` | +1% | `sitedata.register_same_route` | 4,352 routes and months |
+| `windows.AA.late_over_middle` | +38% | `sitedata.register_same_route` | 4,352 routes and months |
+| `windows.AS.early_over_middle` | -1% | `sitedata.register_same_route` | 2,930 routes and months |
+| `windows.AS.late_over_middle` | +35% | `sitedata.register_same_route` | 2,930 routes and months |
+| `windows.B6.early_over_middle` | -2% | `sitedata.register_same_route` | 1,868 routes and months |
+| `windows.B6.late_over_middle` | +38% | `sitedata.register_same_route` | 1,868 routes and months |
+| `windows.DL.early_over_middle` | -1% | `sitedata.register_same_route` | 4,972 routes and months |
+| `windows.DL.late_over_middle` | +46% | `sitedata.register_same_route` | 4,972 routes and months |
+| `windows.F9.early_over_middle` | +9% | `sitedata.register_same_route` | 1,120 routes and months |
+| `windows.F9.late_over_middle` | +30% | `sitedata.register_same_route` | 1,120 routes and months |
+| `windows.G4.early_over_middle` | +54% | `sitedata.register_same_route` | 597 routes and months |
+| `windows.G4.late_over_middle` | -22% | `sitedata.register_same_route` | 597 routes and months |
+| `windows.MX.early_over_middle` | -8% | `sitedata.register_same_route` | 897 routes and months |
+| `windows.MX.late_over_middle` | +23% | `sitedata.register_same_route` | 897 routes and months |
+| `windows.NK.early_over_middle` | +7% | `sitedata.register_same_route` | 345 routes and months |
+| `windows.NK.late_over_middle` | +43% | `sitedata.register_same_route` | 345 routes and months |
+| `windows.SY.early_over_middle` | -17% | `sitedata.register_same_route` | 491 routes and months |
+| `windows.SY.late_over_middle` | +20% | `sitedata.register_same_route` | 491 routes and months |
+| `windows.UA.early_over_middle` | -0% | `sitedata.register_same_route` | 3,930 routes and months |
+| `windows.UA.late_over_middle` | +36% | `sitedata.register_same_route` | 3,930 routes and months |
+| `windows.WN.early_over_middle` | +2% | `sitedata.register_same_route` | 7,070 routes and months |
+| `windows.WN.late_over_middle` | +63% | `sitedata.register_same_route` | 7,070 routes and months |
+| `windows.XP.early_over_middle` | -11% | `sitedata.register_same_route` | 288 routes and months |
+| `windows.XP.late_over_middle` | +37% | `sitedata.register_same_route` | 288 routes and months |
+| `windows.early.fare` | $228 | `sitedata.register_same_route` | same airline, route and month in all three windows, 28,880 of them |
+| `windows.early_over_middle` | 0.0% | `sitedata.register_same_route` | gap between 91 or more days ahead and 22 to 90, either way |
+| `windows.early_over_middle.most` | 6% | `sitedata.register_same_route` | the largest gap in any month, either way |
+| `windows.late.fare` | $325 | `sitedata.register_same_route` | same airline, route and month in all three windows, 28,880 of them |
+| `windows.late_over_middle` | 42% | `sitedata.register_same_route` | how much more, bought 0 to 21 days ahead against 22 to 90 |
+| `windows.middle.fare` | $228 | `sitedata.register_same_route` | same airline, route and month in all three windows, 28,880 of them |
 
 ## workbook
 

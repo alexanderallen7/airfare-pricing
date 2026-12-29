@@ -13,12 +13,16 @@
   rivals                   compare fares where an airline came or left, and where Spirit stopped flying
   planner                  work out how many routes and weeks a price test needs
   workbook                 write the Excel workbook, and compare its formulas with Python (needs desktop Excel)
+  routes                   write every route's fares by month for the site, and compare booking windows on the same route
   results                  write RESULTS.md and README.md from the registry
+  site                     build the website into _site
+  update                   the monthly job: look for the next ticket file, grade, forecast the month after, rebuild the pages and site
   check                    check saved forecasts against their records, and the pages against the registry
 """
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import io
 import subprocess
 import sys
@@ -26,7 +30,7 @@ from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 
 import pandas as pd
 
-from . import ahead, bts, config, demand, grade, grading, models, normal, outside, report, saved, tables
+from . import ahead, bts, config, demand, grade, grading, models, normal, outside, report, saved, sitedata, tables
 from .results import Results, fill
 
 TEMPLATE = config.ROOT / "docs" / "README.template.md"
@@ -35,12 +39,12 @@ README = config.ROOT / "README.md"
 
 def known(table: str = "first") -> ahead.Known:
     """Everything the forecasts use, on the first table of fares or the clean one."""
-    clean, t100 = table == "clean", outside.t100(2022)
+    clean, t100 = table == "clean", outside.t100(2022, max(tables.on_record()) // 100)
     return ahead.Known(tables.load(clean=clean), normal.one_code(t100) if clean else t100, outside.wide())
 
 
 def pages(r: Results) -> dict:
-    return {config.RESULTS_MD: r.markdown(), README: fill(TEMPLATE.read_text(encoding="utf-8"), r)}
+    return {config.RESULTS_MD: r.markdown(), README: fill(TEMPLATE.read_text(encoding="utf-8").replace("[[ scores ]]", sitedata.scores_markdown()), r)}
 
 
 def fetch(a) -> None:
@@ -77,10 +81,14 @@ def test(a) -> None:
     r.save()
 
 
+def uncommitted() -> str:
+    """Changes to anything a forecast is made from. Its record names a commit, so these have to be in one first."""
+    return subprocess.run(["git", "status", "--porcelain", "src", "inputs", "releases", "docs/plan.md"], cwd=config.ROOT, capture_output=True, text=True, check=True).stdout
+
+
 def forecast(a) -> None:
-    dirty = subprocess.run(["git", "status", "--porcelain", "src", "inputs", "releases", "docs/plan.md"], cwd=config.ROOT, capture_output=True, text=True, check=True).stdout
-    if dirty:
-        sys.exit(f"commit these first, so the record points at the code that made the forecast:\n{dirty}")
+    if uncommitted():
+        sys.exit(f"commit these first, so the record points at the code that made the forecast:\n{uncommitted()}")
     k, name = known(a.table), a.name or saved.named(a.month)
     past = pd.read_parquet(report.WALKS[a.table])
     choice = grade.decide(past[past.month.isin(report.TEST)])["publish"]
@@ -112,7 +120,7 @@ def stamps(a) -> None:
             path = saved.folder(e["name"]) / name
             if not stamp.proof(path).exists():
                 print(e["name"], name, "sent to", len(stamp.stamp(path)), "servers")
-            done = stamp.upgrade(path)
+            done = bool(stamp.blocks(path)) or stamp.upgrade(path)
             print(e["name"], name, "in the blockchain" if done else "waiting for a block")
 
 
@@ -187,11 +195,39 @@ def flight(a) -> None:
     r.save()
 
 
+def by_route(a) -> None:
+    fares = tables.load(clean=True)
+    sitedata.write(fares, report.NAMES, pd.read_csv(report.ROUTES))
+    r = Results.load()
+    r.drop("windows.")
+    sitedata.register_same_route(r, fares, report.NAMES)
+    r.save()
+
+
+def monthly(a) -> None:
+    from . import update
+    update.run(push=a.push, tidy=a.tidy, file=a.file, today=a.today)
+
+
+def site(a) -> None:
+    from . import site as s
+    print(*(p.name for p in s.build()), "in", s.OUT)
+
+
+def _proof(name: str) -> str | None:
+    """The first Bitcoin block a forecast's proof leads to, once it has one."""
+    from . import stamp
+    path = saved.folder(name) / "forecast.csv"
+    found = stamp.blocks(path) if stamp.proof(path).exists() else []
+    return f"in Bitcoin block {min(h for h, _ in found):,}" if found else None
+
+
 def results(a) -> None:
     r = Results.load()
-    r.drop("forecast.")
+    r.drop("forecast.", "current.", "monthly.", "scores.")
     for e in saved.index():
         report.register_forecast(r, e["name"])
+    sitedata.register(r, _proof(sitedata.current()["name"]))
     r.save()
     for path, text in pages(Results.load()).items():
         config.save_text(path, text)
@@ -214,7 +250,7 @@ def check(a) -> None:
 def main() -> None:
     p = argparse.ArgumentParser(prog="python -m fares", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(required=True)
-    for name, f in (("fetch", fetch), ("tables", build), ("test", test), ("forecast", forecast), ("grade", grades), ("stamp", stamps), ("rehearse", rehearse), ("normal", similar), ("demand", response), ("simulate", flight), ("rivals", comings), ("planner", plan), ("workbook", book), ("results", results), ("check", check)):
+    for name, f in (("fetch", fetch), ("tables", build), ("test", test), ("forecast", forecast), ("grade", grades), ("stamp", stamps), ("rehearse", rehearse), ("normal", similar), ("demand", response), ("simulate", flight), ("rivals", comings), ("planner", plan), ("workbook", book), ("routes", by_route), ("results", results), ("site", site), ("update", monthly), ("check", check)):
         s = sub.add_parser(name)
         s.set_defaults(run=f)
         if name == "fetch":
@@ -227,6 +263,11 @@ def main() -> None:
             s.add_argument("--why", default="The month's forecast.")
         if name == "workbook":
             s.add_argument("--routes", type=int, default=400, help="how many routes to compare with Python")
+        if name == "update":
+            s.add_argument("--push", action="store_true", help="push the commits it makes")
+            s.add_argument("--tidy", action="store_true", help="delete each ticket file once its tables are built, for a machine with little room")
+            s.add_argument("--file", help="the new ticket file's name, if the search can't find it")
+            s.add_argument("--today", type=dt.date.fromisoformat, default=dt.date.today(), help=argparse.SUPPRESS)
         if name == "rehearse":
             s.add_argument("month", type=int)
     a = p.parse_args()

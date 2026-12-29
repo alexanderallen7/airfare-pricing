@@ -1,0 +1,67 @@
+name: Monthly update
+
+# Looks for the next month's tickets every day. When they land it grades the saved forecast, saves the next one,
+# timestamps it and rebuilds the pages. The same thing from a laptop is: python -m fares update
+
+on:
+  schedule:
+    - cron: "23 14 * * *"
+  workflow_dispatch:
+    inputs:
+      file:
+        description: The new ticket file's name, if the search can't find it
+        required: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      FARES_MEMORY: 4GB
+      FARES_THREADS: "2"
+      FARES_MIN_FREE_GB: "3"
+      FILE: ${{ inputs.file }}
+    outputs:
+      changed: ${{ steps.after.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: |
+            pyproject.toml
+            constraints.txt
+      - name: Install
+        run: pip install -e . -c constraints.txt
+      - name: Name the committer
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          echo "before=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+      - name: Update
+        run: python -m fares update --push --tidy ${FILE:+--file "$FILE"}
+      - name: Did anything change
+        id: after
+        if: always()
+        run: |
+          if [ "$(git rev-parse HEAD)" != "$before" ]; then echo "changed=yes" >> "$GITHUB_OUTPUT"; fi
+
+  site:
+    needs: update
+    if: always() && needs.update.outputs.changed == 'yes'
+    uses: ./.github/workflows/site.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

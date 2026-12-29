@@ -82,9 +82,21 @@ class Results:
         return "\n".join(lines) + "\n"
 
 
-SLOT = re.compile(r"\{\{\s*([\w.\-]+)\s*\}\}")
+SLOT = re.compile(r"\{\{\s*(?:(up|down)\s+)?([\w.\-]+)\s*\}\}")
 
 
 def fill(template: str, results: Results) -> str:
-    """A page from its template. A key that is not registered stops the build."""
-    return SLOT.sub(lambda m: results.text(m[1]), template)
+    """A page from its template. A key that is not registered stops the build.
+
+    {{ up key }} and {{ down key }} print a change without its sign, for a sentence that already says which way it went.
+    If the number went the other way, the build stops.
+    """
+    def one(m: re.Match) -> str:
+        way, key = m.groups()
+        text = results.text(key)
+        if way:
+            if not (results.entries[key]["value"] > 0) == (way == "up") or not re.search(r"[1-9]", text):
+                raise ValueError(f"the page says {key} went {way}, and it is {text}")
+            text = text.lstrip("+-")
+        return text
+    return SLOT.sub(one, template)

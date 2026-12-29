@@ -1202,6 +1202,150 @@
   "text": "6.52%",
   "value": 0.06524477800708749
  },
+ "current.all.change": {
+  "note": "",
+  "source": "sitedata.register",
+  "text": "+3.6%",
+  "value": 0.0359
+ },
+ "current.all.fare": {
+  "note": "weighted by last month's passengers",
+  "source": "sitedata.register",
+  "text": "$274",
+  "value": 274.3
+ },
+ "current.all.last_month": {
+  "note": "weighted by last month's passengers",
+  "source": "sitedata.register",
+  "text": "$265",
+  "value": 264.8
+ },
+ "current.due_on": {
+  "note": "",
+  "source": "sitedata.register",
+  "text": "January 15, 2027",
+  "value": "January 15, 2027"
+ },
+ "current.early.change": {
+  "note": "",
+  "source": "sitedata.register",
+  "text": "+1.2%",
+  "value": 0.0124
+ },
+ "current.early.fare": {
+  "note": "weighted by last month's passengers",
+  "source": "sitedata.register",
+  "text": "$236",
+  "value": 235.83
+ },
+ "current.early.last_month": {
+  "note": "weighted by last month's passengers",
+  "source": "sitedata.register",
+  "text": "$233",
+  "value": 232.94
+ },
+ "current.groups": {
+  "note": "one airline, one route, one booking window",
+  "source": "sitedata.register",
+  "text": "9,707",
+  "value": 9707
+ },
+ "current.last_month_short": {
+  "note": "",
+  "source": "sitedata.register",
+  "text": "September",
+  "value": "September"
+ },
+ "current.late.change": {
+  "note": "",
+  "source": "sitedata.register",
+  "text": "+3.0%",
+  "value": 0.03
+ },
+ "current.late.fare": {
+  "note": "weighted by last month's passengers",
+  "source": "sitedata.register",
+  "text": "$326",
+  "value": 325.61
+ },
+ "current.late.last_month": {
+  "note": "weighted by last month's passengers",
+  "source": "sitedata.register",
+  "text": "$316",
+  "value": 316.13
+ },
+ "current.middle.change": {
+  "note": "",
+  "source": "sitedata.register",
+  "text": "+5.0%",
+  "value": 0.0497
+ },
+ "current.middle.fare": {
+  "note": "weighted by last month's passengers",
+  "source": "sitedata.register",
+  "text": "$226",
+  "value": 225.78
+ },
+ "current.middle.last_month": {
+  "note": "weighted by last month's passengers",
+  "source": "sitedata.register",
+  "text": "$215",
+  "value": 215.08
+ },
+ "current.month_name": {
+  "note": "",
+  "source": "sitedata.register",
+  "text": "October 2026",
+  "value": "October 2026"
+ },
+ "current.month_short": {
+  "note": "",
+  "source": "sitedata.register",
+  "text": "October",
+  "value": "October"
+ },
+ "current.name": {
+  "note": "",
+  "source": "sitedata.register",
+  "text": "2026-10-clean",
+  "value": "2026-10-clean"
+ },
+ "current.proof": {
+  "note": "",
+  "source": "sitedata.register",
+  "text": "waiting for a Bitcoin block",
+  "value": "waiting for a Bitcoin block"
+ },
+ "current.routes": {
+  "note": "airport pairs",
+  "source": "sitedata.register",
+  "text": "2,904",
+  "value": 2904
+ },
+ "current.saved_on": {
+  "note": "",
+  "source": "sitedata.register",
+  "text": "December 28, 2026",
+  "value": "December 28, 2026"
+ },
+ "current.sha256": {
+  "note": "",
+  "source": "sitedata.register",
+  "text": "cd869b88f31588d2ea4a8b8bf67a8c2c2d667096ce8ad98d1c737b8593a982f5",
+  "value": "cd869b88f31588d2ea4a8b8bf67a8c2c2d667096ce8ad98d1c737b8593a982f5"
+ },
+ "current.when": {
+  "note": "",
+  "source": "sitedata.register",
+  "text": "The real fares should be out around January 15, 2027.",
+  "value": false
+ },
+ "current.which": {
+  "note": "",
+  "source": "sitedata.register",
+  "text": "The current one is for October 2026, with the real fares expected around January 15, 2027.",
+  "value": false
+ },
  "data.awards": {
   "note": "under $15 each way",
   "source": "report.register_data",
@@ -3214,6 +3358,366 @@
   "source": "report.register_windows",
   "text": "28%",
   "value": 0.27508958323261457
+ },
+ "monthly.202507.all": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$212",
+  "value": 211.75
+ },
+ "monthly.202507.early": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$219",
+  "value": 218.88
+ },
+ "monthly.202507.late": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$240",
+  "value": 240.27
+ },
+ "monthly.202507.middle": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$177",
+  "value": 176.71
+ },
+ "monthly.202508.all": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$207",
+  "value": 207.46
+ },
+ "monthly.202508.early": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$203",
+  "value": 202.59
+ },
+ "monthly.202508.late": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$245",
+  "value": 245.03
+ },
+ "monthly.202508.middle": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$165",
+  "value": 164.62
+ },
+ "monthly.202509.all": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$212",
+  "value": 212.49
+ },
+ "monthly.202509.early": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$195",
+  "value": 195.04
+ },
+ "monthly.202509.late": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$253",
+  "value": 252.8
+ },
+ "monthly.202509.middle": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$168",
+  "value": 168.32
+ },
+ "monthly.202510.all": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$217",
+  "value": 217.16
+ },
+ "monthly.202510.early": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$191",
+  "value": 191.48
+ },
+ "monthly.202510.late": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$256",
+  "value": 256.34
+ },
+ "monthly.202510.middle": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$180",
+  "value": 180.16
+ },
+ "monthly.202511.all": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$230",
+  "value": 229.71
+ },
+ "monthly.202511.early": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$220",
+  "value": 220.03
+ },
+ "monthly.202511.late": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$260",
+  "value": 260.33
+ },
+ "monthly.202511.middle": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$201",
+  "value": 200.52
+ },
+ "monthly.202512.all": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$237",
+  "value": 236.65
+ },
+ "monthly.202512.early": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$249",
+  "value": 248.63
+ },
+ "monthly.202512.late": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$264",
+  "value": 264.06
+ },
+ "monthly.202512.middle": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$207",
+  "value": 206.77
+ },
+ "monthly.202601.all": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$229",
+  "value": 228.53
+ },
+ "monthly.202601.early": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$226",
+  "value": 226.45
+ },
+ "monthly.202601.late": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$265",
+  "value": 265.26
+ },
+ "monthly.202601.middle": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$180",
+  "value": 179.61
+ },
+ "monthly.202602.all": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$237",
+  "value": 236.54
+ },
+ "monthly.202602.early": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$236",
+  "value": 235.69
+ },
+ "monthly.202602.late": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$273",
+  "value": 273.46
+ },
+ "monthly.202602.middle": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$193",
+  "value": 192.71
+ },
+ "monthly.202603.all": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$256",
+  "value": 255.79
+ },
+ "monthly.202603.early": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$261",
+  "value": 260.66
+ },
+ "monthly.202603.late": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$289",
+  "value": 289.31
+ },
+ "monthly.202603.middle": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$218",
+  "value": 217.71
+ },
+ "monthly.202604.all": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$249",
+  "value": 249.26
+ },
+ "monthly.202604.early": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$242",
+  "value": 242.26
+ },
+ "monthly.202604.late": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$288",
+  "value": 288.17
+ },
+ "monthly.202604.middle": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$213",
+  "value": 212.77
+ },
+ "monthly.202605.all": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$252",
+  "value": 251.7
+ },
+ "monthly.202605.early": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$228",
+  "value": 227.76
+ },
+ "monthly.202605.late": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$294",
+  "value": 294.46
+ },
+ "monthly.202605.middle": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$211",
+  "value": 211.42
+ },
+ "monthly.202606.all": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$267",
+  "value": 267.08
+ },
+ "monthly.202606.early": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$258",
+  "value": 257.8
+ },
+ "monthly.202606.late": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$301",
+  "value": 301.49
+ },
+ "monthly.202606.middle": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$232",
+  "value": 231.89
+ },
+ "monthly.202607.all": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$262",
+  "value": 261.54
+ },
+ "monthly.202607.early": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$251",
+  "value": 251.35
+ },
+ "monthly.202607.late": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$295",
+  "value": 295.16
+ },
+ "monthly.202607.middle": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$225",
+  "value": 224.6
+ },
+ "monthly.202608.all": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$258",
+  "value": 257.51
+ },
+ "monthly.202608.early": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$235",
+  "value": 234.52
+ },
+ "monthly.202608.late": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$302",
+  "value": 301.5
+ },
+ "monthly.202608.middle": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$209",
+  "value": 209.05
+ },
+ "monthly.202609.all": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$265",
+  "value": 264.8
+ },
+ "monthly.202609.early": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$233",
+  "value": 232.94
+ },
+ "monthly.202609.late": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$316",
+  "value": 316.13
+ },
+ "monthly.202609.middle": {
+  "note": "average fare each way, over groups with at least 100 sampled passengers",
+  "source": "sitedata.by_month",
+  "text": "$215",
+  "value": 215.08
  },
  "near_zero.AA.all": {
   "note": "American",
@@ -6362,6 +6866,18 @@
   "text": "118",
   "value": 118
  },
+ "scores.graded": {
+  "note": "main forecasts graded so far",
+  "source": "sitedata.register",
+  "text": "0",
+  "value": 0
+ },
+ "scores.note": {
+  "note": "",
+  "source": "sitedata.register",
+  "text": "No saved forecast has been graded yet. The first grade comes when October 2026's tickets are out.",
+  "value": "No saved forecast has been graded yet. The first grade comes when October 2026's tickets are out."
+ },
  "sim.early.fare": {
   "note": "average fare paid in the window",
   "source": "report.flight_settings",
@@ -6766,6 +7282,186 @@
   "source": "report.flight_settings",
   "text": "128",
   "value": 128
+ },
+ "windows.AA.early_over_middle": {
+  "note": "4,352 routes and months",
+  "source": "sitedata.register_same_route",
+  "text": "+1%",
+  "value": 0.009393375538697235
+ },
+ "windows.AA.late_over_middle": {
+  "note": "4,352 routes and months",
+  "source": "sitedata.register_same_route",
+  "text": "+38%",
+  "value": 0.38153178621490835
+ },
+ "windows.AS.early_over_middle": {
+  "note": "2,930 routes and months",
+  "source": "sitedata.register_same_route",
+  "text": "-1%",
+  "value": -0.005507231665228263
+ },
+ "windows.AS.late_over_middle": {
+  "note": "2,930 routes and months",
+  "source": "sitedata.register_same_route",
+  "text": "+35%",
+  "value": 0.3458438646698738
+ },
+ "windows.B6.early_over_middle": {
+  "note": "1,868 routes and months",
+  "source": "sitedata.register_same_route",
+  "text": "-2%",
+  "value": -0.01909008922931532
+ },
+ "windows.B6.late_over_middle": {
+  "note": "1,868 routes and months",
+  "source": "sitedata.register_same_route",
+  "text": "+38%",
+  "value": 0.37702161719198135
+ },
+ "windows.DL.early_over_middle": {
+  "note": "4,972 routes and months",
+  "source": "sitedata.register_same_route",
+  "text": "-1%",
+  "value": -0.010804394073415602
+ },
+ "windows.DL.late_over_middle": {
+  "note": "4,972 routes and months",
+  "source": "sitedata.register_same_route",
+  "text": "+46%",
+  "value": 0.4582767202689797
+ },
+ "windows.F9.early_over_middle": {
+  "note": "1,120 routes and months",
+  "source": "sitedata.register_same_route",
+  "text": "+9%",
+  "value": 0.08906679852698995
+ },
+ "windows.F9.late_over_middle": {
+  "note": "1,120 routes and months",
+  "source": "sitedata.register_same_route",
+  "text": "+30%",
+  "value": 0.3012281090675768
+ },
+ "windows.G4.early_over_middle": {
+  "note": "597 routes and months",
+  "source": "sitedata.register_same_route",
+  "text": "+54%",
+  "value": 0.54169947900583
+ },
+ "windows.G4.late_over_middle": {
+  "note": "597 routes and months",
+  "source": "sitedata.register_same_route",
+  "text": "-22%",
+  "value": -0.21946086066782755
+ },
+ "windows.MX.early_over_middle": {
+  "note": "897 routes and months",
+  "source": "sitedata.register_same_route",
+  "text": "-8%",
+  "value": -0.08398273050912008
+ },
+ "windows.MX.late_over_middle": {
+  "note": "897 routes and months",
+  "source": "sitedata.register_same_route",
+  "text": "+23%",
+  "value": 0.22515388081062215
+ },
+ "windows.NK.early_over_middle": {
+  "note": "345 routes and months",
+  "source": "sitedata.register_same_route",
+  "text": "+7%",
+  "value": 0.06629937809934572
+ },
+ "windows.NK.late_over_middle": {
+  "note": "345 routes and months",
+  "source": "sitedata.register_same_route",
+  "text": "+43%",
+  "value": 0.42514218861028574
+ },
+ "windows.SY.early_over_middle": {
+  "note": "491 routes and months",
+  "source": "sitedata.register_same_route",
+  "text": "-17%",
+  "value": -0.1662709276982839
+ },
+ "windows.SY.late_over_middle": {
+  "note": "491 routes and months",
+  "source": "sitedata.register_same_route",
+  "text": "+20%",
+  "value": 0.19612360058348277
+ },
+ "windows.UA.early_over_middle": {
+  "note": "3,930 routes and months",
+  "source": "sitedata.register_same_route",
+  "text": "-0%",
+  "value": -0.0038644297748416934
+ },
+ "windows.UA.late_over_middle": {
+  "note": "3,930 routes and months",
+  "source": "sitedata.register_same_route",
+  "text": "+36%",
+  "value": 0.3593790428776056
+ },
+ "windows.WN.early_over_middle": {
+  "note": "7,070 routes and months",
+  "source": "sitedata.register_same_route",
+  "text": "+2%",
+  "value": 0.019397170115918794
+ },
+ "windows.WN.late_over_middle": {
+  "note": "7,070 routes and months",
+  "source": "sitedata.register_same_route",
+  "text": "+63%",
+  "value": 0.6310159897396541
+ },
+ "windows.XP.early_over_middle": {
+  "note": "288 routes and months",
+  "source": "sitedata.register_same_route",
+  "text": "-11%",
+  "value": -0.11291778147819576
+ },
+ "windows.XP.late_over_middle": {
+  "note": "288 routes and months",
+  "source": "sitedata.register_same_route",
+  "text": "+37%",
+  "value": 0.37018198452506224
+ },
+ "windows.early.fare": {
+  "note": "same airline, route and month in all three windows, 28,880 of them",
+  "source": "sitedata.register_same_route",
+  "text": "$228",
+  "value": 228.29026497534397
+ },
+ "windows.early_over_middle": {
+  "note": "gap between 91 or more days ahead and 22 to 90, either way",
+  "source": "sitedata.register_same_route",
+  "text": "0.0%",
+  "value": -0.00032719915099321817
+ },
+ "windows.early_over_middle.most": {
+  "note": "the largest gap in any month, either way",
+  "source": "sitedata.register_same_route",
+  "text": "6%",
+  "value": 0.05950280966448007
+ },
+ "windows.late.fare": {
+  "note": "same airline, route and month in all three windows, 28,880 of them",
+  "source": "sitedata.register_same_route",
+  "text": "$325",
+  "value": 325.33580713072377
+ },
+ "windows.late_over_middle": {
+  "note": "how much more, bought 0 to 21 days ahead against 22 to 90",
+  "source": "sitedata.register_same_route",
+  "text": "42%",
+  "value": 0.4246308644215233
+ },
+ "windows.middle.fare": {
+  "note": "same airline, route and month in all three windows, 28,880 of them",
+  "source": "sitedata.register_same_route",
+  "text": "$228",
+  "value": 228.3649858048159
  },
  "workbook.Alaska.passengers": {
   "note": "Alaska, July to September 2026",

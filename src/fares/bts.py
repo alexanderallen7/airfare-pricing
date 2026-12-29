@@ -26,6 +26,7 @@ AGENT = {"User-Agent": "airfare-pricing-study/0.1"}
 NAME = re.compile(r"DB1C\.PUBLIC\.(\d{6})\.REL(\d+)\.(\d{2}[A-Z]{3}\d{4})\.zip")
 TAIL = 65536
 CHUNK = 1 << 20
+MONTHS = ("JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC")
 
 
 @dataclass(frozen=True)
@@ -66,6 +67,26 @@ def newest(names) -> dict[int, Release]:
         if r.month not in out or (r.number, r.date) > (out[r.month].number, out[r.month].date):
             out[r.month] = r
     return dict(sorted(out.items()))
+
+
+def names(month: int, today: dt.date, days: int = 12, numbers: int = 4) -> list[str]:
+    """The names a month's file could have if it was posted in the last few days. The server does not list its files."""
+    dates = [today - dt.timedelta(days=i) for i in range(days + 1)]
+    return [f"DB1C.PUBLIC.{month}.REL{n:02d}.{d.day:02d}{MONTHS[d.month - 1]}{d.year}.zip" for d in dates for n in range(1, numbers + 1)]
+
+
+def look(month: int, today: dt.date, days: int = 12, session=None, base: str = BASE) -> list[Release]:
+    """Ask the server for each name a month's file could have. Returns the releases that are there, first one first."""
+    s = session or requests.Session()
+    s.headers.update(AGENT)
+    found = []
+    for name in names(month, today, days):
+        r = s.head(base + name, timeout=60)
+        if r.status_code == 200:
+            found.append(parse_name(name))
+        elif r.status_code != 404:
+            raise RuntimeError(f"the server answered {r.status_code} when asked for {name}")
+    return sorted(found, key=lambda x: (x.number, x.date))
 
 
 def directory(tail: bytes, total: int) -> list[Member]:
@@ -132,10 +153,12 @@ def unpack(chunks, member: Member, out: Path) -> str:
 
 
 def fetch(release: Release, session=None, base: str = BASE) -> dict:
-    """Download one month's Parquet unless it is here already, and return its record."""
+    """Download one month's Parquet unless it is here already, and return its record. A record is written once, and a
+    file fetched again has to be the same file."""
     record_path = config.RELEASES / (release.file.replace(".zip", ".json"))
-    if release.path.exists() and record_path.exists():
-        return json.loads(record_path.read_text(encoding="utf-8"))
+    old = json.loads(record_path.read_text(encoding="utf-8")) if record_path.exists() else None
+    if release.path.exists() and old:
+        return old
     if shutil.disk_usage(config.ROOT).free < config.MIN_FREE_GB * 1e9:
         raise RuntimeError(f"under {config.MIN_FREE_GB} GB free on the drive, so nothing more is downloaded")
     session = session or requests.Session()
@@ -153,6 +176,11 @@ def fetch(release: Release, session=None, base: str = BASE) -> dict:
     start = data_start(_part(session, url, m.offset, m.offset + 29).content, m.offset)
     with _part(session, url, start, start + m.packed - 1, stream=True) as r:
         sha = unpack(r.iter_content(CHUNK), m, release.path)
+    if old:
+        if old["parquet_sha256"] != sha:
+            release.path.unlink()
+            raise RuntimeError(f"{release.file} is not the file it was on {old['downloaded_at'][:10]}")
+        return old
     record = {**asdict(release), "url": url, "zip_bytes": total, "server_date": head.headers.get("Last-Modified", ""),
               "parquet_bytes": m.size, "downloaded_bytes": m.packed, "parquet_sha256": sha,
               "downloaded_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}

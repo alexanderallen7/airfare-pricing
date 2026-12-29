@@ -1,0 +1,27 @@
+title: Forecasts and scores
+about: The current airfare forecast by booking window, and the score of every past one next to two simple rules.
+---
+<h1>Forecasts and scores</h1>
+<p class="short"><b>In short.</b> My forecast for {{ current.month_name }} is an average fare of {{ current.all.fare }} each way, against {{ current.all.last_month }} in {{ current.last_month_short }}. I saved it on {{ current.saved_on }}, before the government published the month's tickets, and it won't be changed.</p>
+
+<h2>The forecast for {{ current.month_name }}</h2>
+[[ current_table ]]
+<p>Averages use {{ current.last_month_short }}'s passengers. The file has {{ current.groups }} fares on {{ current.routes }} routes, each for one airline, one route and one booking window, with a range around it. {{ current.when }}</p>
+<p>[[ downloads_current ]]. To look up one route, use the <a href="routes.html">Routes page</a>.</p>
+
+<h2>How the scores look so far</h2>
+<p>{{ scores.note }} Until several have been graded, the best guide is a test I ran on January to September 2026. Each month was forecast using only what was public before its tickets came out.</p>
+[[ past_scores ]]
+<p>Two simple rules set the bar. The first says every fare stays where it was last month. The second moves last month's fare by what the airline's fares did at the same time a year earlier, which only works once there's a year of data. The model beat the first by {{ clean.decision.last_month.gap }} on average and the second by {{ clean.decision.moved.gap }}. A perfect forecast would still miss by about {{ clean.scores.unavoidable }}, because each published fare is an average over a sample of tickets.</p>
+<p>The model did slightly worse than last month's fare in April. January was its worst month. It called fares {{ up clean.test.202601.signed }} too high on average, because fares dropped after the holidays and there was no earlier January to learn from.</p>
+
+<h2>Every saved forecast</h2>
+[[ saved_table ]]
+<p>There are two forecasts for October 2026. The first counted tickets that aren't really fares, mostly Frontier's flight pass, so I saved a second one the same day without them and made it the main one. The first stays here and gets graded too.</p>
+
+<h3>How to check the date</h3>
+<p>Each forecast has a proof from <a href="https://opentimestamps.org/">OpenTimestamps</a>, which ties the file to a Bitcoin block from around the time I saved it. Download the forecast and its proof, then drop the proof on that site and choose the forecast when it asks. For the current forecast, the proof is {{ current.proof }}.</p>
+
+<h2>Which airlines are hard to forecast</h2>
+<p>Average miss over the nine test months. Fares move around more at the smaller, low-fare airlines.</p>
+[[ airline_scores ]]

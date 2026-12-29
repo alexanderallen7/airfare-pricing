@@ -49,7 +49,8 @@ def score(forecast: pd.DataFrame, fares: pd.DataFrame) -> dict:
         if rule in out["miss"]:
             c = grade.compare(g, "forecast", rule)
             out[f"against_{rule}"] = {k: c[k] for k in ("gap", "low", "high", "better", "airline_months")}
-    out["by_window"] = {w: {m: miss(q, m) for m in ("forecast", "fare_last_month")} | {"graded": len(q)} for w, q in g.groupby("booking_window")}
+    mean = lambda q, m: float(np.average(q[m], weights=q.pax))                                                # noqa: E731
+    out["by_window"] = {w: {m: miss(q, m) for m in ("forecast", "fare_last_month")} | {"graded": len(q), "average_forecast": mean(q, "forecast"), "average_actual": mean(q, "actual")} for w, q in g.groupby("booking_window")}
     out["by_airline"] = {a: {m: miss(q, m) for m in ("forecast", "fare_last_month")} | {"graded": len(q)} for a, q in g.groupby("airline") if len(q) >= 50}
     return out
 

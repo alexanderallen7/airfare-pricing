@@ -1,0 +1,32 @@
+title: Price test planner
+about: How many routes and weeks a U.S. airline would need to test a price change and trust the answer.
+scripts: planner-page.js
+---
+<h1 class="long">How big would a price test have to be?</h1>
+<p class="short"><b>In short.</b> Passengers on a route swing so much from month to month that a simple test of a $5 price change needs more routes than any of these {{ planner.airlines }} airlines has. Turning the change on and off by week on the same routes cuts that to a few dozen or a few hundred.</p>
+
+<form class="pick" id="settings" autocomplete="off">
+<label for="airline">Airline<select id="airline">[[ planner_options ]]</select></label>
+<label for="dollars">Price change, dollars each way<input type="number" id="dollars" min="1" max="100" step="1" value="5"></label>
+<label for="weeks">Weeks: <output id="weeks-out"></output><input type="range" id="weeks" min="4" max="26" step="2" value="12"></label>
+<label for="case">How sensitive buyers are<select id="case"><option value="low">Less sensitive</option><option value="middle" selected>Middle</option><option value="high">More sensitive</option></select></label>
+<label for="carry">Noise that carries into the next week<select id="carry"><option value="none">None</option><option value="half" selected>Half</option><option value="most">80%</option></select></label>
+</form>
+<p class="answer" id="answer" aria-live="polite">Working it out.</p>
+<div id="needs"></div>
+<figure><figcaption>Routes needed, by how long the test runs</figcaption><p class="under" id="under"></p><div class="chart" id="curve"></div><p class="source">Source: month-to-month changes on each airline's own routes, from the Bureau of Transportation Statistics' ticket survey. Weekly noise is an assumption.</p></figure>
+<noscript><p>The controls need JavaScript. The table below has the answer for a $5 change over 12 weeks.</p></noscript>
+
+<h2>The two designs</h2>
+<ul>
+<li><b>Plain split.</b> Half the routes get the new price. Each route is compared with as many weeks before the test, so 12 weeks of testing also needs the 12 weeks before. Running it longer doesn't keep helping, because routes drift apart over time for their own reasons.</li>
+<li><b>Switchback.</b> Every route turns the new price on one week and off the next, and half of them start with it on. A route is compared with itself, so most of its noise drops out.</li>
+</ul>
+<p>The switchback has a catch. It assumes one week's price doesn't change the next week's sales. If people who see the higher price come back a week later, it will get the answer wrong, and I'd run it in blocks longer than a week.</p>
+
+<h2>A $5 higher price over 12 weeks, at each airline</h2>
+[[ planner_table ]]
+<p>These count a test as big enough if it would find the change 80% of the time, at the usual 5% level. "Passengers lost" is what the middle case expects from a $5 higher price. {{ planner.split_possible }} of the {{ planner.airlines }} airlines have enough routes for the plain split, and {{ planner.switch_possible }} have enough for the switchback.</p>
+
+<h2>Where the noise comes from</h2>
+<p>I measured how much passengers on each airline's routes move from one month to the next, after taking out the airline's average change and the part that comes from the file being a 40% sample. At American it's about {{ planner.AA.passengers.month }} in a month for passengers and {{ planner.AA.fare.month }} for fares. The file is monthly, so how that splits into weeks is an assumption, and the menu above lets you change it. An airline has its own daily numbers and could replace this with the real thing.</p>

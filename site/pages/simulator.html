@@ -1,0 +1,39 @@
+title: Flight simulator
+about: Sell one made-up flight three ways, with one fare, a fare for each booking window, or fares that follow the seats left.
+scripts: simulator.js
+---
+<h1>Sell one flight three ways</h1>
+<p class="short"><b>In short.</b> On a made-up average flight, charging late buyers more earned {{ up sim.middle.ladder_over_fixed }} more than one fare for everyone. Letting the fare follow the seats left added another {{ up sim.middle.seats_over_ladder }}, and how much either helps depends on how sensitive people are to price.</p>
+
+<form class="pick" id="settings" autocomplete="off">
+<label for="case">How sensitive buyers are<select id="case"><option value="low">Less sensitive</option><option value="middle" selected>Middle</option><option value="high">More sensitive</option></select></label>
+<label for="seats">Seats<input type="number" id="seats" min="20" max="400" step="1"></label>
+<label for="full">Seats filled at today's fares: <output id="full-out"></output><input type="range" id="full" min="40" max="98" step="1"></label>
+<label for="late">Share buying in the last 21 days: <output id="late-out"></output><input type="range" id="late" min="5" max="90" step="1"></label>
+<button type="button" id="reset">Back to the average flight</button>
+</form>
+<p class="answer" id="answer" aria-live="polite">Working it out.</p>
+<h2>What each way earns</h2>
+<div id="earns"></div>
+<div id="details"></div>
+<figure><figcaption>The fare when it follows the seats left</figcaption><p class="under">The best fare on each day, for a flight that's emptier or fuller than planned. Days run from 150 before departure to the last one.</p><div class="chart" id="path"></div><p class="source">Simulated. Demand is assumed from published studies and average fares.</p></figure>
+<noscript><p>The controls need JavaScript. The table below has the average flight in all three cases.</p></noscript>
+
+<h2>The average flight in all three cases</h2>
+<p>{{ sim.seats }} seats, {{ sim.full }} of them filled at today's average fares, on sale for 150 days. All of it is simulated.</p>
+[[ sim_table ]]
+
+<h2>What it assumes</h2>
+<ul>
+<li>People arrive at random. Each one has a most they'd pay, and buys if the fare is lower and there's a seat.</li>
+<li>Fares start from what people really paid in each booking window: {{ sim.early.fare }} for 91 days or more, {{ sim.middle.fare }} for 22 to 90 and {{ sim.late.fare }} for the last 21.</li>
+<li>A quarter of flights are slow and a quarter are busy, and the airline doesn't know which kind it has. That's what the seats left can tell it.</li>
+<li>Late buyers care less about price than early ones. The three cases cover the range in published studies.</li>
+<li>It leaves out rivals, connections, refunds, overbooking, cabins and people who wait for a better price.</li>
+</ul>
+<p>The first two ways are the best possible version of each: I tried every fare on a $10 grid. The third is worked out day by day, backward from departure. A real airline can't know its demand this well, so real gains would be smaller. This page gives the same answers as the Python version, and a test checks that.</p>
+
+<h2>I tried to measure how people respond to price, and couldn't</h2>
+<p>The plan was to use jet fuel. When fuel gets expensive, long routes should get pricier than short ones for reasons that have nothing to do with demand. Fuel nearly doubled in early 2026, but fares barely followed it that way from one month to the next, so the estimates are useless:</p>
+[[ demand_table ]]
+<p>Each estimate is the percent change in passengers for a 1% higher fare. The intervals are far too wide, two of the three have the wrong sign or a size nobody would believe, and none meets the strength I set in advance. So the simulator uses ranges from <a href="https://www.iata.org/en/iata-repository/publications/economic-reports/estimating-air-travel-demand-elasticities---by-intervistas">published studies</a> instead.</p>
