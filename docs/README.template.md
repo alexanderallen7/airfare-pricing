@@ -13,7 +13,7 @@ About 11 weeks after each month ends, the U.S. government publishes 40% of the t
 
 I also use the tickets to look at how airlines price: what late buyers pay, which routes look out of line, and what happens when a rival shows up. There are {{ data.tickets_millions }} of them so far, and I use the {{ tickets.kept_millions }} that are simple nonstop trips.
 
-**The current forecast is for {{ current.month_name }}.** I saved and timestamped it on {{ current.saved_on }}, before the government published that month's tickets. {{ current.when }} It covers {{ current.groups }} fares on {{ current.routes }} routes, and they average {{ current.all.fare }} each way, against {{ current.all.last_month }} in {{ current.last_month_short }}. October 2026 also has an earlier forecast from the same day, which is kept, marked superseded and [explained here](docs/details.md#every-saved-forecast).
+**The current forecast is for {{ current.month_name }}.** I saved and timestamped it on {{ current.saved_on }}, and it's been public here since {{ current.public_on }}, before the government released that month's tickets. {{ current.when }} It covers {{ current.groups }} fares on {{ current.routes }} routes, and they average {{ current.all.fare }} each way, against {{ current.all.last_month }} in {{ current.last_month_short }}. October 2026 also has an earlier forecast from the same day, which is kept, marked superseded and [explained here](docs/details.md#every-saved-forecast).
 
 ## What I found
 

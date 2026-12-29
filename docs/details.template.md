@@ -2,7 +2,7 @@
 
 This is the long version of the [README](../README.md): every result with its interval, how the forecast works, how the numbers are checked, and all the limits. The [site](https://alexanderallen7.github.io/airfare-pricing/) has most of it with charts.
 
-**The current forecast is for {{ current.month_name }}.** I saved and timestamped it on {{ current.saved_on }}, before the government published that month's tickets. {{ current.when }} It has {{ current.groups }} fares on {{ current.routes }} routes, each for one airline, one route and one booking window. Together they average {{ current.all.fare }} each way, against {{ current.all.last_month }} in {{ current.last_month_short }} ({{ current.all.change }}).
+**The current forecast is for {{ current.month_name }}.** I saved and timestamped it on {{ current.saved_on }}, and it's been public here since {{ current.public_on }}, before the government released that month's tickets. {{ current.when }} It has {{ current.groups }} fares on {{ current.routes }} routes, each for one airline, one route and one booking window. Together they average {{ current.all.fare }} each way, against {{ current.all.last_month }} in {{ current.last_month_short }} ({{ current.all.change }}).
 
 | Bought | {{ current.last_month_short }} | {{ current.month_short }} forecast | Change |
 |---|---|---|---|

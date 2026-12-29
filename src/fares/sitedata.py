@@ -17,6 +17,7 @@ from .results import Results, fmt_int, fmt_pct, fmt_signed, fmt_usd
 ROUTES = config.ROOT / "results" / "routes.json"
 BY_MONTH = config.ROOT / "results" / "fares_by_month.json"
 WINDOWS = {"21AP": "late", "2290": "middle", "91UP": "early"}
+PUBLIC_SINCE = "2026-12-29"                           # the day the repository went public. A forecast saved later is public the day it is pushed
 WINDOWS_IN_WORDS = {"late": "0 to 21 days ahead", "middle": "22 to 90 days ahead", "early": "91 days or more"}
 LEAST = 50
 MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
@@ -98,7 +99,7 @@ def register(r: Results, proof: str | None) -> None:
     d = json.loads((saved.folder(e["name"]) / "record.json").read_text(encoding="utf-8"))
     month, last = e["month"], A.shift(e["month"], -1)
     for key, text in (("name", e["name"]), ("month_name", month_name(month)), ("month_short", month_name(month, False)), ("last_month_short", month_name(last, False)),
-                      ("saved_on", day(d["saved_at"])), ("due_on", day(d["expected_release"])), ("sha256", d["sha256"]), ("proof", proof or "waiting for a Bitcoin block")):
+                      ("saved_on", day(d["saved_at"])), ("public_on", day(max(d["saved_at"][:10], PUBLIC_SINCE))), ("due_on", day(d["expected_release"])), ("sha256", d["sha256"]), ("proof", proof or "waiting for a Bitcoin block")):
         r.add(f"current.{key}", text, text, src)
     graded = e["name"] in grades()
     r.add("current.which", graded, f"The latest one was for {month_name(month)}, and it has been graded." if graded else f"The current one is for {month_name(month)}, with the real fares expected around {day(d['expected_release'])}.", src)

@@ -13,7 +13,7 @@ About 11 weeks after each month ends, the U.S. government publishes 40% of the t
 
 I also use the tickets to look at how airlines price: what late buyers pay, which routes look out of line, and what happens when a rival shows up. There are 194 million of them so far, and I use the 124 million that are simple nonstop trips.
 
-**The current forecast is for October 2026.** I saved and timestamped it on December 28, 2026, before the government published that month's tickets. The real fares should be out around January 15, 2027. It covers 9,707 fares on 2,904 routes, and they average $274 each way, against $265 in September. October 2026 also has an earlier forecast from the same day, which is kept, marked superseded and [explained here](docs/details.md#every-saved-forecast).
+**The current forecast is for October 2026.** I saved and timestamped it on December 28, 2026, and it's been public here since December 29, 2026, before the government released that month's tickets. The real fares should be out around January 15, 2027. It covers 9,707 fares on 2,904 routes, and they average $274 each way, against $265 in September. October 2026 also has an earlier forecast from the same day, which is kept, marked superseded and [explained here](docs/details.md#every-saved-forecast).
 
 ## What I found
 

@@ -248,6 +248,7 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `current.month_short` | October | `sitedata.register` |  |
 | `current.name` | 2026-10-clean | `sitedata.register` |  |
 | `current.proof` | in Bitcoin block 982,091 | `sitedata.register` |  |
+| `current.public_on` | December 29, 2026 | `sitedata.register` |  |
 | `current.routes` | 2,904 | `sitedata.register` | airport pairs |
 | `current.saved_on` | December 28, 2026 | `sitedata.register` |  |
 | `current.sha256` | cd869b88f31588d2ea4a8b8bf67a8c2c2d667096ce8ad98d1c737b8593a982f5 | `sitedata.register` |  |

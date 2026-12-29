@@ -2,7 +2,7 @@
 
 This is the long version of the [README](../README.md): every result with its interval, how the forecast works, how the numbers are checked, and all the limits. The [site](https://alexanderallen7.github.io/airfare-pricing/) has most of it with charts.
 
-**The current forecast is for October 2026.** I saved and timestamped it on December 28, 2026, before the government published that month's tickets. The real fares should be out around January 15, 2027. It has 9,707 fares on 2,904 routes, each for one airline, one route and one booking window. Together they average $274 each way, against $265 in September (+3.6%).
+**The current forecast is for October 2026.** I saved and timestamped it on December 28, 2026, and it's been public here since December 29, 2026, before the government released that month's tickets. The real fares should be out around January 15, 2027. It has 9,707 fares on 2,904 routes, each for one airline, one route and one booking window. Together they average $274 each way, against $265 in September (+3.6%).
 
 | Bought | September | October forecast | Change |
 |---|---|---|---|

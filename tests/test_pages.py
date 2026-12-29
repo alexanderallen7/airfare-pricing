@@ -1,9 +1,10 @@
 """Every number on a page comes from the registry, and the pages say what the registry says now."""
+import json
 import re
 
 import pytest
 
-from fares import cli, config, report
+from fares import cli, config, report, saved, sitedata
 from fares.results import SLOT, Results
 
 r = Results.load()
@@ -64,3 +65,12 @@ def test_the_registry_matches_the_saved_test_run():
         d = d[d.month.isin(report.TEST)]
         for m in ("last_month", "regression", "trees"):
             assert models.miss(d, m) == pytest.approx(r.entries[f"{table}.test.all.{m}"]["value"], abs=1e-12)
+
+
+def test_the_current_forecast_was_public_before_its_release():
+    """The pages give the later of the day it was saved and the day the repository went public."""
+    e = sitedata.current()
+    d = json.loads((saved.folder(e["name"]) / "record.json").read_text(encoding="utf-8"))
+    public = max(d["saved_at"][:10], sitedata.PUBLIC_SINCE)
+    assert public < d["expected_release"][:10]
+    assert Results.load().entries["current.public_on"]["value"] == sitedata.day(public)
