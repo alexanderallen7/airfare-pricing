@@ -1,0 +1,292 @@
+# Analysis plan
+
+Written on December 28, 2026, before any analysis code. The questions, definitions, thresholds, months and
+decision rules below were fixed first. Anything changed later goes in the amendment log at the end, and a
+change made after seeing a result is marked that way.
+
+## 1. What the project asks
+
+Since July 2025 U.S. airlines have had to give the government 40% of their tickets every month, and for each
+one how far ahead it was bought. This project uses those tickets to ask:
+
+1. **What will next month's fares be?** Can the average fare on each airline, route and booking window be
+   called before the government publishes it, and by less error than two simple rules? (Phase 2)
+2. **What should a seat on this route cost?** What does a fare look like next to similar routes, and which
+   fares sit furthest from that? (Phase 3)
+3. **How do people respond to price?** (Phase 4)
+4. **What is a pricing rule worth on one flight?** A simulation. (Phase 5)
+5. **What happens to fares when an airline comes or goes?** After Spirit stopped flying, did people who buy
+   early pay more, or people who buy late? (Phase 6)
+6. **How big does a pricing test have to be?** (Phase 7)
+
+**What the data covers.** Tickets on U.S. airlines with every airport in the United States, by month. It has
+no fare class, day of travel, time of day, flight number, seats left, or bag and seat fees. Nothing here
+predicts the price of one flight.
+
+## 2. What had already been seen
+
+These were known before the plan was written. None of them can be called a finding of this project's tests.
+
+**Late buyers against early buyers, September 2026.** Nonstop one-way fares and half of nonstop round trips
+on one airline, fares of $15 and up, airport pairs with at least 50 passengers in both windows, weighted by
+passengers.
+
+| Airline | Routes | 22 to 90 days out | 21 days or less | Difference |
+|---|---|---|---|---|
+| Southwest | 736 | $177 | $315 | +78% |
+| JetBlue | 166 | $202 | $326 | +61% |
+| Delta | 638 | $258 | $398 | +54% |
+| Alaska | 269 | $215 | $327 | +52% |
+| United | 581 | $248 | $367 | +48% |
+| Frontier | 259 | $91 | $132 | +46% |
+| Breeze | 270 | $103 | $151 | +46% |
+| American | 760 | $253 | $363 | +43% |
+| Allegiant | 327 | $117 | $74 | -36% |
+
+Allegiant's fares ran the other way at every step ($165 at 91 or more days).
+
+**A first try at the forecast.** One airline, one airport pair and one window, with at least 100 passengers in
+all four months used (9,018 groups in August and 8,232 in September). Average miss in percent, weighted by
+passengers.
+
+| Forecast | August 2026 | September 2026 |
+|---|---|---|
+| Last year's fare | 20.0% | 22.6% |
+| Last year's fare moved by the national change | 12.5% | 13.4% |
+| Last month's fare, moved by that route's change a year earlier | 7.7% | 8.9% |
+| Last month's fare | 8.2% | 7.4% |
+| Last month's fare, moved by that airline and window's change a year earlier | 6.3% | 7.4% |
+| Three-number regression fit on August, tested on September | | 7.3% |
+
+Fares in those groups ran about 18% above a year earlier in July and August 2026.
+
+**So August and September 2026 are not untouched test months.** Both had been scored with the simple rules
+before this plan existed, and section 7 is written with that in mind.
+
+**Seen while reading the sources, on the day this was written:**
+
+- The monthly price of jet fuel through November 2026, which rose from $2.26 a gallon in February 2026 to
+  $3.70 in March and $4.48 in October.
+- The two government airfare price indexes through November 2026 (section 3).
+- Row counts, column names and the makeup of a few codes in the ticket files. The files hold 193,977,326
+  tickets. The first look at them had counted 0.03% to 0.2% fewer in the six months it checked. For September
+  2026 the CSV and the Parquet in the same zip agree with each other at 12,037,388, so the files' own counts
+  are used.
+
+**Earlier work.** Alexander Luttmann has already used these files to show that late buyers pay more, about
+41% more inside 21 days than at 91 or more, with flatter curves at low-cost airlines
+([Dynamic Airline Pricing with Transaction Data](https://doi.org/10.2139/ssrn.7166900)). The booking curve
+is his finding and not this project's. Donna and Guler studied Spirit's shutdown on 1,427 routes
+([paper](https://dx.doi.org/10.2139/ssrn.7191701)). A search on December 28, 2026 turned up no graded forecast
+of these fares and no split of the Spirit effect by booking window. That is what a search found and not proof
+that none exists.
+
+## 3. Sources and their terms
+
+| Source | What comes from it | Terms | Read |
+|---|---|---|---|
+| Bureau of Transportation Statistics (BTS), [Origin and Destination Survey, DB1C](https://www.bts.gov/topics/airlines-and-airports/origin-and-destination-survey-data-product), with its [record description](https://www.bts.gov/sites/bts.dot.gov/files/DB1C_Description_for_Bookstore.pdf) dated April 28, 2026 | Tickets | Offered for public download. The page posts no limit on use, and works of the U.S. government carry no copyright (17 U.S.C. 105). BTS is cited as the source. Its website turns away scripts, so the list of file names is read in a browser. The files themselves sit on a public file server that accepts them. | Dec 28, 2026 |
+| BTS [T-100 segment data](https://www.transtats.bts.gov/DL_SelectFields.aspx?gnoyr_VQ=GDM&QO_fu146_anzr=Nv4%20Pn44vr45) | Seats, flights and passengers by route and month | Same agency and same footing. The page offers a download form and posts no limit on use. It is asked for one year at a time. | Dec 28, 2026 |
+| Energy Information Administration, [Gulf Coast jet fuel spot price](https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=EER_EPJK_PF4_RGC_DPG&f=M), monthly | Fuel cost | [Public domain](https://www.eia.gov/about/copyrights_reuse.php), with credit and the date asked for. EIA names Thomson Reuters as the origin of this series. Its site turns away scripts, so the monthly averages were read in a browser. | Dec 28, 2026 |
+| Bureau of Labor Statistics (BLS), consumer price index for airline fares (CUUR0000SETG01) and producer price index for domestic scheduled passenger air transportation (PCU4811114811111), through its public API | National airfare price changes | [Public domain](https://www.bls.gov/bls/linksite.htm), with BLS cited. | Dec 28, 2026 |
+
+**Not used.** The older DB1B survey ended in June 2025. It is a 10% sample by quarter with no booking window,
+so it is background only and is never joined to the new data. FRED's terms limit storing its data, so the
+price indexes come from BLS.
+
+**When each thing is public.** This decides what a forecast may use. Here month M is the month being forecast.
+
+| | Public |
+|---|---|
+| Tickets for M | About the 15th of the third month after M. September 2026 came out on December 15, 2026. |
+| Tickets for M-1 | About a month before that |
+| T-100 for M-1 | A few days before the tickets for M-1. September 2026 was added on December 10, 2026. |
+| Consumer and producer price indexes for M and M+1 | About the 15th of the month after each |
+| Jet fuel for M and M+1 | Within days of the end of each month |
+
+## 4. Definitions
+
+- **Month.** The month the first flight on the ticket was flown (`RpYear`, `RpMonth`). BTS tells airlines to
+  file a ticket under that month. A return flight can fall in the next month.
+- **Airline.** The airline that sold the flight (`MktCarrier`), which is the name on the ticket. A regional
+  partner's flight belongs to the airline that sold it. Hawaiian's tickets were filed under Alaska's code from
+  January 2026 on, so the two are one airline here in every month.
+- **Route.** Two airports, in either direction. New York's airports are three different places.
+- **Booking window.** How long before travel the ticket was bought, in the file's three groups: up to 21 days
+  (`21AP`), 22 to 90 days (`2290`), 91 days or more (`91UP`). Any other code is counted, reported and left out.
+- **Fare.** What one person paid for one direction, taxes included, bag and seat fees not included.
+  - A one-way ticket with one flight counts at its full price.
+  - A round trip with one flight each way on one airline counts at half its price. It is one passenger.
+- **Nonstop.** A flight with no stop listed on its coupon (`ViaApt` is blank).
+- **A group** is one airline, one route and one booking window. It is what gets forecast.
+- **Average fare.** The plain average over tickets in a group. The file is one passenger to a row.
+- **Passengers** are passengers in the sample. Multiply by 2.5 for an estimate of all of them.
+
+## 5. What is left out, and counted
+
+- Tickets with a connection, more than one airline, or more than two flights. They are not part of a nonstop
+  fare. Their share is reported.
+- **Award tickets and the like.** Fares under $15 each way, and tickets where the tax is the whole price.
+- **Very expensive tickets the file marks.** `DollarCred` is 0 on 0.3% to 0.8% of tickets. The record
+  description calls the field "currently not used", but the zeros sit on tickets with a median near $1,000 or
+  more. They are left out, as is usual with the older survey, and the average with them put back is reported.
+- Tickets with no amount.
+- No average is shown for a group with fewer than 50 tickets.
+
+## 6. Releases
+
+BTS reissues old months. July 2025 is on its fifteenth release.
+
+- Every download is recorded in `releases/` with its release number, date, size and SHA-256.
+- When a month is reissued, its table is built again and the old one is kept.
+- **A forecast is graded against the first release of its month,** and that grade never changes. Later
+  releases are graded too, in a separate column.
+- **The test in section 7 uses the releases public on December 28, 2026.** Most months had been reissued by
+  then, so the test sees cleaner data than a forecaster had at the time. The survey's first public release was
+  on February 17, 2026, and early months came out in batches. The test follows the schedule as it runs now:
+  one month at a time, with the month before already out. This is a limit of the test, and the live forecasts
+  do not have it.
+
+## 7. Question 1: next month's fares
+
+**What gets a forecast.** Every group with at least 100 passengers in the last public month, M-1.
+
+**What gets graded.** Those with at least 50 passengers in month M. The rest are counted. This cannot be known
+in advance, so the forecast is made for all of them.
+
+**The score.** The average miss in percent, `|forecast - actual| / actual`, weighted by passengers in month M.
+Also reported: the average miss in dollars, the share of groups within 10%, and the average signed miss.
+
+**The two simple rules to beat**
+
+1. **Last month.** The same group's fare in M-1.
+2. **Last month, moved.** That fare, moved by the change its airline and window made from M-1 to M a year
+   earlier. The change is a passenger-weighted average over the groups present in both of those months.
+
+The tickets start in July 2025, so **the second rule exists only for August and September 2026** in this test.
+From January to July 2026 there is no year-earlier change to use.
+
+**Months**
+
+- **Building:** forecasts for August to December 2025. Every choice about inputs and settings is made on
+  these, and nothing later is scored while choices are being made.
+- **Testing:** forecasts for January to September 2026, nine months, one step ahead. Each uses models fit on
+  the months before it. The test is run after the choices are frozen in a commit.
+
+**What is tried**
+
+| | |
+|---|---|
+| Steady | Last month's fare with sampling noise taken out, by pulling it toward the group's own recent fares |
+| Regression | The change from last month, from a short list of inputs, with each weight held near a starting value fixed in advance |
+| Trees | Gradient boosting on the route's own part of the change |
+| Blend | The average of the regression and the trees |
+
+One of these is named **the model** when the choices are frozen, from its score on the building months. All of
+them are shown.
+
+**Inputs.** Only what was public the day before month M's tickets came out:
+
+- fares and passenger counts through M-1, for the group, its airline, its route and its rivals there
+- the change a year earlier, where the tickets go back that far, at four levels: nation, airline and window,
+  route, group. Each level is pulled toward the one above by how little data it has.
+- T-100 seats, flights and passengers through M-1, including how full the route ran in month M of earlier
+  years
+- jet fuel and the two price indexes through M+1
+- distance
+
+**No look-ahead.** The code that builds inputs takes a cutoff and never sees rows past it. A test replaces
+everything after the cutoff with random numbers and checks that no input changes.
+
+**The decision rule, fixed in advance.** The model adds something only if both of these hold:
+
+1. Over January to September 2026 together, its miss is smaller than last month's fare gives.
+2. Over the months where the second rule exists, its miss is smaller than that rule gives.
+
+"Smaller" means that the 95% interval of the difference leaves out zero, from 2,000 redraws in which an
+airline's month is drawn whole or not at all. One number is reported beside these as a check: the comparison
+with the second rule over all nine months, with last month's fare standing in where there is no year-earlier
+change.
+
+If the model fails either part, the published forecast is the simple rule with the smaller miss over the
+months where both exist, and the site says so. The model's own forecast is still saved next to it.
+
+**August and September were seen first.** The simple rules' scores there were known before the plan. The
+model's were not, but the idea that an airline-wide change a year earlier helps came partly from them. The
+first clean test is October 2026.
+
+**The range.** Each forecast has a range meant to hold the fare 80% of the time. It comes from how far the same
+method missed in earlier test months, on groups with similar booking windows and passenger counts. How often
+past ranges held is reported.
+
+**How much of the miss nobody can avoid.** The published average is itself a sample. From the spread of fares
+inside each group, the project works out the miss that a perfect forecast would still have, and reports it
+beside the scores.
+
+**The saved forecast.** October 2026, made from what is public on the day it is saved. It carries its date, the
+releases it used and a SHA-256, and it is never edited.
+
+## 8. Question 2: what should this seat cost?
+
+- A model predicts the fare for an airline, route and window from distance, month, the number of airlines on
+  the route, seats, airport size, and how much of the route is vacation travel. The airline's own past fares on
+  that route are left out, because the question is what similar routes cost.
+- Every fare is predicted by a model that was fit without that route.
+- **The review list.** For each airline, the 25 routes furthest from the prediction with at least 200
+  passengers, with the passengers and dollars involved. It is called "worth a look". A fare can be far from
+  similar routes for good reasons, and the page says so.
+- **Allegiant.** Why its late fares are lower is looked into before anything about it is published. The things
+  to check: whether early tickets hold bundles or fees, whether the mix of routes differs by window, whether
+  the pattern holds route by route and month by month, and whether taxes show how the fare was filed.
+
+## 9. Question 3: how people respond to price
+
+- The estimate is the percent change in passengers for a 1% change in fare, by window, on changes from month to
+  month within a route.
+- Prices and demand push on each other, so a plain regression is reported only as a comparison. The instruments
+  are fuel cost times distance, and rivals' seats.
+- **Weak instruments.** If the first-stage F statistic is under 10, or the 95% interval is wider than the
+  published range it is compared with, the estimate is reported and not used. Later phases then use a published
+  range, with its source.
+
+## 10. Question 4: the pricing simulator
+
+- One flight sells out over time to early buyers, who care more about price, and late buyers, who care less.
+- Three rules are compared on the same random buyers: one fixed fare, a ladder that rises as the date nears, and
+  a rule that sets the fare from the seats left.
+- It is a simulation, it is labeled as one everywhere, and its assumptions are listed next to its results. The
+  code is checked against a small case that can be worked out by hand.
+
+## 11. Question 5: when a rival comes or goes
+
+- An airline is on a route if it carries at least 100 sampled passengers there in a month. An entry or exit
+  counts when it holds for three months on both sides.
+- Routes that changed are compared with routes that did not change in the same months, with a method that allows
+  different start dates. The months before the change are shown.
+- **Spirit** stopped flying on May 2, 2026. April and May are left out as a gap. The result is reported by booking
+  window. Early buyers who flew in summer may have bought before the shutdown, so the windows are read with the
+  purchase date in mind.
+- "Early buyers paid more" or "late buyers paid more" is said only if the 95% interval of the difference between
+  windows leaves out zero.
+
+## 12. Question 6: the experiment planner
+
+- It answers how many routes and weeks a price test needs, for a plain split by route and for a switchback that
+  turns the change on and off by week.
+- It starts from the month-to-month noise in these fares. The files are monthly, so weekly noise is an
+  assumption, and the tool says which one.
+
+## 13. Reporting
+
+- Every number on the site, in the README and in the workbook comes from the registry the code writes to
+  `RESULTS.md`.
+- A null is reported as plainly as a win.
+- Wording about airlines stays neutral.
+- The home page says these are fares people paid, taxes included, without bag or seat fees.
+
+Details that sections 8 to 12 leave open are added to the log below before their results are worked out.
+
+## Amendment log
+
+| # | Date | What changed | Why | Result seen first? |
+|---|---|---|---|---|
