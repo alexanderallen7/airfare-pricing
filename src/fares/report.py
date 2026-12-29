@@ -21,7 +21,7 @@ FLIGHTS = 20000
 NAMES = {"AA": "American", "AS": "Alaska", "B6": "JetBlue", "DL": "Delta", "F9": "Frontier", "G4": "Allegiant", "MX": "Breeze", "NK": "Spirit", "SY": "Sun Country",
          "UA": "United", "WN": "Southwest", "XP": "Avelo"}
 PLACES = {"AUS": "Austin", "BRD": "Brainerd, Minn.", "FLL": "Fort Lauderdale", "GUM": "Guam", "HNL": "Honolulu", "HSV": "Huntsville", "IAD": "Washington Dulles", "ILM": "Wilmington, N.C.",
-          "JFK": "New York JFK", "LAX": "Los Angeles", "SFO": "San Francisco", "EWR": "Newark", "ATL": "Atlanta", "DTW": "Detroit", "LAS": "Las Vegas", "MSP": "Minneapolis", "OGS": "Ogdensburg, N.Y.", "ONT": "Ontario, Calif.", "PPG": "Pago Pago", "SAN": "San Diego", "SJU": "San Juan",
+          "JFK": "New York JFK", "LAX": "Los Angeles", "SFO": "San Francisco", "EWR": "Newark", "ATL": "Atlanta", "DTW": "Detroit", "LAS": "Las Vegas", "MSP": "Minneapolis", "OGS": "Ogdensburg, N.Y.", "ONT": "Ontario, Calif.", "PPG": "Pago Pago, American Samoa", "SAN": "San Diego", "SJU": "San Juan",
           "SNA": "Orange County", "STS": "Santa Rosa", "STX": "St. Croix", "TPA": "Tampa"}                    # the airports the README names
 
 

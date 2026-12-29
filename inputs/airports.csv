@@ -241,7 +241,7 @@ GTF,"Great Falls, MT",Great Falls International
 GTR,"Columbus, MS",Golden Triangle Regional
 GUC,"Gunnison, CO",Gunnison-Crested Butte Regional
 GUF,"Gulf Shores, AL",Gulf Shores International Jack Edwards Field
-GUM,"Guam, TT",Guam International
+GUM,Guam,Guam International
 GUP,"Gallup, NM",Gallup Municipal
 HCR,"Holy Cross, AK",Holy Cross Airport
 HDN,"Hayden, CO",Yampa Valley
@@ -485,7 +485,7 @@ PIZ,"Point Lay, AK",Point Lay LRRS
 PKB,"Parkersburg, WV",Mid-Ohio Valley Regional
 PLN,"Pellston, MI",Pellston Regional Emmet County
 PNS,"Pensacola, FL",Pensacola International
-PPG,"Pago Pago, TT",Pago Pago International
+PPG,"Pago Pago, American Samoa",Pago Pago International
 PPV,"Port Protection, AK",Port Protection Airport
 PQI,"Presque Isle/Houlton, ME",Presque Isle International
 PQS,"Pilot Station, AK",Pilot Station Airport
@@ -520,7 +520,7 @@ RMP,"Rampart, AK",Rampart Airport
 RNO,"Reno, NV",Reno/Tahoe International
 ROA,"Roanoke, VA",Roanoke Blacksburg Regional
 ROC,"Rochester, NY",Frederick Douglass Grtr Rochester International
-ROP,"Rota, TT",Benjamin Taisacan Manglona International
+ROP,"Rota, Northern Mariana Islands",Benjamin Taisacan Manglona International
 ROW,"Roswell, NM",Roswell Air Center
 RSH,"Russian Mission, AK",Russian Mission Airport
 RSJ,"Rosario, WA",Rosario Seaplane Base
@@ -578,7 +578,7 @@ SNP,"St. Paul, AK",St. Paul Island
 SOV,"Seldovia, AK",Seldovia Airport
 SOW,"Show Low, AZ",Show Low Regional
 SPI,"Springfield, IL",Abraham Lincoln Capital
-SPN,"Saipan, TT",Francisco C. Ada Saipan International
+SPN,"Saipan, Northern Mariana Islands",Francisco C. Ada Saipan International
 SPS,"Wichita Falls, TX",Sheppard AFB/Wichita Falls Municipal
 SRQ,"Sarasota/Bradenton, FL",Sarasota/Bradenton International
 SRV,"Stony River, AK",Stony River Airport
