@@ -1,0 +1,1325 @@
+{
+ "airline.AA.last_month": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "7.2%",
+  "value": 0.07207225419170452
+ },
+ "airline.AA.model": {
+  "note": "15,042 groups",
+  "source": "report.register_test",
+  "text": "6.9%",
+  "value": 0.06852125928736472
+ },
+ "airline.AS.last_month": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "8.9%",
+  "value": 0.08928191479945305
+ },
+ "airline.AS.model": {
+  "note": "6,493 groups",
+  "source": "report.register_test",
+  "text": "7.8%",
+  "value": 0.07831193891420318
+ },
+ "airline.B6.last_month": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "10.4%",
+  "value": 0.10387596166559754
+ },
+ "airline.B6.model": {
+  "note": "3,838 groups",
+  "source": "report.register_test",
+  "text": "9.7%",
+  "value": 0.09723532589023771
+ },
+ "airline.DL.last_month": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "7.8%",
+  "value": 0.07844474011428422
+ },
+ "airline.DL.model": {
+  "note": "13,694 groups",
+  "source": "report.register_test",
+  "text": "7.2%",
+  "value": 0.0715520816648412
+ },
+ "airline.F9.last_month": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "15.8%",
+  "value": 0.15801273496071186
+ },
+ "airline.F9.model": {
+  "note": "5,540 groups",
+  "source": "report.register_test",
+  "text": "14.9%",
+  "value": 0.14874647400601593
+ },
+ "airline.G4.last_month": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "22.1%",
+  "value": 0.22137640532198555
+ },
+ "airline.G4.model": {
+  "note": "7,570 groups",
+  "source": "report.register_test",
+  "text": "19.9%",
+  "value": 0.19871796005318992
+ },
+ "airline.MX.last_month": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "14.9%",
+  "value": 0.14908580499715604
+ },
+ "airline.MX.model": {
+  "note": "4,559 groups",
+  "source": "report.register_test",
+  "text": "12.9%",
+  "value": 0.12920944818416452
+ },
+ "airline.NK.last_month": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "17.1%",
+  "value": 0.17149707558349975
+ },
+ "airline.NK.model": {
+  "note": "1,305 groups",
+  "source": "report.register_test",
+  "text": "16.4%",
+  "value": 0.16392379537350052
+ },
+ "airline.SY.last_month": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "12.5%",
+  "value": 0.12457548466543633
+ },
+ "airline.SY.model": {
+  "note": "906 groups",
+  "source": "report.register_test",
+  "text": "11.3%",
+  "value": 0.11261958470842609
+ },
+ "airline.UA.last_month": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "7.7%",
+  "value": 0.07749755197709983
+ },
+ "airline.UA.model": {
+  "note": "11,904 groups",
+  "source": "report.register_test",
+  "text": "7.2%",
+  "value": 0.07233757194597994
+ },
+ "airline.WN.last_month": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "8.2%",
+  "value": 0.08194464441928338
+ },
+ "airline.WN.model": {
+  "note": "16,508 groups",
+  "source": "report.register_test",
+  "text": "7.1%",
+  "value": 0.07117594678045691
+ },
+ "airline.XP.last_month": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "16.7%",
+  "value": 0.16722451317758472
+ },
+ "airline.XP.model": {
+  "note": "1,016 groups",
+  "source": "report.register_test",
+  "text": "13.6%",
+  "value": 0.1360454922086216
+ },
+ "data.awards": {
+  "note": "under $15 each way",
+  "source": "report.register_data",
+  "text": "13,041,887",
+  "value": 13041887
+ },
+ "data.awards_share": {
+  "note": "under $15 each way",
+  "source": "report.register_data",
+  "text": "6.7%",
+  "value": 0.06723407971919357
+ },
+ "data.connections": {
+  "note": "more than a one-way or a round trip on one airline",
+  "source": "report.register_data",
+  "text": "54,833,730",
+  "value": 54833730
+ },
+ "data.connections_share": {
+  "note": "more than a one-way or a round trip on one airline",
+  "source": "report.register_data",
+  "text": "28.3%",
+  "value": 0.2826811315050296
+ },
+ "data.fare": {
+  "note": "average fare each way over the tickets kept",
+  "source": "report.register_data",
+  "text": "$237",
+  "value": 237.44510485938832
+ },
+ "data.fare_with_marked": {
+  "note": "the same with the marked expensive tickets put back",
+  "source": "report.register_data",
+  "text": "$242",
+  "value": 242.40313943173027
+ },
+ "data.kept": {
+  "note": "kept",
+  "source": "report.register_data",
+  "text": "124,437,344",
+  "value": 124437344
+ },
+ "data.kept_share": {
+  "note": "kept",
+  "source": "report.register_data",
+  "text": "64.2%",
+  "value": 0.6415045849224666
+ },
+ "data.marked": {
+  "note": "marked in DollarCred",
+  "source": "report.register_data",
+  "text": "762,478",
+  "value": 762478
+ },
+ "data.marked_share": {
+  "note": "marked in DollarCred",
+  "source": "report.register_data",
+  "text": "0.4%",
+  "value": 0.003930758381523416
+ },
+ "data.months": {
+  "note": "July 2025 to September 2026",
+  "source": "report.register_data",
+  "text": "15",
+  "value": 15
+ },
+ "data.no_amount": {
+  "note": "no amount",
+  "source": "report.register_data",
+  "text": "8,559",
+  "value": 8559
+ },
+ "data.no_amount_share": {
+  "note": "no amount",
+  "source": "report.register_data",
+  "text": "0.004%",
+  "value": 4.412371371693205e-05
+ },
+ "data.stops": {
+  "note": "a stop on the way",
+  "source": "report.register_data",
+  "text": "533,097",
+  "value": 533097
+ },
+ "data.stops_share": {
+  "note": "a stop on the way",
+  "source": "report.register_data",
+  "text": "0.3%",
+  "value": 0.002748243884957977
+ },
+ "data.tax_only": {
+  "note": "tax is the whole price",
+  "source": "report.register_data",
+  "text": "355,716",
+  "value": 355716
+ },
+ "data.tax_only_share": {
+  "note": "tax is the whole price",
+  "source": "report.register_data",
+  "text": "0.2%",
+  "value": 0.001833801956832831
+ },
+ "data.tickets": {
+  "note": "tickets in the newest release of each month",
+  "source": "report.register_data",
+  "text": "193,977,326",
+  "value": 193977326
+ },
+ "data.tickets_millions": {
+  "note": "",
+  "source": "report.register_data",
+  "text": "194 million",
+  "value": 193977326
+ },
+ "data.unknown_window": {
+  "note": "an unknown booking window",
+  "source": "report.register_data",
+  "text": "4,515",
+  "value": 4515
+ },
+ "data.unknown_window_share": {
+  "note": "an unknown booking window",
+  "source": "report.register_data",
+  "text": "0.002%",
+  "value": 2.3275916278998506e-05
+ },
+ "decision.adds": {
+  "note": "whether the model beat both simple rules",
+  "source": "grade.decide",
+  "text": "yes",
+  "value": true
+ },
+ "decision.check.airline_months": {
+  "note": "",
+  "source": "grade.decide",
+  "text": "250",
+  "value": 250
+ },
+ "decision.check.gap": {
+  "note": "how much smaller the model's miss is",
+  "source": "grade.decide",
+  "text": "0.59 points",
+  "value": -0.005921116313157615
+ },
+ "decision.check.interval": {
+  "note": "95% interval over 250 airline-months",
+  "source": "grade.decide",
+  "text": "0.41 to 0.78 points",
+  "value": [
+   -0.007831269191654396,
+   -0.004050894161053182
+  ]
+ },
+ "decision.last_month.airline_months": {
+  "note": "",
+  "source": "grade.decide",
+  "text": "250",
+  "value": 250
+ },
+ "decision.last_month.gap": {
+  "note": "how much smaller the model's miss is",
+  "source": "grade.decide",
+  "text": "0.84 points",
+  "value": -0.008390366883193584
+ },
+ "decision.last_month.interval": {
+  "note": "95% interval over 250 airline-months",
+  "source": "grade.decide",
+  "text": "0.57 to 1.14 points",
+  "value": [
+   -0.01144432079373131,
+   -0.005693901267581883
+  ]
+ },
+ "decision.months_won": {
+  "note": "test months where the model's miss was smaller than last month's fare gave",
+  "source": "report.register_test",
+  "text": "8 of 9",
+  "value": 8
+ },
+ "decision.moved.airline_months": {
+  "note": "",
+  "source": "grade.decide",
+  "text": "59",
+  "value": 59
+ },
+ "decision.moved.gap": {
+  "note": "how much smaller the model's miss is",
+  "source": "grade.decide",
+  "text": "0.44 points",
+  "value": -0.004435707155704835
+ },
+ "decision.moved.interval": {
+  "note": "95% interval over 59 airline-months",
+  "source": "grade.decide",
+  "text": "0.17 to 0.73 points",
+  "value": [
+   -0.007282775445393508,
+   -0.0016689549622030987
+  ]
+ },
+ "forecast.202610.airlines": {
+  "note": "",
+  "source": "saved.write",
+  "text": "27",
+  "value": 27
+ },
+ "forecast.202610.all.change": {
+  "note": "",
+  "source": "saved.write",
+  "text": "+3.6%",
+  "value": 0.0359
+ },
+ "forecast.202610.all.fare": {
+  "note": "weighted by last month's passengers",
+  "source": "saved.write",
+  "text": "$272",
+  "value": 271.7
+ },
+ "forecast.202610.all.last_month": {
+  "note": "weighted by last month's passengers",
+  "source": "saved.write",
+  "text": "$262",
+  "value": 262.3
+ },
+ "forecast.202610.early.change": {
+  "note": "",
+  "source": "saved.write",
+  "text": "+1.3%",
+  "value": 0.0127
+ },
+ "forecast.202610.early.fare": {
+  "note": "weighted by last month's passengers",
+  "source": "saved.write",
+  "text": "$236",
+  "value": 235.57
+ },
+ "forecast.202610.early.last_month": {
+  "note": "weighted by last month's passengers",
+  "source": "saved.write",
+  "text": "$233",
+  "value": 232.62
+ },
+ "forecast.202610.groups": {
+  "note": "one airline, one route, one booking window",
+  "source": "saved.write",
+  "text": "9,712",
+  "value": 9712
+ },
+ "forecast.202610.late.change": {
+  "note": "",
+  "source": "saved.write",
+  "text": "+3.0%",
+  "value": 0.03
+ },
+ "forecast.202610.late.fare": {
+  "note": "weighted by last month's passengers",
+  "source": "saved.write",
+  "text": "$320",
+  "value": 319.69
+ },
+ "forecast.202610.late.last_month": {
+  "note": "weighted by last month's passengers",
+  "source": "saved.write",
+  "text": "$310",
+  "value": 310.38
+ },
+ "forecast.202610.method": {
+  "note": "",
+  "source": "saved.write",
+  "text": "regression",
+  "value": "regression"
+ },
+ "forecast.202610.middle.change": {
+  "note": "",
+  "source": "saved.write",
+  "text": "+5.0%",
+  "value": 0.0496
+ },
+ "forecast.202610.middle.fare": {
+  "note": "weighted by last month's passengers",
+  "source": "saved.write",
+  "text": "$225",
+  "value": 225.42
+ },
+ "forecast.202610.middle.last_month": {
+  "note": "weighted by last month's passengers",
+  "source": "saved.write",
+  "text": "$215",
+  "value": 214.76
+ },
+ "forecast.202610.routes": {
+  "note": "airport pairs",
+  "source": "saved.write",
+  "text": "2,904",
+  "value": 2904
+ },
+ "forecast.202610.saved_at": {
+  "note": "",
+  "source": "saved.write",
+  "text": "2026-12-28T18:29:25-06:00",
+  "value": "2026-12-28T18:29:25-06:00"
+ },
+ "forecast.202610.sha256": {
+  "note": "",
+  "source": "saved.write",
+  "text": "7c6bf9cba09ff9cc87b249212e318581f31ea39f4019ab5050d6930d425cb61e",
+  "value": "7c6bf9cba09ff9cc87b249212e318581f31ea39f4019ab5050d6930d425cb61e"
+ },
+ "ranges.202601": {
+  "note": "",
+  "source": "grade.held",
+  "text": "66%",
+  "value": 0.6645012992204677
+ },
+ "ranges.202602": {
+  "note": "",
+  "source": "grade.held",
+  "text": "80%",
+  "value": 0.7974952476797496
+ },
+ "ranges.202603": {
+  "note": "",
+  "source": "grade.held",
+  "text": "73%",
+  "value": 0.7253250905990194
+ },
+ "ranges.202604": {
+  "note": "",
+  "source": "grade.held",
+  "text": "81%",
+  "value": 0.8078767472706867
+ },
+ "ranges.202605": {
+  "note": "",
+  "source": "grade.held",
+  "text": "85%",
+  "value": 0.8467657525643709
+ },
+ "ranges.202606": {
+  "note": "",
+  "source": "grade.held",
+  "text": "86%",
+  "value": 0.8560682046138415
+ },
+ "ranges.202607": {
+  "note": "",
+  "source": "grade.held",
+  "text": "93%",
+  "value": 0.9318793503480278
+ },
+ "ranges.202608": {
+  "note": "",
+  "source": "grade.held",
+  "text": "90%",
+  "value": 0.9049958290851794
+ },
+ "ranges.202609": {
+  "note": "",
+  "source": "grade.held",
+  "text": "87%",
+  "value": 0.8719754977029096
+ },
+ "ranges.best": {
+  "note": "",
+  "source": "grade.held",
+  "text": "93%",
+  "value": 0.9318793503480278
+ },
+ "ranges.held": {
+  "note": "made to hold 80%",
+  "source": "grade.held",
+  "text": "83%",
+  "value": 0.8254226815705218
+ },
+ "ranges.worst": {
+  "note": "",
+  "source": "grade.held",
+  "text": "66%",
+  "value": 0.6645012992204677
+ },
+ "reissues.202507": {
+  "note": "release 4 against release 15, 11,569 groups",
+  "source": "report.register_reissues",
+  "text": "0.04%",
+  "value": 0.0003955410460590033
+ },
+ "reissues.202508": {
+  "note": "release 2 against release 16, 10,885 groups",
+  "source": "report.register_reissues",
+  "text": "0.05%",
+  "value": 0.00046183793106190676
+ },
+ "reissues.202509": {
+  "note": "release 2 against release 17, 9,910 groups",
+  "source": "report.register_reissues",
+  "text": "0.04%",
+  "value": 0.0003828983376194942
+ },
+ "reissues.202510": {
+  "note": "release 3 against release 5, 10,669 groups",
+  "source": "report.register_reissues",
+  "text": "0.04%",
+  "value": 0.0004483619383901791
+ },
+ "reissues.202511": {
+  "note": "release 1 against release 15, 10,424 groups",
+  "source": "report.register_reissues",
+  "text": "0.05%",
+  "value": 0.0005129812513396235
+ },
+ "reissues.202512": {
+  "note": "release 1 against release 10, 10,744 groups",
+  "source": "report.register_reissues",
+  "text": "0.06%",
+  "value": 0.000581155288583626
+ },
+ "reissues.largest": {
+  "note": "the largest of those months",
+  "source": "report.register_reissues",
+  "text": "0.06%",
+  "value": 0.000581155288583626
+ },
+ "reissues.months": {
+  "note": "",
+  "source": "report.register_reissues",
+  "text": "6",
+  "value": 6
+ },
+ "scores.last_month.dollars": {
+  "note": "average miss in dollars",
+  "source": "grade.other_scores",
+  "text": "$20.53",
+  "value": 20.534455046005405
+ },
+ "scores.last_month.within10": {
+  "note": "passengers in groups called within 10%",
+  "source": "grade.other_scores",
+  "text": "66%",
+  "value": 0.6582500963070089
+ },
+ "scores.regression.dollars": {
+  "note": "average miss in dollars",
+  "source": "grade.other_scores",
+  "text": "$18.93",
+  "value": 18.92823008964251
+ },
+ "scores.regression.within10": {
+  "note": "passengers in groups called within 10%",
+  "source": "grade.other_scores",
+  "text": "69%",
+  "value": 0.694196372305451
+ },
+ "scores.unavoidable": {
+  "note": "the miss a perfect forecast would still have, because each average is a sample",
+  "source": "grade.unavoidable",
+  "text": "1.1%",
+  "value": 0.010913836189552807
+ },
+ "test.202509.airline_part": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "8.78%",
+  "value": 0.0877654482949045
+ },
+ "test.202509.blend": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "8.45%",
+  "value": 0.08445936250624612
+ },
+ "test.202509.groups": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "10,138",
+  "value": 10138
+ },
+ "test.202509.last_month": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "8.67%",
+  "value": 0.08669246173056912
+ },
+ "test.202509.regression": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "8.47%",
+  "value": 0.08465810067187167
+ },
+ "test.202509.signed": {
+  "note": "average signed miss of the model. Plus means it called fares too high",
+  "source": "report.register_test",
+  "text": "+2.5%",
+  "value": 0.025346954837615624
+ },
+ "test.202509.steady": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "8.66%",
+  "value": 0.08661153636704819
+ },
+ "test.202509.trees": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "8.46%",
+  "value": 0.08463664844690856
+ },
+ "test.202510.airline_part": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "8.01%",
+  "value": 0.08008571027295669
+ },
+ "test.202510.blend": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "7.77%",
+  "value": 0.07766099443905375
+ },
+ "test.202510.groups": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "9,767",
+  "value": 9767
+ },
+ "test.202510.last_month": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "8.82%",
+  "value": 0.08815603503224258
+ },
+ "test.202510.regression": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "7.71%",
+  "value": 0.0770836339128524
+ },
+ "test.202510.signed": {
+  "note": "average signed miss of the model. Plus means it called fares too high",
+  "source": "report.register_test",
+  "text": "-1.7%",
+  "value": -0.01669161387777783
+ },
+ "test.202510.steady": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "8.79%",
+  "value": 0.08790304058191828
+ },
+ "test.202510.trees": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "7.91%",
+  "value": 0.0790777247926539
+ },
+ "test.202511.airline_part": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "11.66%",
+  "value": 0.1165816174525623
+ },
+ "test.202511.blend": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "11.22%",
+  "value": 0.11221404499867933
+ },
+ "test.202511.groups": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "10,367",
+  "value": 10367
+ },
+ "test.202511.last_month": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "11.07%",
+  "value": 0.11065649584743895
+ },
+ "test.202511.regression": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "11.19%",
+  "value": 0.11192219131004047
+ },
+ "test.202511.signed": {
+  "note": "average signed miss of the model. Plus means it called fares too high",
+  "source": "report.register_test",
+  "text": "-8.9%",
+  "value": -0.08901349131752546
+ },
+ "test.202511.steady": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "11.04%",
+  "value": 0.11036198248951028
+ },
+ "test.202511.trees": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "11.29%",
+  "value": 0.11289149886363722
+ },
+ "test.202512.airline_part": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "8.15%",
+  "value": 0.08147279459473272
+ },
+ "test.202512.blend": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "7.92%",
+  "value": 0.07917226157255322
+ },
+ "test.202512.groups": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "10,251",
+  "value": 10251
+ },
+ "test.202512.last_month": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "8.21%",
+  "value": 0.08208323187224009
+ },
+ "test.202512.regression": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "7.89%",
+  "value": 0.07893891054036017
+ },
+ "test.202512.signed": {
+  "note": "average signed miss of the model. Plus means it called fares too high",
+  "source": "report.register_test",
+  "text": "-1.0%",
+  "value": -0.009788264115037236
+ },
+ "test.202512.steady": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "8.21%",
+  "value": 0.08212327701189079
+ },
+ "test.202512.trees": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "8.03%",
+  "value": 0.08028012976076182
+ },
+ "test.202601.airline_part": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "14.17%",
+  "value": 0.14173267522848207
+ },
+ "test.202601.blend": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "13.96%",
+  "value": 0.13959918141665212
+ },
+ "test.202601.groups": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "10,006",
+  "value": 10006
+ },
+ "test.202601.last_month": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "14.19%",
+  "value": 0.1418634199264836
+ },
+ "test.202601.regression": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "14.10%",
+  "value": 0.1410362489131941
+ },
+ "test.202601.signed": {
+  "note": "average signed miss of the model. Plus means it called fares too high",
+  "source": "report.register_test",
+  "text": "+11.1%",
+  "value": 0.11062221454931856
+ },
+ "test.202601.steady": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "14.09%",
+  "value": 0.14089406906173493
+ },
+ "test.202601.trees": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "13.91%",
+  "value": 0.1390602469677617
+ },
+ "test.202602.airline_part": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "10.33%",
+  "value": 0.10328969256568124
+ },
+ "test.202602.blend": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "9.88%",
+  "value": 0.09878010095003996
+ },
+ "test.202602.groups": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "8,943",
+  "value": 8943
+ },
+ "test.202602.last_month": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "10.46%",
+  "value": 0.10459975557166301
+ },
+ "test.202602.regression": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "9.85%",
+  "value": 0.09851124889034453
+ },
+ "test.202602.signed": {
+  "note": "average signed miss of the model. Plus means it called fares too high",
+  "source": "report.register_test",
+  "text": "-2.6%",
+  "value": -0.025667523090289576
+ },
+ "test.202602.steady": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "10.37%",
+  "value": 0.10374776861667258
+ },
+ "test.202602.trees": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "9.99%",
+  "value": 0.09989166305629957
+ },
+ "test.202603.airline_part": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "11.26%",
+  "value": 0.11261740754448558
+ },
+ "test.202603.blend": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "10.56%",
+  "value": 0.10558906311189466
+ },
+ "test.202603.groups": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "9,382",
+  "value": 9382
+ },
+ "test.202603.last_month": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "12.21%",
+  "value": 0.12213002176568788
+ },
+ "test.202603.regression": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "10.46%",
+  "value": 0.10458684358958734
+ },
+ "test.202603.signed": {
+  "note": "average signed miss of the model. Plus means it called fares too high",
+  "source": "report.register_test",
+  "text": "-7.2%",
+  "value": -0.07244634889943506
+ },
+ "test.202603.steady": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "12.12%",
+  "value": 0.12119203465943763
+ },
+ "test.202603.trees": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "10.77%",
+  "value": 0.1076544407094702
+ },
+ "test.202604.airline_part": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "10.39%",
+  "value": 0.10394845950647116
+ },
+ "test.202604.blend": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "9.96%",
+  "value": 0.09959344778922607
+ },
+ "test.202604.groups": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "9,801",
+  "value": 9801
+ },
+ "test.202604.last_month": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "10.02%",
+  "value": 0.10017567488387205
+ },
+ "test.202604.regression": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "10.07%",
+  "value": 0.10072084866357094
+ },
+ "test.202604.signed": {
+  "note": "average signed miss of the model. Plus means it called fares too high",
+  "source": "report.register_test",
+  "text": "+4.4%",
+  "value": 0.044393878748539506
+ },
+ "test.202604.steady": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "9.92%",
+  "value": 0.09920271846532298
+ },
+ "test.202604.trees": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "9.96%",
+  "value": 0.09961043429936677
+ },
+ "test.202605.airline_part": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "9.79%",
+  "value": 0.0979289548600836
+ },
+ "test.202605.blend": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "8.91%",
+  "value": 0.08907744843302937
+ },
+ "test.202605.groups": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "9,554",
+  "value": 9554
+ },
+ "test.202605.last_month": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "9.82%",
+  "value": 0.09817959067603407
+ },
+ "test.202605.regression": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "8.84%",
+  "value": 0.08840886649348469
+ },
+ "test.202605.signed": {
+  "note": "average signed miss of the model. Plus means it called fares too high",
+  "source": "report.register_test",
+  "text": "+3.4%",
+  "value": 0.034111457974488904
+ },
+ "test.202605.steady": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "9.75%",
+  "value": 0.09748114486595967
+ },
+ "test.202605.trees": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "9.13%",
+  "value": 0.09134628094100009
+ },
+ "test.202606.airline_part": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "8.56%",
+  "value": 0.08563526660361735
+ },
+ "test.202606.blend": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "8.29%",
+  "value": 0.08285702460318287
+ },
+ "test.202606.groups": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "9,970",
+  "value": 9970
+ },
+ "test.202606.last_month": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "9.06%",
+  "value": 0.09063079777950886
+ },
+ "test.202606.regression": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "8.34%",
+  "value": 0.08344508956354073
+ },
+ "test.202606.signed": {
+  "note": "average signed miss of the model. Plus means it called fares too high",
+  "source": "report.register_test",
+  "text": "-4.6%",
+  "value": -0.04579212698162851
+ },
+ "test.202606.steady": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "9.05%",
+  "value": 0.09047960467573207
+ },
+ "test.202606.trees": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "8.36%",
+  "value": 0.08361449432129167
+ },
+ "test.202607.airline_part": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "5.95%",
+  "value": 0.0595283777313559
+ },
+ "test.202607.blend": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "5.79%",
+  "value": 0.05786364825521066
+ },
+ "test.202607.groups": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "10,775",
+  "value": 10775
+ },
+ "test.202607.last_month": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "6.06%",
+  "value": 0.06061653876394719
+ },
+ "test.202607.regression": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "5.87%",
+  "value": 0.058699733098798
+ },
+ "test.202607.signed": {
+  "note": "average signed miss of the model. Plus means it called fares too high",
+  "source": "report.register_test",
+  "text": "+0.2%",
+  "value": 0.0015743093325128014
+ },
+ "test.202607.steady": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "6.05%",
+  "value": 0.060480461224930254
+ },
+ "test.202607.trees": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "5.80%",
+  "value": 0.05801778717812188
+ },
+ "test.202608.airline_part": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "6.59%",
+  "value": 0.06594716266375622
+ },
+ "test.202608.blend": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "6.33%",
+  "value": 0.06330687008384207
+ },
+ "test.202608.groups": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "10,789",
+  "value": 10789
+ },
+ "test.202608.last_month": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "8.88%",
+  "value": 0.08878818469036512
+ },
+ "test.202608.moved": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "6.59%",
+  "value": 0.06593455888147277
+ },
+ "test.202608.regression": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "6.45%",
+  "value": 0.06452707740900601
+ },
+ "test.202608.signed": {
+  "note": "average signed miss of the model. Plus means it called fares too high",
+  "source": "report.register_test",
+  "text": "+1.2%",
+  "value": 0.012000432990360209
+ },
+ "test.202608.steady": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "8.87%",
+  "value": 0.0887015927340593
+ },
+ "test.202608.trees": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "6.32%",
+  "value": 0.0632450461435661
+ },
+ "test.202609.airline_part": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "7.41%",
+  "value": 0.07408005296403973
+ },
+ "test.202609.blend": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "6.73%",
+  "value": 0.06725117556212315
+ },
+ "test.202609.groups": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "9,795",
+  "value": 9795
+ },
+ "test.202609.last_month": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "7.53%",
+  "value": 0.07532126910193758
+ },
+ "test.202609.moved": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "7.55%",
+  "value": 0.07551487983936082
+ },
+ "test.202609.regression": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "6.79%",
+  "value": 0.06789020839317282
+ },
+ "test.202609.signed": {
+  "note": "average signed miss of the model. Plus means it called fares too high",
+  "source": "report.register_test",
+  "text": "-0.8%",
+  "value": -0.008122968886041115
+ },
+ "test.202609.steady": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "7.51%",
+  "value": 0.07513413546237994
+ },
+ "test.202609.trees": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "6.80%",
+  "value": 0.06797085061831215
+ },
+ "test.all.airline_part": {
+  "note": "January to September 2026",
+  "source": "report.register_test",
+  "text": "9.28%",
+  "value": 0.09277658781853212
+ },
+ "test.all.blend": {
+  "note": "January to September 2026",
+  "source": "report.register_test",
+  "text": "8.82%",
+  "value": 0.0882168247419289
+ },
+ "test.all.groups": {
+  "note": "",
+  "source": "report.register_test",
+  "text": "89,015",
+  "value": 89015
+ },
+ "test.all.last_month": {
+  "note": "January to September 2026",
+  "source": "report.register_test",
+  "text": "9.70%",
+  "value": 0.09701740932455158
+ },
+ "test.all.regression": {
+  "note": "January to September 2026",
+  "source": "report.register_test",
+  "text": "8.86%",
+  "value": 0.088627042441358
+ },
+ "test.all.steady": {
+  "note": "January to September 2026",
+  "source": "report.register_test",
+  "text": "9.65%",
+  "value": 0.09647367688507544
+ },
+ "test.all.trees": {
+  "note": "January to September 2026",
+  "source": "report.register_test",
+  "text": "8.90%",
+  "value": 0.08897092193230033
+ },
+ "test.second.airline_part": {
+  "note": "August and September 2026",
+  "source": "report.register_test",
+  "text": "6.99%",
+  "value": 0.06990847434803396
+ },
+ "test.second.blend": {
+  "note": "August and September 2026",
+  "source": "report.register_test",
+  "text": "6.52%",
+  "value": 0.06522803498347571
+ },
+ "test.second.last_month": {
+  "note": "August and September 2026",
+  "source": "report.register_test",
+  "text": "8.22%",
+  "value": 0.08222881303994949
+ },
+ "test.second.moved": {
+  "note": "August and September 2026",
+  "source": "report.register_test",
+  "text": "7.06%",
+  "value": 0.07060087503088523
+ },
+ "test.second.regression": {
+  "note": "August and September 2026",
+  "source": "report.register_test",
+  "text": "6.62%",
+  "value": 0.0661651678751804
+ },
+ "test.second.steady": {
+  "note": "August and September 2026",
+  "source": "report.register_test",
+  "text": "8.21%",
+  "value": 0.08209324993932508
+ },
+ "test.second.trees": {
+  "note": "August and September 2026",
+  "source": "report.register_test",
+  "text": "6.55%",
+  "value": 0.06554685814301861
+ }
+}
