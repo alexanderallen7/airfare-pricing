@@ -95,7 +95,7 @@ The gap almost closes in November and December (-5% and -4%) and is widest in Au
 
 ## When a rival comes or goes
 
-**When a new airline joined a route, the others got cheaper.** On 71 routes, the other airlines' fares fell 4.5% for people buying in the last 21 days (95% interval -7.0% to -2.0%) and 4.9% for people buying 22 to 90 days ahead (-7.0% to -2.8%). That's next to similar routes where the airlines stayed the same. Airlines that come back every season didn't have this effect.
+**When a new airline joined a route, the others got cheaper.** On 71 routes, the other airlines' fares fell 4.5% for people buying in the last 21 days (95% interval -7.0% to -2.0%) and 4.9% for people buying 22 to 90 days ahead (-7.0% to -2.8%). That's next to similar routes where the airlines stayed the same. When airlines came back for the season, there was no clear drop.
 
 **After Spirit stopped flying in May 2026, the other airlines on its routes didn't clearly raise fares more than they did elsewhere.** On 108 routes the difference was +1.3% for late buyers (-2.9% to +5.5%) and +2.9% for people buying 22 to 90 days ahead (-1.4% to +7.4%), so a rise of several percent can't be ruled out. People on those routes did end up paying more, because Spirit's cheap tickets were gone. With Spirit counted, the average fare 22 to 90 days ahead rose 10.0% more than on similar routes. Late buyers weren't hit harder than early ones.
 

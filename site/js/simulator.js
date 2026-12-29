@@ -33,7 +33,7 @@ function run() {
   const days = s.seats.prices.length, plan = s.seats.seats, at = (day, k) => Math.max(1, Math.min(seats, Math.round(seats - ((plan * (day + 1)) / days) * k)));
   const pick = Array.from({ length: 38 }, (_, i) => Math.min(days - 1, i * 4 + 2));
   lines($('path'), {
-    label: 'The best fare on each day', format: 'usd', low: 0, height: 300, labels: pick.map((x) => `${days - 1 - x}`), full: pick.map((x) => (days - 1 - x ? `${days - 1 - x} days before departure` : 'Departure day')),
+    label: 'The best fare on each day', format: 'usd', low: 0, height: 330, below: 'Days before departure', side: 'Fare each way', labels: pick.map((x) => `${days - 1 - x}`), full: pick.map((x) => (days - 1 - x ? `${days - 1 - x} days before departure` : 'Departure day')),
     series: [['Selling fast', 'late', 1.12], ['On track', 'middle', 1], ['Selling slowly', 'early', 0.7]].map(([name, color, k]) => ({ name, color, values: pick.map((x) => f.grid[s.seats.prices[x][at(x, k)]]) })),
   });
 }

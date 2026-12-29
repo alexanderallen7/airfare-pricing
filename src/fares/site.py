@@ -82,7 +82,7 @@ class Blocks:
         axis = [*months, target] if waiting else months
         f = {w: self.v(f"current.{w}.fare") for w in WINDOWS}
         series = [{"name": f"Bought {n} ahead", "color": w, "values": [d[str(m)][w] for m in months] + ([round(f[w], 2)] if waiting else []), "open": [len(axis) - 1] if waiting else None} for w, n in WINDOWS.items()]
-        spec = {"labels": [f"{short_month(m, False)} ’{m // 100 % 100}" for m in axis], "full": [sitedata.month_name(m) for m in axis], "series": series, "format": "usd", "low": 0, "height": 340}
+        spec = {"labels": [f"{short_month(m, False)} ’{m // 100 % 100}" for m in axis], "full": [sitedata.month_name(m) for m in axis], "series": series, "format": "usd", "low": 0, "height": 360, "side": "Average fare each way"}
         if waiting:
             spec["unknown"] = {"at": len(axis) - 1, "text": f"{sitedata.month_name(target)}: forecast only"}
         rows = [[sitedata.month_name(m), *(fmt_usd(d[str(m)][w]) for w in WINDOWS)] for m in months]
@@ -124,7 +124,7 @@ class Blocks:
             for k, n in (("regression", "forecast"), ("last_month", "fare_last_month"), ("moved", "rule_last_month_moved")):
                 lines[k].append(miss.get(n))
             rows.append([sitedata.month_name(e["month"]), "Saved before release", *(fmt_pct(miss[n], 2) if n in miss else ("<span class=\"unknown\">not out yet</span>" if n == "forecast" else "") for n in ("forecast", "fare_last_month", "rule_last_month_moved"))])
-        spec = {"labels": [f"{short_month(m, False)} ’{m // 100 % 100}" for m in months], "full": [sitedata.month_name(m) for m in months], "format": "pct", "tip": "pct1", "low": 0, "empty": "Not out yet",
+        spec = {"labels": [f"{short_month(m, False)} ’{m // 100 % 100}" for m in months], "full": [sitedata.month_name(m) for m in months], "format": "pct", "tip": "pct1", "low": 0, "empty": "Not out yet", "side": "Average miss",
                 "series": [{"name": "Model", "color": "late", "values": lines["regression"], "dots": True}, {"name": "Last month's fare", "color": "context", "values": lines["last_month"], "dots": True},
                            {"name": "Moved by last year's change", "color": "middle", "values": lines["moved"], "dash": True, "dots": True}],
                 "unknown": {"at": len(report.TEST), "text": "Saved forecasts"}}
@@ -193,7 +193,7 @@ class Blocks:
         panels = []
         for w in ("late", "middle"):
             x = d[w]
-            spec = {"labels": [f"{p['at']:+d}" if p["at"] else "0" for p in x], "full": [name(p["at"]) for p in x], "format": "signed0", "tip": "signed", "low": -0.15, "high": 0.1, "height": 270, "legend": False,
+            spec = {"labels": [f"{p['at']:+d}" if p["at"] else "0" for p in x], "full": [name(p["at"]) for p in x], "format": "signed0", "tip": "signed", "low": -0.15, "high": 0.1, "height": 300, "below": "Months from the new airline's first month", "side": "Difference in fare", "legend": False,
                     "series": [{"name": "Difference", "color": w, "values": [p["gap"] for p in x], "low": [p["low"] for p in x], "high": [p["high"] for p in x], "dots": True}],
                     "change": {"at": 6, "text": "New airline starts"}, "label": f"Other airlines' fares around the month a new airline started, bought {WINDOWS[w]} ahead"}
             panels.append(f"<div><h4>Bought {WINDOWS[w]} ahead</h4>{chart(f'entry-{w}', 'lines', spec)}</div>")
@@ -280,6 +280,8 @@ CLAIMS = (("windows.early_over_middle", lambda v: abs(v) < 0.03, "buying 91 days
           ("rivals.new_entry.early.clear", lambda v: not v, "no clear change for the earliest buyers"),
           *((f"rivals.spirit.{w}.clear", lambda v: not v, "Spirit's exit did not clearly raise other airlines' fares") for w in ("late", "middle", "early")),
           ("rivals.lasting_exit.late.earlier.together", lambda v: not v, "routes an airline left were already moving apart"),
+          ("rivals.seasonal_entry.late.clear", lambda v: not v, "no clear drop when an airline came back for the season"),
+          ("rivals.seasonal_entry.middle.clear", lambda v: not v, "no clear drop when an airline came back for the season"),
           ("sim.low.seats_over_ladder", lambda v: abs(v) < 0.002, "following the seats left adds about nothing when buyers are less sensitive"),
           ("planner.split_possible", lambda v: v == 0, "no airline has enough routes for the plain split"))
 

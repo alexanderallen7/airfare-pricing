@@ -58,14 +58,14 @@ function tip(el, x, y, rows, width) {
   t.style.top = `${Math.max(0, y)}px`;
 }
 
-/* spec: labels, full (long labels for the tooltip), series [{name, color, dash, values, low, high, open}], format, tip, low, high, height, unknown {at, text}, change {at, text}, legend */
+/* spec: labels, full (long labels for the tooltip), series [{name, color, dash, values, low, high, open}], format, tip, low, high, height, below (what the bottom axis counts), side (what the left axis counts), unknown {at, text}, change {at, text}, legend */
 export function lines(el, spec) {
   const f = format[spec.format], ft = format[spec.tip || spec.format], n = spec.labels.length;
   fit(el, (W) => {
     el.replaceChildren();
     const extra = spec.series.some((s) => s.open) ? [{ name: spec.openName || 'Forecast', dot: true }] : [];
     if (spec.legend !== false) el.append(key([...spec.series, ...extra]));
-    const H = spec.height || Math.max(230, Math.min(360, W * 0.42)), m = { l: spec.format === 'usd' ? 46 : 44, r: 14, t: 24, b: 30 };
+    const H = spec.height || Math.max(230, Math.min(360, W * 0.42)), m = { l: spec.format === 'usd' ? 46 : 44, r: 14, t: 24 + (spec.side ? 16 : 0), b: 30 + (spec.below ? 20 : 0) };
     const every = spec.series.flatMap((s) => [...s.values, ...(s.low || []), ...(s.high || [])]).filter((v) => v != null);
     let lo = spec.low ?? Math.min(...every), hi = spec.high ?? Math.max(...every);
     const pad = (hi - lo) * 0.06 || 1;
@@ -89,7 +89,9 @@ export function lines(el, spec) {
       svg.append(make('text', { x: at + (right ? 6 : -6), y: m.t - 8, 'text-anchor': right ? 'start' : 'end' }, spec.change.text));
     }
     const widest = Math.max(...spec.labels.map((t) => t.length)) * 7.2 + 14, gap = Math.max(1, Math.ceil(widest / ((W - m.l - m.r) / n)));
-    spec.labels.forEach((t, i) => { if ((n - 1 - i) % gap === 0) svg.append(make('text', { x: x(i), y: H - 8, 'text-anchor': 'middle' }, t)); });
+    spec.labels.forEach((t, i) => { if ((n - 1 - i) % gap === 0) svg.append(make('text', { x: x(i), y: H - m.b + 22, 'text-anchor': 'middle' }, t)); });
+    if (spec.below) svg.append(make('text', { x: m.l + (W - m.l - m.r) / 2, y: H - 6, 'text-anchor': 'middle' }, spec.below));
+    if (spec.side) svg.append(make('text', { x: 0, y: 12 }, spec.side));
     for (const s of spec.series) {
       if (s.low) {
         for (let i = 0; i < n; i++) if (s.low[i] != null) svg.append(make('line', { x1: x(i), x2: x(i), y1: y(s.low[i]), y2: y(s.high[i]), stroke: COLOR[s.color], 'stroke-width': 5, opacity: 0.28 }));

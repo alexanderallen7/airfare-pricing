@@ -42,7 +42,7 @@ function show() {
     card.append(el('h2', '', d.names[k]), el('p', 'quiet', bits.join(' ') || 'No longer enough tickets to show.'), chart);
     box.append(card);
     lines(chart, {
-      label: `${d.names[k]} fares, ${a} to ${b}`, format: 'usd', low: 0, high: top, height: 240,
+      label: `${d.names[k]} fares, ${a} to ${b}`, format: 'usd', low: 0, high: top, height: 256, side: 'Average fare each way',
       labels: months.map((m) => `${NAMES[(m % 100) - 1].slice(0, 3)} ’${Math.floor(m / 100) % 100}`), full: months.map((m) => `${NAMES[(m % 100) - 1]} ${Math.floor(m / 100)}`),
       series: WINDOWS.map(([name, color], i) => ({ name, color, values: waiting ? [...x.f[i], x.c?.[i]?.[0] ?? null] : x.f[i], open: waiting ? [last + 1] : null })),
     });

@@ -7283,6 +7283,12 @@
   "text": "128",
   "value": 128
  },
+ "tickets.kept": {
+  "note": "tickets in the clean table, every month so far",
+  "source": "cli.by_route",
+  "text": "123,834,221",
+  "value": 123834221
+ },
  "windows.AA.early_over_middle": {
   "note": "4,352 routes and months",
   "source": "sitedata.register_same_route",

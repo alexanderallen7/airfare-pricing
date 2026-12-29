@@ -15,7 +15,7 @@ function run() {
   $('under').textContent = `To find the ${format.pct1(drop)} drop in passengers a $${dollars} higher price should cause, on an average fare of ${format.usd(x.fare)}. For the plain split, add as many weeks before the test.`;
   const top = Math.max(x.routes, ...WEEKS.map((w) => need('split', w)));
   lines($('curve'), {
-    label: 'Routes needed by length of test', format: 'int', low: 0, high: top * 1.05, height: 300, labels: WEEKS.map(String), full: WEEKS.map((w) => `${w} weeks`),
+    label: 'Routes needed by length of test', format: 'int', low: 0, high: top * 1.05, height: 330, below: 'Weeks the test runs', side: 'Routes needed', labels: WEEKS.map(String), full: WEEKS.map((w) => `${w} weeks`),
     series: [{ name: 'Plain split', color: 'middle', values: WEEKS.map((w) => need('split', w)), dots: true }, { name: 'Switchback', color: 'late', values: WEEKS.map((w) => need('switch', w)), dots: true }, { name: `Routes ${x.name} has`, color: 'context', dash: true, values: WEEKS.map(() => x.routes) }],
   });
 }

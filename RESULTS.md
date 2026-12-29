@@ -1252,6 +1252,12 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `sim.middle.seats_over_ladder` | +1.1% | `simulate.solve` | simulated: average revenue |
 | `sim.seats` | 128 | `report.flight_settings` | average seats on a domestic flight, 202510 to 202609 |
 
+## tickets
+
+| Key | Shown as | Made by | Note |
+|---|---|---|---|
+| `tickets.kept` | 123,834,221 | `cli.by_route` | tickets in the clean table, every month so far |
+
 ## windows
 
 | Key | Shown as | Made by | Note |

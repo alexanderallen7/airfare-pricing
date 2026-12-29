@@ -201,6 +201,9 @@ def by_route(a) -> None:
     r = Results.load()
     r.drop("windows.")
     sitedata.register_same_route(r, fares, report.NAMES)
+    counts = tables.load_counts(clean=True)
+    kept = int(counts[counts.why == "kept"].tickets.sum())
+    r.add("tickets.kept", kept, f"{kept:,}", "cli.by_route", "tickets in the clean table, every month so far")
     r.save()
 
 
