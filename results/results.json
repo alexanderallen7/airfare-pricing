@@ -4232,6 +4232,1656 @@
   "text": "16",
   "value": 16
  },
+ "rivals.count.entry.new": {
+  "note": "October 2025 to July 2026, before routes with too few passengers drop out",
+  "source": "rivals.find_events",
+  "text": "348",
+  "value": 348
+ },
+ "rivals.count.entry.seasonal": {
+  "note": "October 2025 to July 2026, before routes with too few passengers drop out",
+  "source": "rivals.find_events",
+  "text": "672",
+  "value": 672
+ },
+ "rivals.count.exit.lasting": {
+  "note": "October 2025 to July 2026, before routes with too few passengers drop out",
+  "source": "rivals.find_events",
+  "text": "468",
+  "value": 468
+ },
+ "rivals.count.exit.seasonal": {
+  "note": "October 2025 to July 2026, before routes with too few passengers drop out",
+  "source": "rivals.find_events",
+  "text": "321",
+  "value": 321
+ },
+ "rivals.entry.early": {
+  "note": "beyond the comparison routes. 144 rows on 107 routes, against 1,408",
+  "source": "rivals.average",
+  "text": "+3.8%",
+  "value": 0.03766810783603769
+ },
+ "rivals.entry.early.clear": {
+  "note": "the interval leaves out zero",
+  "source": "rivals.average",
+  "text": "yes",
+  "value": true
+ },
+ "rivals.entry.early.earlier": {
+  "note": "the same gap before the change. 65 rows on 51 routes, against 812",
+  "source": "rivals.average",
+  "text": "-0.5%",
+  "value": -0.004818780330689165
+ },
+ "rivals.entry.early.earlier.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "-3.7% to +2.6%",
+  "value": [
+   -0.03725612494315833,
+   0.025855403458936
+  ]
+ },
+ "rivals.entry.early.earlier.together": {
+  "note": "the groups moved together before the change",
+  "source": "rivals.average",
+  "text": "yes",
+  "value": true
+ },
+ "rivals.entry.early.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "+0.8% to +6.7%",
+  "value": [
+   0.008440093367875212,
+   0.06733590122217703
+  ]
+ },
+ "rivals.entry.early.routes": {
+  "note": "routes that changed",
+  "source": "rivals.average",
+  "text": "107",
+  "value": 107
+ },
+ "rivals.entry.late": {
+  "note": "beyond the comparison routes. 258 rows on 186 routes, against 2,737",
+  "source": "rivals.average",
+  "text": "-0.9%",
+  "value": -0.00850038563476696
+ },
+ "rivals.entry.late.clear": {
+  "note": "the interval leaves out zero",
+  "source": "rivals.average",
+  "text": "no",
+  "value": false
+ },
+ "rivals.entry.late.earlier": {
+  "note": "the same gap before the change. 154 rows on 118 routes, against 2,367",
+  "source": "rivals.average",
+  "text": "+0.2%",
+  "value": 0.0018081697785672368
+ },
+ "rivals.entry.late.earlier.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "-1.6% to +1.8%",
+  "value": [
+   -0.016067666482266096,
+   0.01840565094746971
+  ]
+ },
+ "rivals.entry.late.earlier.together": {
+  "note": "the groups moved together before the change",
+  "source": "rivals.average",
+  "text": "yes",
+  "value": true
+ },
+ "rivals.entry.late.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "-3.0% to +1.6%",
+  "value": [
+   -0.03026717121447564,
+   0.016136259303527023
+  ]
+ },
+ "rivals.entry.late.routes": {
+  "note": "routes that changed",
+  "source": "rivals.average",
+  "text": "186",
+  "value": 186
+ },
+ "rivals.entry.middle": {
+  "note": "beyond the comparison routes. 255 rows on 184 routes, against 2,656",
+  "source": "rivals.average",
+  "text": "+0.4%",
+  "value": 0.0037989046857687114
+ },
+ "rivals.entry.middle.clear": {
+  "note": "the interval leaves out zero",
+  "source": "rivals.average",
+  "text": "no",
+  "value": false
+ },
+ "rivals.entry.middle.earlier": {
+  "note": "the same gap before the change. 149 rows on 114 routes, against 2,220",
+  "source": "rivals.average",
+  "text": "-0.9%",
+  "value": -0.00929399777731199
+ },
+ "rivals.entry.middle.earlier.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "-3.3% to +0.9%",
+  "value": [
+   -0.03267339521828616,
+   0.009249759206996444
+  ]
+ },
+ "rivals.entry.middle.earlier.together": {
+  "note": "the groups moved together before the change",
+  "source": "rivals.average",
+  "text": "yes",
+  "value": true
+ },
+ "rivals.entry.middle.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "-3.4% to +3.5%",
+  "value": [
+   -0.03419037253351498,
+   0.034547090317248674
+  ]
+ },
+ "rivals.entry.middle.routes": {
+  "note": "routes that changed",
+  "source": "rivals.average",
+  "text": "184",
+  "value": 184
+ },
+ "rivals.exit.early": {
+  "note": "beyond the comparison routes. 216 rows on 140 routes, against 1,408",
+  "source": "rivals.average",
+  "text": "-3.1%",
+  "value": -0.0314631872311425
+ },
+ "rivals.exit.early.clear": {
+  "note": "the interval leaves out zero",
+  "source": "rivals.average",
+  "text": "yes",
+  "value": true
+ },
+ "rivals.exit.early.earlier": {
+  "note": "the same gap before the change. 164 rows on 107 routes, against 812",
+  "source": "rivals.average",
+  "text": "+0.3%",
+  "value": 0.003438401384706413
+ },
+ "rivals.exit.early.earlier.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "-2.6% to +3.6%",
+  "value": [
+   -0.025677849978576917,
+   0.03640896143607675
+  ]
+ },
+ "rivals.exit.early.earlier.together": {
+  "note": "the groups moved together before the change",
+  "source": "rivals.average",
+  "text": "yes",
+  "value": true
+ },
+ "rivals.exit.early.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "-5.7% to -0.9%",
+  "value": [
+   -0.05691080769839907,
+   -0.008849238481934751
+  ]
+ },
+ "rivals.exit.early.routes": {
+  "note": "routes that changed",
+  "source": "rivals.average",
+  "text": "140",
+  "value": 140
+ },
+ "rivals.exit.late": {
+  "note": "beyond the comparison routes. 343 rows on 215 routes, against 2,737",
+  "source": "rivals.average",
+  "text": "+1.4%",
+  "value": 0.014308360854613511
+ },
+ "rivals.exit.late.clear": {
+  "note": "the interval leaves out zero",
+  "source": "rivals.average",
+  "text": "no",
+  "value": false
+ },
+ "rivals.exit.late.earlier": {
+  "note": "the same gap before the change. 251 rows on 154 routes, against 2,367",
+  "source": "rivals.average",
+  "text": "+2.5%",
+  "value": 0.02471048887590488
+ },
+ "rivals.exit.late.earlier.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "+0.6% to +4.5%",
+  "value": [
+   0.005608737014413334,
+   0.04534086807932636
+  ]
+ },
+ "rivals.exit.late.earlier.together": {
+  "note": "the groups moved together before the change",
+  "source": "rivals.average",
+  "text": "no",
+  "value": false
+ },
+ "rivals.exit.late.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "-0.3% to +3.3%",
+  "value": [
+   -0.003281978555696785,
+   0.033012507998417595
+  ]
+ },
+ "rivals.exit.late.routes": {
+  "note": "routes that changed",
+  "source": "rivals.average",
+  "text": "215",
+  "value": 215
+ },
+ "rivals.exit.middle": {
+  "note": "beyond the comparison routes. 340 rows on 216 routes, against 2,656",
+  "source": "rivals.average",
+  "text": "-1.2%",
+  "value": -0.011974051794849006
+ },
+ "rivals.exit.middle.clear": {
+  "note": "the interval leaves out zero",
+  "source": "rivals.average",
+  "text": "no",
+  "value": false
+ },
+ "rivals.exit.middle.earlier": {
+  "note": "the same gap before the change. 254 rows on 156 routes, against 2,220",
+  "source": "rivals.average",
+  "text": "-0.4%",
+  "value": -0.0039789105251516466
+ },
+ "rivals.exit.middle.earlier.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "-2.7% to +2.3%",
+  "value": [
+   -0.026990127650419304,
+   0.02345618347335776
+  ]
+ },
+ "rivals.exit.middle.earlier.together": {
+  "note": "the groups moved together before the change",
+  "source": "rivals.average",
+  "text": "yes",
+  "value": true
+ },
+ "rivals.exit.middle.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "-3.3% to +1.1%",
+  "value": [
+   -0.03336743338351833,
+   0.010835130295409723
+  ]
+ },
+ "rivals.exit.middle.routes": {
+  "note": "routes that changed",
+  "source": "rivals.average",
+  "text": "216",
+  "value": 216
+ },
+ "rivals.lasting_exit.early": {
+  "note": "beyond the comparison routes. 160 rows on 100 routes, against 1,408",
+  "source": "rivals.average",
+  "text": "-1.1%",
+  "value": -0.0112761599303417
+ },
+ "rivals.lasting_exit.early.clear": {
+  "note": "the interval leaves out zero",
+  "source": "rivals.average",
+  "text": "no",
+  "value": false
+ },
+ "rivals.lasting_exit.early.earlier": {
+  "note": "the same gap before the change. 126 rows on 79 routes, against 812",
+  "source": "rivals.average",
+  "text": "+0.8%",
+  "value": 0.008171548504573467
+ },
+ "rivals.lasting_exit.early.earlier.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "-2.4% to +4.1%",
+  "value": [
+   -0.024374938121630052,
+   0.041420634762618036
+  ]
+ },
+ "rivals.lasting_exit.early.earlier.together": {
+  "note": "the groups moved together before the change",
+  "source": "rivals.average",
+  "text": "yes",
+  "value": true
+ },
+ "rivals.lasting_exit.early.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "-3.7% to +1.2%",
+  "value": [
+   -0.03692872020709481,
+   0.012274211210535846
+  ]
+ },
+ "rivals.lasting_exit.early.routes": {
+  "note": "routes that changed",
+  "source": "rivals.average",
+  "text": "100",
+  "value": 100
+ },
+ "rivals.lasting_exit.late": {
+  "note": "beyond the comparison routes. 243 rows on 147 routes, against 2,737",
+  "source": "rivals.average",
+  "text": "+2.3%",
+  "value": 0.02321744383047153
+ },
+ "rivals.lasting_exit.late.clear": {
+  "note": "the interval leaves out zero",
+  "source": "rivals.average",
+  "text": "yes",
+  "value": true
+ },
+ "rivals.lasting_exit.late.earlier": {
+  "note": "the same gap before the change. 187 rows on 112 routes, against 2,367",
+  "source": "rivals.average",
+  "text": "+2.5%",
+  "value": 0.025136187177153158
+ },
+ "rivals.lasting_exit.late.earlier.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "+0.4% to +5.0%",
+  "value": [
+   0.003653289643497315,
+   0.04997685467134105
+  ]
+ },
+ "rivals.lasting_exit.late.earlier.together": {
+  "note": "the groups moved together before the change",
+  "source": "rivals.average",
+  "text": "no",
+  "value": false
+ },
+ "rivals.lasting_exit.late.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "+0.5% to +4.7%",
+  "value": [
+   0.004621686335023245,
+   0.04661755797183931
+  ]
+ },
+ "rivals.lasting_exit.late.routes": {
+  "note": "routes that changed",
+  "source": "rivals.average",
+  "text": "147",
+  "value": 147
+ },
+ "rivals.lasting_exit.middle": {
+  "note": "beyond the comparison routes. 243 rows on 148 routes, against 2,656",
+  "source": "rivals.average",
+  "text": "+0.0%",
+  "value": 0.0001608880884238495
+ },
+ "rivals.lasting_exit.middle.clear": {
+  "note": "the interval leaves out zero",
+  "source": "rivals.average",
+  "text": "no",
+  "value": false
+ },
+ "rivals.lasting_exit.middle.earlier": {
+  "note": "the same gap before the change. 189 rows on 113 routes, against 2,220",
+  "source": "rivals.average",
+  "text": "-0.9%",
+  "value": -0.008930856591314651
+ },
+ "rivals.lasting_exit.middle.earlier.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "-3.5% to +1.3%",
+  "value": [
+   -0.03536610948122143,
+   0.013265391357484946
+  ]
+ },
+ "rivals.lasting_exit.middle.earlier.together": {
+  "note": "the groups moved together before the change",
+  "source": "rivals.average",
+  "text": "yes",
+  "value": true
+ },
+ "rivals.lasting_exit.middle.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "-2.5% to +2.8%",
+  "value": [
+   -0.02460515119003326,
+   0.02826502511367357
+  ]
+ },
+ "rivals.lasting_exit.middle.routes": {
+  "note": "routes that changed",
+  "source": "rivals.average",
+  "text": "148",
+  "value": 148
+ },
+ "rivals.new_entry.early": {
+  "note": "beyond the comparison routes. 60 rows on 46 routes, against 1,408",
+  "source": "rivals.average",
+  "text": "-0.3%",
+  "value": -0.0030333139382610064
+ },
+ "rivals.new_entry.early.clear": {
+  "note": "the interval leaves out zero",
+  "source": "rivals.average",
+  "text": "no",
+  "value": false
+ },
+ "rivals.new_entry.early.earlier": {
+  "note": "the same gap before the change. 24 rows on 21 routes, against 812",
+  "source": "rivals.average",
+  "text": "-2.8%",
+  "value": -0.028322925475025573
+ },
+ "rivals.new_entry.early.earlier.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "-7.0% to +1.3%",
+  "value": [
+   -0.06972406075838633,
+   0.01250322587839281
+  ]
+ },
+ "rivals.new_entry.early.earlier.together": {
+  "note": "the groups moved together before the change",
+  "source": "rivals.average",
+  "text": "yes",
+  "value": true
+ },
+ "rivals.new_entry.early.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "-2.7% to +1.9%",
+  "value": [
+   -0.026910185124503383,
+   0.018778869717190227
+  ]
+ },
+ "rivals.new_entry.early.routes": {
+  "note": "routes that changed",
+  "source": "rivals.average",
+  "text": "46",
+  "value": 46
+ },
+ "rivals.new_entry.late": {
+  "note": "beyond the comparison routes. 98 rows on 71 routes, against 2,737",
+  "source": "rivals.average",
+  "text": "-4.5%",
+  "value": -0.04450528050426106
+ },
+ "rivals.new_entry.late.clear": {
+  "note": "the interval leaves out zero",
+  "source": "rivals.average",
+  "text": "yes",
+  "value": true
+ },
+ "rivals.new_entry.late.earlier": {
+  "note": "the same gap before the change. 45 rows on 36 routes, against 2,367",
+  "source": "rivals.average",
+  "text": "-0.6%",
+  "value": -0.00606298536177341
+ },
+ "rivals.new_entry.late.earlier.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "-3.4% to +2.2%",
+  "value": [
+   -0.03415508259827593,
+   0.021904237602426324
+  ]
+ },
+ "rivals.new_entry.late.earlier.together": {
+  "note": "the groups moved together before the change",
+  "source": "rivals.average",
+  "text": "yes",
+  "value": true
+ },
+ "rivals.new_entry.late.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "-7.0% to -2.0%",
+  "value": [
+   -0.07001292646768997,
+   -0.019655316945206502
+  ]
+ },
+ "rivals.new_entry.late.routes": {
+  "note": "routes that changed",
+  "source": "rivals.average",
+  "text": "71",
+  "value": 71
+ },
+ "rivals.new_entry.late_less_early": {
+  "note": "late buyers' difference less that of everyone who bought 22 or more days ahead, in log points",
+  "source": "rivals.gap",
+  "text": "-0.2 points",
+  "value": -0.0015957478693887292
+ },
+ "rivals.new_entry.late_less_early.clear": {
+  "note": "the interval leaves out zero",
+  "source": "rivals.gap",
+  "text": "no",
+  "value": false
+ },
+ "rivals.new_entry.late_less_early.interval": {
+  "note": "95%",
+  "source": "rivals.gap",
+  "text": "-3.0 to +2.4 points",
+  "value": [
+   -0.02992003230709209,
+   0.024333530919959632
+  ]
+ },
+ "rivals.new_entry.middle": {
+  "note": "beyond the comparison routes. 97 rows on 71 routes, against 2,656",
+  "source": "rivals.average",
+  "text": "-4.9%",
+  "value": -0.04920960797485796
+ },
+ "rivals.new_entry.middle.clear": {
+  "note": "the interval leaves out zero",
+  "source": "rivals.average",
+  "text": "yes",
+  "value": true
+ },
+ "rivals.new_entry.middle.earlier": {
+  "note": "the same gap before the change. 44 rows on 35 routes, against 2,220",
+  "source": "rivals.average",
+  "text": "+0.9%",
+  "value": 0.008523333153170665
+ },
+ "rivals.new_entry.middle.earlier.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "-1.7% to +3.0%",
+  "value": [
+   -0.017350448929523754,
+   0.02999407821458444
+  ]
+ },
+ "rivals.new_entry.middle.earlier.together": {
+  "note": "the groups moved together before the change",
+  "source": "rivals.average",
+  "text": "yes",
+  "value": true
+ },
+ "rivals.new_entry.middle.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "-7.0% to -2.8%",
+  "value": [
+   -0.07013430741827831,
+   -0.027865869632132667
+  ]
+ },
+ "rivals.new_entry.middle.routes": {
+  "note": "routes that changed",
+  "source": "rivals.average",
+  "text": "71",
+  "value": 71
+ },
+ "rivals.raw.early.other_routes": {
+  "note": "other airlines' fares, July to September 2026 against a year earlier, with nothing taken out",
+  "source": "rivals.spirit_rows",
+  "text": "+17%",
+  "value": 0.1684521647347983
+ },
+ "rivals.raw.early.spirit_routes": {
+  "note": "other airlines' fares, July to September 2026 against a year earlier, with nothing taken out",
+  "source": "rivals.spirit_rows",
+  "text": "+20%",
+  "value": 0.19582783100223433
+ },
+ "rivals.raw.late.other_routes": {
+  "note": "other airlines' fares, July to September 2026 against a year earlier, with nothing taken out",
+  "source": "rivals.spirit_rows",
+  "text": "+20%",
+  "value": 0.2034389147377682
+ },
+ "rivals.raw.late.spirit_routes": {
+  "note": "other airlines' fares, July to September 2026 against a year earlier, with nothing taken out",
+  "source": "rivals.spirit_rows",
+  "text": "+24%",
+  "value": 0.23796455803455774
+ },
+ "rivals.raw.middle.other_routes": {
+  "note": "other airlines' fares, July to September 2026 against a year earlier, with nothing taken out",
+  "source": "rivals.spirit_rows",
+  "text": "+25%",
+  "value": 0.24796458983812042
+ },
+ "rivals.raw.middle.spirit_routes": {
+  "note": "other airlines' fares, July to September 2026 against a year earlier, with nothing taken out",
+  "source": "rivals.spirit_rows",
+  "text": "+29%",
+  "value": 0.2859120578059511
+ },
+ "rivals.seasonal_entry.early": {
+  "note": "beyond the comparison routes. 84 rows on 63 routes, against 1,408",
+  "source": "rivals.average",
+  "text": "+5.9%",
+  "value": 0.05944482916308713
+ },
+ "rivals.seasonal_entry.early.clear": {
+  "note": "the interval leaves out zero",
+  "source": "rivals.average",
+  "text": "yes",
+  "value": true
+ },
+ "rivals.seasonal_entry.early.earlier": {
+  "note": "the same gap before the change. 41 rows on 31 routes, against 812",
+  "source": "rivals.average",
+  "text": "+0.4%",
+  "value": 0.004218218799525442
+ },
+ "rivals.seasonal_entry.early.earlier.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "-3.7% to +3.9%",
+  "value": [
+   -0.03715204568575137,
+   0.03861291590403182
+  ]
+ },
+ "rivals.seasonal_entry.early.earlier.together": {
+  "note": "the groups moved together before the change",
+  "source": "rivals.average",
+  "text": "yes",
+  "value": true
+ },
+ "rivals.seasonal_entry.early.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "+1.0% to +10.0%",
+  "value": [
+   0.010413714204552615,
+   0.10000790044562669
+  ]
+ },
+ "rivals.seasonal_entry.early.routes": {
+  "note": "routes that changed",
+  "source": "rivals.average",
+  "text": "63",
+  "value": 63
+ },
+ "rivals.seasonal_entry.late": {
+  "note": "beyond the comparison routes. 160 rows on 118 routes, against 2,737",
+  "source": "rivals.average",
+  "text": "+1.7%",
+  "value": 0.017151566588486933
+ },
+ "rivals.seasonal_entry.late.clear": {
+  "note": "the interval leaves out zero",
+  "source": "rivals.average",
+  "text": "no",
+  "value": false
+ },
+ "rivals.seasonal_entry.late.earlier": {
+  "note": "the same gap before the change. 109 rows on 83 routes, against 2,367",
+  "source": "rivals.average",
+  "text": "+0.6%",
+  "value": 0.005816411103546804
+ },
+ "rivals.seasonal_entry.late.earlier.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "-1.3% to +3.2%",
+  "value": [
+   -0.012519799343083227,
+   0.03151614732004915
+  ]
+ },
+ "rivals.seasonal_entry.late.earlier.together": {
+  "note": "the groups moved together before the change",
+  "source": "rivals.average",
+  "text": "yes",
+  "value": true
+ },
+ "rivals.seasonal_entry.late.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "-1.3% to +4.8%",
+  "value": [
+   -0.013187026137650326,
+   0.04785312989375212
+  ]
+ },
+ "rivals.seasonal_entry.late.routes": {
+  "note": "routes that changed",
+  "source": "rivals.average",
+  "text": "118",
+  "value": 118
+ },
+ "rivals.seasonal_entry.middle": {
+  "note": "beyond the comparison routes. 158 rows on 116 routes, against 2,656",
+  "source": "rivals.average",
+  "text": "+3.8%",
+  "value": 0.03762544053502981
+ },
+ "rivals.seasonal_entry.middle.clear": {
+  "note": "the interval leaves out zero",
+  "source": "rivals.average",
+  "text": "no",
+  "value": false
+ },
+ "rivals.seasonal_entry.middle.earlier": {
+  "note": "the same gap before the change. 105 rows on 80 routes, against 2,220",
+  "source": "rivals.average",
+  "text": "-1.7%",
+  "value": -0.01723461666861059
+ },
+ "rivals.seasonal_entry.middle.earlier.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "-4.3% to +0.9%",
+  "value": [
+   -0.04253774906353491,
+   0.008570675302920217
+  ]
+ },
+ "rivals.seasonal_entry.middle.earlier.together": {
+  "note": "the groups moved together before the change",
+  "source": "rivals.average",
+  "text": "yes",
+  "value": true
+ },
+ "rivals.seasonal_entry.middle.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "-1.0% to +7.8%",
+  "value": [
+   -0.010455820153265294,
+   0.07767932052675652
+  ]
+ },
+ "rivals.seasonal_entry.middle.routes": {
+  "note": "routes that changed",
+  "source": "rivals.average",
+  "text": "116",
+  "value": 116
+ },
+ "rivals.seasonal_exit.early": {
+  "note": "beyond the comparison routes. 56 rows on 41 routes, against 1,403",
+  "source": "rivals.average",
+  "text": "-9.5%",
+  "value": -0.09461405385519694
+ },
+ "rivals.seasonal_exit.early.clear": {
+  "note": "the interval leaves out zero",
+  "source": "rivals.average",
+  "text": "yes",
+  "value": true
+ },
+ "rivals.seasonal_exit.early.earlier": {
+  "note": "the same gap before the change. 38 rows on 29 routes, against 810",
+  "source": "rivals.average",
+  "text": "-1.7%",
+  "value": -0.016694396979124893
+ },
+ "rivals.seasonal_exit.early.earlier.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "-7.2% to +2.4%",
+  "value": [
+   -0.07173261193280833,
+   0.024343477325919904
+  ]
+ },
+ "rivals.seasonal_exit.early.earlier.together": {
+  "note": "the groups moved together before the change",
+  "source": "rivals.average",
+  "text": "yes",
+  "value": true
+ },
+ "rivals.seasonal_exit.early.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "-12.8% to -5.5%",
+  "value": [
+   -0.12803245654157636,
+   -0.054827975784835004
+  ]
+ },
+ "rivals.seasonal_exit.early.routes": {
+  "note": "routes that changed",
+  "source": "rivals.average",
+  "text": "41",
+  "value": 41
+ },
+ "rivals.seasonal_exit.late": {
+  "note": "beyond the comparison routes. 100 rows on 71 routes, against 2,737",
+  "source": "rivals.average",
+  "text": "-1.6%",
+  "value": -0.016264744044928947
+ },
+ "rivals.seasonal_exit.late.clear": {
+  "note": "the interval leaves out zero",
+  "source": "rivals.average",
+  "text": "no",
+  "value": false
+ },
+ "rivals.seasonal_exit.late.earlier": {
+  "note": "the same gap before the change. 64 rows on 43 routes, against 2,367",
+  "source": "rivals.average",
+  "text": "+2.3%",
+  "value": 0.02301376609340111
+ },
+ "rivals.seasonal_exit.late.earlier.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "-0.5% to +4.7%",
+  "value": [
+   -0.005470846764789594,
+   0.04683552643908917
+  ]
+ },
+ "rivals.seasonal_exit.late.earlier.together": {
+  "note": "the groups moved together before the change",
+  "source": "rivals.average",
+  "text": "yes",
+  "value": true
+ },
+ "rivals.seasonal_exit.late.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "-3.5% to +0.8%",
+  "value": [
+   -0.03504379325013285,
+   0.008370181533876586
+  ]
+ },
+ "rivals.seasonal_exit.late.routes": {
+  "note": "routes that changed",
+  "source": "rivals.average",
+  "text": "71",
+  "value": 71
+ },
+ "rivals.seasonal_exit.middle": {
+  "note": "beyond the comparison routes. 97 rows on 71 routes, against 2,656",
+  "source": "rivals.average",
+  "text": "-5.2%",
+  "value": -0.05213647826805157
+ },
+ "rivals.seasonal_exit.middle.clear": {
+  "note": "the interval leaves out zero",
+  "source": "rivals.average",
+  "text": "yes",
+  "value": true
+ },
+ "rivals.seasonal_exit.middle.earlier": {
+  "note": "the same gap before the change. 65 rows on 44 routes, against 2,220",
+  "source": "rivals.average",
+  "text": "+1.6%",
+  "value": 0.016028502276943524
+ },
+ "rivals.seasonal_exit.middle.earlier.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "-4.2% to +8.8%",
+  "value": [
+   -0.04221198493187972,
+   0.0875161146513086
+  ]
+ },
+ "rivals.seasonal_exit.middle.earlier.together": {
+  "note": "the groups moved together before the change",
+  "source": "rivals.average",
+  "text": "yes",
+  "value": true
+ },
+ "rivals.seasonal_exit.middle.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "-8.2% to -1.8%",
+  "value": [
+   -0.08166225471193933,
+   -0.017705474148336564
+  ]
+ },
+ "rivals.seasonal_exit.middle.routes": {
+  "note": "routes that changed",
+  "source": "rivals.average",
+  "text": "71",
+  "value": 71
+ },
+ "rivals.spirit.ahead": {
+  "note": "beyond the comparison routes. 371 rows on 108 routes, against 1,897",
+  "source": "rivals.average",
+  "text": "+2.2%",
+  "value": 0.02177167748854325
+ },
+ "rivals.spirit.ahead.clear": {
+  "note": "the interval leaves out zero",
+  "source": "rivals.average",
+  "text": "no",
+  "value": false
+ },
+ "rivals.spirit.ahead.earlier": {
+  "note": "the same gap before the change. 353 rows on 108 routes, against 1,655",
+  "source": "rivals.average",
+  "text": "+7.1%",
+  "value": 0.07140391079020847
+ },
+ "rivals.spirit.ahead.earlier.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "+3.3% to +10.6%",
+  "value": [
+   0.03268041233781949,
+   0.10647663840729638
+  ]
+ },
+ "rivals.spirit.ahead.earlier.together": {
+  "note": "the groups moved together before the change",
+  "source": "rivals.average",
+  "text": "no",
+  "value": false
+ },
+ "rivals.spirit.ahead.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "-1.8% to +6.1%",
+  "value": [
+   -0.017930072414105047,
+   0.06088179231918489
+  ]
+ },
+ "rivals.spirit.ahead.routes": {
+  "note": "routes that changed",
+  "source": "rivals.average",
+  "text": "108",
+  "value": 108
+ },
+ "rivals.spirit.ahead.september": {
+  "note": "September 2026 alone, against September 2025. 109 routes",
+  "source": "rivals.average",
+  "text": "+2.8%",
+  "value": 0.027504970739534285
+ },
+ "rivals.spirit.ahead.september.interval": {
+  "note": "95%",
+  "source": "rivals.average",
+  "text": "-1.5% to +6.6%",
+  "value": [
+   -0.014523721259312339,
+   0.06606932116994413
+  ]
+ },
+ "rivals.spirit.early": {
+  "note": "beyond the comparison routes. 172 rows on 105 routes, against 968",
+  "source": "rivals.average",
+  "text": "-1.0%",
+  "value": -0.009679041832236779
+ },
+ "rivals.spirit.early.clear": {
+  "note": "the interval leaves out zero",
+  "source": "rivals.average",
+  "text": "no",
+  "value": false
+ },
+ "rivals.spirit.early.earlier": {
+  "note": "the same gap before the change. 154 rows on 99 routes, against 525",
+  "source": "rivals.average",
+  "text": "+7.0%",
+  "value": 0.06984526156948112
+ },
+ "rivals.spirit.early.earlier.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "+3.6% to +10.6%",
+  "value": [
+   0.03554197581679808,
+   0.10551826125131614
+  ]
+ },
+ "rivals.spirit.early.earlier.together": {
+  "note": "the groups moved together before the change",
+  "source": "rivals.average",
+  "text": "no",
+  "value": false
+ },
+ "rivals.spirit.early.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "-4.1% to +2.4%",
+  "value": [
+   -0.041245874629213364,
+   0.024444503051831212
+  ]
+ },
+ "rivals.spirit.early.routes": {
+  "note": "routes that changed",
+  "source": "rivals.average",
+  "text": "105",
+  "value": 105
+ },
+ "rivals.spirit.early.september": {
+  "note": "September 2026 alone, against September 2025. 105 routes",
+  "source": "rivals.average",
+  "text": "-2.1%",
+  "value": -0.02073926270831916
+ },
+ "rivals.spirit.early.september.interval": {
+  "note": "95%",
+  "source": "rivals.average",
+  "text": "-5.6% to +1.7%",
+  "value": [
+   -0.05600151381775642,
+   0.0167642937506276
+  ]
+ },
+ "rivals.spirit.late": {
+  "note": "beyond the comparison routes. 198 rows on 108 routes, against 1,968",
+  "source": "rivals.average",
+  "text": "+1.3%",
+  "value": 0.012791383988211003
+ },
+ "rivals.spirit.late.clear": {
+  "note": "the interval leaves out zero",
+  "source": "rivals.average",
+  "text": "no",
+  "value": false
+ },
+ "rivals.spirit.late.earlier": {
+  "note": "the same gap before the change. 199 rows on 108 routes, against 1,787",
+  "source": "rivals.average",
+  "text": "-1.8%",
+  "value": -0.01804200712608328
+ },
+ "rivals.spirit.late.earlier.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "-4.9% to +1.0%",
+  "value": [
+   -0.04944789384639281,
+   0.010342777704752448
+  ]
+ },
+ "rivals.spirit.late.earlier.together": {
+  "note": "the groups moved together before the change",
+  "source": "rivals.average",
+  "text": "yes",
+  "value": true
+ },
+ "rivals.spirit.late.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "-2.9% to +5.5%",
+  "value": [
+   -0.029218749241902042,
+   0.05475368612680098
+  ]
+ },
+ "rivals.spirit.late.routes": {
+  "note": "routes that changed",
+  "source": "rivals.average",
+  "text": "108",
+  "value": 108
+ },
+ "rivals.spirit.late.september": {
+  "note": "September 2026 alone, against September 2025. 108 routes",
+  "source": "rivals.average",
+  "text": "+2.4%",
+  "value": 0.02403872644494487
+ },
+ "rivals.spirit.late.september.interval": {
+  "note": "95%",
+  "source": "rivals.average",
+  "text": "-3.2% to +7.2%",
+  "value": [
+   -0.032142480752527236,
+   0.07171958291197078
+  ]
+ },
+ "rivals.spirit.late_less_early": {
+  "note": "late buyers' difference less that of everyone who bought 22 or more days ahead, in log points",
+  "source": "rivals.gap",
+  "text": "-0.9 points",
+  "value": -0.008827794025928539
+ },
+ "rivals.spirit.late_less_early.clear": {
+  "note": "the interval leaves out zero",
+  "source": "rivals.gap",
+  "text": "no",
+  "value": false
+ },
+ "rivals.spirit.late_less_early.interval": {
+  "note": "95%",
+  "source": "rivals.gap",
+  "text": "-4.2 to +2.1 points",
+  "value": [
+   -0.04179849897527428,
+   0.02089930870537107
+  ]
+ },
+ "rivals.spirit.middle": {
+  "note": "beyond the comparison routes. 199 rows on 108 routes, against 1,893",
+  "source": "rivals.average",
+  "text": "+2.9%",
+  "value": 0.02901986938394474
+ },
+ "rivals.spirit.middle.clear": {
+  "note": "the interval leaves out zero",
+  "source": "rivals.average",
+  "text": "no",
+  "value": false
+ },
+ "rivals.spirit.middle.earlier": {
+  "note": "the same gap before the change. 199 rows on 108 routes, against 1,653",
+  "source": "rivals.average",
+  "text": "+7.2%",
+  "value": 0.07174544034390551
+ },
+ "rivals.spirit.middle.earlier.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "+3.6% to +10.9%",
+  "value": [
+   0.03580363355422933,
+   0.10932389874685033
+  ]
+ },
+ "rivals.spirit.middle.earlier.together": {
+  "note": "the groups moved together before the change",
+  "source": "rivals.average",
+  "text": "no",
+  "value": false
+ },
+ "rivals.spirit.middle.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "-1.4% to +7.4%",
+  "value": [
+   -0.014411957835025357,
+   0.0744927178662238
+  ]
+ },
+ "rivals.spirit.middle.routes": {
+  "note": "routes that changed",
+  "source": "rivals.average",
+  "text": "108",
+  "value": 108
+ },
+ "rivals.spirit.middle.september": {
+  "note": "September 2026 alone, against September 2025. 109 routes",
+  "source": "rivals.average",
+  "text": "+3.9%",
+  "value": 0.03872937969080681
+ },
+ "rivals.spirit.middle.september.interval": {
+  "note": "95%",
+  "source": "rivals.average",
+  "text": "-0.9% to +8.2%",
+  "value": [
+   -0.008889397812546385,
+   0.08199565170703549
+  ]
+ },
+ "rivals.spirit_low_fares.early": {
+  "note": "beyond the comparison routes. 172 rows on 105 routes, against 968",
+  "source": "rivals.average",
+  "text": "-3.8%",
+  "value": -0.037811935932077656
+ },
+ "rivals.spirit_low_fares.early.clear": {
+  "note": "the interval leaves out zero",
+  "source": "rivals.average",
+  "text": "no",
+  "value": false
+ },
+ "rivals.spirit_low_fares.early.earlier": {
+  "note": "the same gap before the change. 154 rows on 99 routes, against 525",
+  "source": "rivals.average",
+  "text": "+2.1%",
+  "value": 0.02081771951726008
+ },
+ "rivals.spirit_low_fares.early.earlier.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "-1.6% to +5.8%",
+  "value": [
+   -0.016406008533532024,
+   0.05799188477508599
+  ]
+ },
+ "rivals.spirit_low_fares.early.earlier.together": {
+  "note": "the groups moved together before the change",
+  "source": "rivals.average",
+  "text": "yes",
+  "value": true
+ },
+ "rivals.spirit_low_fares.early.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "-8.9% to +1.6%",
+  "value": [
+   -0.0891291391923198,
+   0.01613491027450742
+  ]
+ },
+ "rivals.spirit_low_fares.early.routes": {
+  "note": "routes that changed",
+  "source": "rivals.average",
+  "text": "105",
+  "value": 105
+ },
+ "rivals.spirit_low_fares.late": {
+  "note": "beyond the comparison routes. 198 rows on 108 routes, against 1,968",
+  "source": "rivals.average",
+  "text": "+5.0%",
+  "value": 0.05030673058782753
+ },
+ "rivals.spirit_low_fares.late.clear": {
+  "note": "the interval leaves out zero",
+  "source": "rivals.average",
+  "text": "no",
+  "value": false
+ },
+ "rivals.spirit_low_fares.late.earlier": {
+  "note": "the same gap before the change. 199 rows on 108 routes, against 1,787",
+  "source": "rivals.average",
+  "text": "-0.2%",
+  "value": -0.0021832767922269625
+ },
+ "rivals.spirit_low_fares.late.earlier.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "-4.6% to +3.3%",
+  "value": [
+   -0.04594169814550619,
+   0.033088883455274054
+  ]
+ },
+ "rivals.spirit_low_fares.late.earlier.together": {
+  "note": "the groups moved together before the change",
+  "source": "rivals.average",
+  "text": "yes",
+  "value": true
+ },
+ "rivals.spirit_low_fares.late.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "-1.6% to +11.2%",
+  "value": [
+   -0.015509289423050743,
+   0.11168407715379125
+  ]
+ },
+ "rivals.spirit_low_fares.late.routes": {
+  "note": "routes that changed",
+  "source": "rivals.average",
+  "text": "108",
+  "value": 108
+ },
+ "rivals.spirit_low_fares.middle": {
+  "note": "beyond the comparison routes. 199 rows on 108 routes, against 1,893",
+  "source": "rivals.average",
+  "text": "+0.5%",
+  "value": 0.004903699156595609
+ },
+ "rivals.spirit_low_fares.middle.clear": {
+  "note": "the interval leaves out zero",
+  "source": "rivals.average",
+  "text": "no",
+  "value": false
+ },
+ "rivals.spirit_low_fares.middle.earlier": {
+  "note": "the same gap before the change. 199 rows on 108 routes, against 1,653",
+  "source": "rivals.average",
+  "text": "+0.9%",
+  "value": 0.008789852579601298
+ },
+ "rivals.spirit_low_fares.middle.earlier.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "-3.0% to +4.7%",
+  "value": [
+   -0.02975534230571142,
+   0.04705004605031626
+  ]
+ },
+ "rivals.spirit_low_fares.middle.earlier.together": {
+  "note": "the groups moved together before the change",
+  "source": "rivals.average",
+  "text": "yes",
+  "value": true
+ },
+ "rivals.spirit_low_fares.middle.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "-4.8% to +6.5%",
+  "value": [
+   -0.048288046994569234,
+   0.064567875154808
+  ]
+ },
+ "rivals.spirit_low_fares.middle.routes": {
+  "note": "routes that changed",
+  "source": "rivals.average",
+  "text": "108",
+  "value": 108
+ },
+ "rivals.spirit_route.early": {
+  "note": "beyond the comparison routes. 107 rows on 107 routes, against 1,004",
+  "source": "rivals.average",
+  "text": "+2.0%",
+  "value": 0.020195476003281865
+ },
+ "rivals.spirit_route.early.clear": {
+  "note": "the interval leaves out zero",
+  "source": "rivals.average",
+  "text": "no",
+  "value": false
+ },
+ "rivals.spirit_route.early.earlier": {
+  "note": "the same gap before the change. 105 rows on 105 routes, against 566",
+  "source": "rivals.average",
+  "text": "+9.1%",
+  "value": 0.09135033772366796
+ },
+ "rivals.spirit_route.early.earlier.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "+5.8% to +12.7%",
+  "value": [
+   0.05782219259685162,
+   0.12726898616549276
+  ]
+ },
+ "rivals.spirit_route.early.earlier.together": {
+  "note": "the groups moved together before the change",
+  "source": "rivals.average",
+  "text": "no",
+  "value": false
+ },
+ "rivals.spirit_route.early.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "-1.1% to +5.5%",
+  "value": [
+   -0.01062119416808005,
+   0.0549259507253852
+  ]
+ },
+ "rivals.spirit_route.early.routes": {
+  "note": "routes that changed",
+  "source": "rivals.average",
+  "text": "107",
+  "value": 107
+ },
+ "rivals.spirit_route.late": {
+  "note": "beyond the comparison routes. 118 rows on 118 routes, against 1,974",
+  "source": "rivals.average",
+  "text": "+11.0%",
+  "value": 0.10981691316442332
+ },
+ "rivals.spirit_route.late.clear": {
+  "note": "the interval leaves out zero",
+  "source": "rivals.average",
+  "text": "yes",
+  "value": true
+ },
+ "rivals.spirit_route.late.earlier": {
+  "note": "the same gap before the change. 123 rows on 123 routes, against 1,792",
+  "source": "rivals.average",
+  "text": "-9.7%",
+  "value": -0.09697801768193215
+ },
+ "rivals.spirit_route.late.earlier.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "-12.2% to -7.0%",
+  "value": [
+   -0.1224549985577017,
+   -0.06980713085158352
+  ]
+ },
+ "rivals.spirit_route.late.earlier.together": {
+  "note": "the groups moved together before the change",
+  "source": "rivals.average",
+  "text": "no",
+  "value": false
+ },
+ "rivals.spirit_route.late.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "+6.4% to +16.0%",
+  "value": [
+   0.06381290561540953,
+   0.15969347161380942
+  ]
+ },
+ "rivals.spirit_route.late.routes": {
+  "note": "routes that changed",
+  "source": "rivals.average",
+  "text": "118",
+  "value": 118
+ },
+ "rivals.spirit_route.middle": {
+  "note": "beyond the comparison routes. 118 rows on 118 routes, against 1,894",
+  "source": "rivals.average",
+  "text": "+10.0%",
+  "value": 0.09968817829134635
+ },
+ "rivals.spirit_route.middle.clear": {
+  "note": "the interval leaves out zero",
+  "source": "rivals.average",
+  "text": "yes",
+  "value": true
+ },
+ "rivals.spirit_route.middle.earlier": {
+  "note": "the same gap before the change. 122 rows on 122 routes, against 1,656",
+  "source": "rivals.average",
+  "text": "+1.9%",
+  "value": 0.019177174270326613
+ },
+ "rivals.spirit_route.middle.earlier.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "-0.9% to +4.8%",
+  "value": [
+   -0.009123201838229456,
+   0.04752144901483746
+  ]
+ },
+ "rivals.spirit_route.middle.earlier.together": {
+  "note": "the groups moved together before the change",
+  "source": "rivals.average",
+  "text": "yes",
+  "value": true
+ },
+ "rivals.spirit_route.middle.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "+5.2% to +14.2%",
+  "value": [
+   0.052357178884375744,
+   0.14196929186718776
+  ]
+ },
+ "rivals.spirit_route.middle.routes": {
+  "note": "routes that changed",
+  "source": "rivals.average",
+  "text": "118",
+  "value": 118
+ },
+ "rivals.spirit_travelers.early": {
+  "note": "beyond the comparison routes. 107 rows on 107 routes, against 1,004",
+  "source": "rivals.average",
+  "text": "+2.8%",
+  "value": 0.02786998226126869
+ },
+ "rivals.spirit_travelers.early.clear": {
+  "note": "the interval leaves out zero",
+  "source": "rivals.average",
+  "text": "no",
+  "value": false
+ },
+ "rivals.spirit_travelers.early.earlier": {
+  "note": "the same gap before the change. 105 rows on 105 routes, against 566",
+  "source": "rivals.average",
+  "text": "+84.0%",
+  "value": 0.8399476322863761
+ },
+ "rivals.spirit_travelers.early.earlier.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "+62.8% to +106.1%",
+  "value": [
+   0.6282479755408208,
+   1.0613638098242686
+  ]
+ },
+ "rivals.spirit_travelers.early.earlier.together": {
+  "note": "the groups moved together before the change",
+  "source": "rivals.average",
+  "text": "no",
+  "value": false
+ },
+ "rivals.spirit_travelers.early.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "-4.8% to +10.2%",
+  "value": [
+   -0.04836810277776549,
+   0.10201586832186305
+  ]
+ },
+ "rivals.spirit_travelers.early.routes": {
+  "note": "routes that changed",
+  "source": "rivals.average",
+  "text": "107",
+  "value": 107
+ },
+ "rivals.spirit_travelers.late": {
+  "note": "beyond the comparison routes. 118 rows on 118 routes, against 1,974",
+  "source": "rivals.average",
+  "text": "-12.6%",
+  "value": -0.12552456537213563
+ },
+ "rivals.spirit_travelers.late.clear": {
+  "note": "the interval leaves out zero",
+  "source": "rivals.average",
+  "text": "yes",
+  "value": true
+ },
+ "rivals.spirit_travelers.late.earlier": {
+  "note": "the same gap before the change. 123 rows on 123 routes, against 1,792",
+  "source": "rivals.average",
+  "text": "+19.8%",
+  "value": 0.1980866918475983
+ },
+ "rivals.spirit_travelers.late.earlier.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "+14.3% to +26.0%",
+  "value": [
+   0.14269769946628807,
+   0.2600030234519164
+  ]
+ },
+ "rivals.spirit_travelers.late.earlier.together": {
+  "note": "the groups moved together before the change",
+  "source": "rivals.average",
+  "text": "no",
+  "value": false
+ },
+ "rivals.spirit_travelers.late.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "-16.9% to -7.9%",
+  "value": [
+   -0.16867552612311865,
+   -0.07864814532337772
+  ]
+ },
+ "rivals.spirit_travelers.late.routes": {
+  "note": "routes that changed",
+  "source": "rivals.average",
+  "text": "118",
+  "value": 118
+ },
+ "rivals.spirit_travelers.middle": {
+  "note": "beyond the comparison routes. 118 rows on 118 routes, against 1,894",
+  "source": "rivals.average",
+  "text": "-5.2%",
+  "value": -0.05193901735642914
+ },
+ "rivals.spirit_travelers.middle.clear": {
+  "note": "the interval leaves out zero",
+  "source": "rivals.average",
+  "text": "yes",
+  "value": true
+ },
+ "rivals.spirit_travelers.middle.earlier": {
+  "note": "the same gap before the change. 122 rows on 122 routes, against 1,656",
+  "source": "rivals.average",
+  "text": "+50.7%",
+  "value": 0.5070956147975232
+ },
+ "rivals.spirit_travelers.middle.earlier.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "+40.5% to +60.6%",
+  "value": [
+   0.4046092948027147,
+   0.6056544335571306
+  ]
+ },
+ "rivals.spirit_travelers.middle.earlier.together": {
+  "note": "the groups moved together before the change",
+  "source": "rivals.average",
+  "text": "no",
+  "value": false
+ },
+ "rivals.spirit_travelers.middle.interval": {
+  "note": "95%, from 500 redraws of whole routes",
+  "source": "rivals.average",
+  "text": "-9.2% to -0.5%",
+  "value": [
+   -0.09244433353902415,
+   -0.005054677282979703
+  ]
+ },
+ "rivals.spirit_travelers.middle.routes": {
+  "note": "routes that changed",
+  "source": "rivals.average",
+  "text": "118",
+  "value": 118
+ },
  "sim.early.fare": {
   "note": "average fare paid in the window",
   "source": "report.flight_settings",

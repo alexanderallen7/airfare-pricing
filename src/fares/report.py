@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 
 from . import ahead as A
-from . import bts, config, demand, grade, models, normal, outside, saved, simulate, tables, windows
+from . import bts, config, demand, grade, models, normal, outside, rivals, saved, simulate, tables, windows
 from .results import Results, fmt_int, fmt_pct, fmt_points, fmt_signed, fmt_usd
 
 BUILDING = [202509, 202510, 202511, 202512]
@@ -344,3 +344,93 @@ def register_simulation(r: Results, fares: pd.DataFrame, t100: pd.DataFrame) -> 
         out["cases"][case] = one
     config.save_text(SIMULATION, json.dumps(out, indent=1) + "\n")
     return out
+
+
+RIVALS = config.ROOT / "results" / "rivals.json"                    # month-by-month gaps, for the charts
+WINDOW_NAMES = {"late": ("21AP",), "middle": ("2290",), "early": ("91UP",), "ahead": ("2290", "91UP")}
+
+
+def _pick(parts: list, windows: tuple[str, ...], outcomes: list[str]) -> list:
+    """One pair of tables for each cohort and window, with the rows that have every outcome."""
+    out = []
+    for t, c in parts:
+        for w in windows:
+            x, y = t[t.win == w], c[c.win == w]
+            out.append((x[x[outcomes].notna().all(axis=1)], y[y[outcomes].notna().all(axis=1)]))
+    return [(x, y) for x, y in out if len(x)]
+
+
+def _average(job) -> tuple:
+    key, parts, outcomes = job
+    return key, rivals.average(parts, outcomes)
+
+
+def register_rivals(r: Results, fares: pd.DataFrame, flows: pd.DataFrame, t100: pd.DataFrame, cities: pd.Series, operators: pd.DataFrame, sold: pd.DataFrame, pool) -> None:
+    """Other airlines' fares after a rival came, after one left, and after Spirit stopped flying."""
+    src = "rivals.average"
+    pct = lambda v: float(np.exp(v) - 1)                                                                       # noqa: E731
+    traits, on = normal.traits(fares, flows, t100, cities), rivals.on_route(fares)
+    events = rivals.find_events(on)
+    events["seasonal"] = rivals.seasonal(events, operators, sold)
+    which = {(e.kind, e.month, e.a, e.b): e.seasonal for e in events.itertuples()}
+    groups = rivals.cohorts(fares, traits, events, on, cities)
+    sets = {}
+    for kind, word in (("entry", "new"), ("exit", "lasting")):
+        every = [(k, g, t, c) for (k, g), (t, c) in groups.items() if k == kind]
+        sets[kind] = [(t, c) for _, _, t, c in every]
+        for name, want in ((word, False), ("seasonal", True)):
+            sets[f"{name}_{kind}"] = [(t[[which[k, g, a, b] == want for a, b in zip(t.a, t.b)]], c) for k, g, t, c in every]
+    whole, whole_traits = rivals.whole_routes(fares, traits)
+    sets["spirit"] = [rivals.spirit_rows(fares, traits, on, cities)]
+    sets["spirit_low_fares"] = [rivals.spirit_rows(fares, traits, on, cities, "p10")]
+    sets["spirit_route"] = [rivals.spirit_rows(whole, whole_traits, on, cities)]
+    sets["spirit_travelers"] = [rivals.spirit_rows(whole, whole_traits, on, cities, "travelers")]
+    summer = [f"y{m}" for m in rivals.SUMMER_26]
+    jobs = []
+    for s, parts in sets.items():
+        spirit = s.startswith("spirit")
+        for w, windows_ in WINDOW_NAMES.items():
+            if w == "ahead" and s != "spirit":
+                continue
+            jobs.append(((s, w, "effect"), _pick(parts, windows_, ["effect"]), ["effect"]))
+            jobs.append(((s, w, "earlier"), _pick(parts, windows_, ["earlier"]), ["earlier"]))
+            months = [*(f"w{m}" for m in rivals.WINTER), *summer] if spirit else [f"m{k}" for k in range(-6, 6)]
+            if s in ("spirit", "new_entry"):
+                jobs += [((s, w, m), _pick(parts, windows_, [m]), [m]) for m in months]
+    path: dict = {}
+    for (s, w, o), got in pool.map(_average, jobs):
+        e, k = got[o], f"rivals.{s}.{w}"
+        if o in ("effect", "earlier"):
+            k += "" if o == "effect" else ".earlier"
+            what = "beyond the comparison routes" if o == "effect" else "the same gap before the change"
+            r.add(k, pct(e["b"]), fmt_signed(pct(e["b"])), src, f"{what}. {e['rows']:,} rows on {e['routes']:,} routes, against {e['compared_with']:,}")
+            r.add(f"{k}.interval", [pct(e["low"]), pct(e["high"])], f"{fmt_signed(pct(e['low']))} to {fmt_signed(pct(e['high']))}", src, "95%, from 500 redraws of whole routes")
+            if o == "effect":
+                r.add(f"{k}.clear", e["low"] > 0 or e["high"] < 0, "yes" if e["low"] > 0 or e["high"] < 0 else "no", src, "the interval leaves out zero")
+                r.add(f"{k}.routes", e["routes"], fmt_int(e["routes"]), src, "routes that changed")
+            else:
+                r.add(f"{k}.together", e["low"] <= 0 <= e["high"], "yes" if e["low"] <= 0 <= e["high"] else "no", src, "the groups moved together before the change")
+        else:
+            path.setdefault(s, {}).setdefault(w, []).append({"at": int(o[1:]), "gap": round(pct(e["b"]), 5), "low": round(pct(e["low"]), 5), "high": round(pct(e["high"]), 5), "routes": e["routes"]})
+            if o == "y202609":
+                r.add(f"rivals.spirit.{w}.september", pct(e["b"]), fmt_signed(pct(e["b"])), src, f"September 2026 alone, against September 2025. {e['routes']} routes")
+                r.add(f"rivals.spirit.{w}.september.interval", [pct(e["low"]), pct(e["high"])], f"{fmt_signed(pct(e['low']))} to {fmt_signed(pct(e['high']))}", src, "95%")
+    for s, name in (("spirit", "spirit"), ("new_entry", "new_entry")):
+        g = rivals.gap(_pick(sets[s], WINDOW_NAMES["late"], ["effect"]), _pick(sets[s], WINDOW_NAMES["ahead"], ["effect"]))
+        r.add(f"rivals.{name}.late_less_early", g["b"], fmt_points(g["b"], 1), "rivals.gap", "late buyers' difference less that of everyone who bought 22 or more days ahead, in log points")
+        r.add(f"rivals.{name}.late_less_early.interval", [g["low"], g["high"]], f"{_points(g['low'])} to {_points(g['high'])} points", "rivals.gap", "95%")
+        r.add(f"rivals.{name}.late_less_early.clear", g["low"] > 0 or g["high"] < 0, "yes" if g["low"] > 0 or g["high"] < 0 else "no", "rivals.gap", "the interval leaves out zero")
+    t, c = sets["spirit"][0]
+    for w in ("late", "middle", "early"):
+        for name, d in (("spirit_routes", t), ("other_routes", c)):
+            d = d[(d.win == WINDOW_NAMES[w][0]) & d.effect.notna()]
+            v = pct(np.average(d.effect, weights=d.pax))
+            r.add(f"rivals.raw.{w}.{name}", v, fmt_signed(v, 0), "rivals.spirit_rows", "other airlines' fares, July to September 2026 against a year earlier, with nothing taken out")
+    n = events.groupby(["kind", "seasonal"]).size()
+    for (kind, s), v in n.items():
+        r.add(f"rivals.count.{kind}.{'seasonal' if s else 'new' if kind == 'entry' else 'lasting'}", int(v), fmt_int(v), "rivals.find_events", "October 2025 to July 2026, before routes with too few passengers drop out")
+    config.save_text(RIVALS, json.dumps(path, indent=1) + "\n")
+
+
+def _points(v: float) -> str:
+    return f"{v * 100:+.1f}"

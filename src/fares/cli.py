@@ -10,6 +10,7 @@
   normal                   predict every fare from similar routes, write the review list and register its numbers
   demand                   estimate how passengers respond to price, and say whether the answer can be used
   simulate                 sell one made-up flight three ways
+  rivals                   compare fares where an airline came or left, and where Spirit stopped flying
   results                  write RESULTS.md and README.md from the registry
   check                    check saved forecasts against their records, and the pages against the registry
 """
@@ -144,6 +145,14 @@ def response(a) -> None:
     r.save()
 
 
+def comings(a) -> None:
+    r = Results.load()
+    r.drop("rivals.")
+    with ProcessPoolExecutor(5) as pool:
+        report.register_rivals(r, tables.load(clean=True), tables.load_flows(), normal.one_code(outside.t100(2025)), tables.load_cities(), outside.t100_by_operator(2024), demand.sold_by(), pool)
+    r.save()
+
+
 def flight(a) -> None:
     r = Results.load()
     r.drop("sim.")
@@ -178,7 +187,7 @@ def check(a) -> None:
 def main() -> None:
     p = argparse.ArgumentParser(prog="python -m fares", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(required=True)
-    for name, f in (("fetch", fetch), ("tables", build), ("test", test), ("forecast", forecast), ("grade", grades), ("stamp", stamps), ("rehearse", rehearse), ("normal", similar), ("demand", response), ("simulate", flight), ("results", results), ("check", check)):
+    for name, f in (("fetch", fetch), ("tables", build), ("test", test), ("forecast", forecast), ("grade", grades), ("stamp", stamps), ("rehearse", rehearse), ("normal", similar), ("demand", response), ("simulate", flight), ("rivals", comings), ("results", results), ("check", check)):
         s = sub.add_parser(name)
         s.set_defaults(run=f)
         if name == "fetch":
