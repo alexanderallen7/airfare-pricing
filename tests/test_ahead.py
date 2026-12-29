@@ -96,3 +96,13 @@ def test_rivals_are_the_other_airlines_on_the_route():
     assert x.rivals["XX", "AAA", "CCC", "2290"] == 1 and x.rivals["XX", "AAA", "DDD", "2290"] == 2
     p = f[(f.month == 202608) & (f.a == "AAA") & (f.b == "CCC") & (f.win == "2290")].set_index("airline").fare
     assert x.rival_price["XX", "AAA", "CCC", "2290"] == pytest.approx(np.log(p["YY"] / p["XX"]))
+
+
+def test_other_weights_change_the_forecast_and_are_put_back(known):
+    kept = A.START_AIRLINE, A.START_PAST
+    same, other = Q.with_weights(known, [202609], *kept), Q.with_weights(known, [202609], 0.0, 0.0)
+    assert (A.START_AIRLINE, A.START_PAST) == kept
+    pd.testing.assert_frame_equal(same, Q.walk(known, [202609]))
+    assert not np.allclose(same.regression, other.regression)
+    a, b = Q.with_weights(known, [202607], *kept), Q.with_weights(known, [202607], 0.0, 0.0)
+    assert np.allclose(a.regression, b.regression)                 # before the tickets go back a year they do nothing

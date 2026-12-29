@@ -67,16 +67,30 @@ def _walk(table: str) -> pd.DataFrame:
     return models.walk(known(table), report.BUILDING + report.TEST)
 
 
+def _other_weights(pair: tuple[float, float]) -> pd.DataFrame:
+    return models.with_weights(known("clean"), [202608, 202609], *pair)
+
+
+def _without_indexes(_) -> pd.DataFrame:
+    k = known("clean")
+    k.index = k.index * 0 + 1.0                                                                    # indexes that never move say nothing
+    return models.walk(k, report.BUILDING + report.TEST)
+
+
 def test(a) -> None:
     with ProcessPoolExecutor(2) as pool:
         walks = dict(zip(report.WALKS, pool.map(_walk, report.WALKS)))
     r = Results.load()
-    r.drop("data.", "first.", "clean.test", "clean.decision", "clean.scores", "clean.ranges", "clean.airline", "reissues.")
+    r.drop("data.", "first.", "clean.test", "clean.decision", "clean.months", "clean.weights", "clean.no_index", "clean.scores", "clean.ranges", "clean.airline", "reissues.")
     report.register_data(r, tables.load_counts())
     for table, d in walks.items():
         d.to_parquet(report.WALKS[table], index=False)
         report.register_test(r, d, known(table), table)
         print(table, (models.table(d) * 100).round(2).to_string(), sep="\n")
+    with ProcessPoolExecutor(2) as pool:
+        without = pool.submit(_without_indexes, None)
+        report.register_weights(r, dict(zip(report.OTHER_WEIGHTS, pool.map(_other_weights, report.OTHER_WEIGHTS.values()))))
+        report.register_no_index(r, without.result())
     report.register_reissues(r)
     r.save()
 
@@ -200,7 +214,7 @@ def by_route(a) -> None:
     sitedata.write(fares, report.NAMES, pd.read_csv(report.ROUTES))
     r = Results.load()
     r.drop("windows.")
-    sitedata.register_same_route(r, fares, report.NAMES)
+    sitedata.register_same_route(r, fares)
     counts = tables.load_counts(clean=True)
     kept = int(counts[counts.why == "kept"].tickets.sum())
     r.add("tickets.kept", kept, f"{kept:,}", "cli.by_route", "tickets in the clean table, every month so far")

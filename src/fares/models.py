@@ -187,6 +187,16 @@ def walk(known: A.Known, months: list[int], first: int = FIRST_TARGET) -> pd.Dat
     return d
 
 
+def with_weights(known: A.Known, months: list[int], airline: float, past: float) -> pd.DataFrame:
+    """The same test with other starting values for the two weights that only matter once there is a year-earlier month."""
+    kept = A.START_AIRLINE, A.START_PAST
+    A.START_AIRLINE, A.START_PAST = airline, past
+    try:
+        return walk(known, months)
+    finally:
+        A.START_AIRLINE, A.START_PAST = kept
+
+
 def miss(d: pd.DataFrame, method: str) -> float:
     """The plan's score: the average miss as a share of the actual fare, weighted by passengers."""
     d = d[(d.pax >= A.MIN_GRADE) & d[method].notna()]

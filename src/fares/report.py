@@ -78,6 +78,15 @@ def register_test(r: Results, d: pd.DataFrame, known: A.Known, top: str) -> dict
     won = sum(models.miss(g, the) < models.miss(g, "last_month") for _, g in test.groupby("month"))
     r.add(f"{top}.decision.months_won", won, f"{won} of {len(TEST)}", src, "test months where the model's miss was smaller than last month's fare gave")
 
+    x = grade.by_month(test, the, "last_month")
+    r.add(f"{top}.months.last_month.lead", x["lead"], fmt_points(x["lead"]), "grade.by_month", "the model's lead over last month's fare, every month counting the same")
+    r.add(f"{top}.months.last_month.interval", [x["low"], x["high"]], f"{fmt_points(x['low'])[:-7]} to {fmt_points(x['high'])}", "grade.by_month", f"95% interval with each of the {len(x['each'])} months as one observation")
+    for m, v in grade.by_month(test, the, "moved")["each"].items():
+        r.add(f"{top}.months.moved.{m}", v, fmt_points(v), "grade.by_month", "the model's lead over the moved fare in one month")
+    level = [abs(grade.other_scores(g, the)["signed"]) for _, g in test.groupby("month")]
+    r.add(f"{top}.scores.level", float(np.mean(level)), fmt_pct(np.mean(level)), src, "how far off the model's average over all tickets was in a typical test month, either way")
+    r.add(f"{top}.scores.level_recent", float(max(level[-3:])), fmt_pct(max(level[-3:])), src, "the furthest off it was in July, August and September 2026")
+
     for m in ("last_month", the):
         o = grade.other_scores(test, m)
         r.add(f"{top}.scores.{m}.dollars", o["dollars"], fmt_usd(o["dollars"], 2), "grade.other_scores", "average miss in dollars")
@@ -100,6 +109,24 @@ def register_test(r: Results, d: pd.DataFrame, known: A.Known, top: str) -> dict
             r.add(f"{top}.airline.{airline}.last_month", models.miss(x, "last_month"), fmt_pct(models.miss(x, "last_month")), src)
     return {"months": [TEST[0], TEST[-1]], "miss": {m: round(models.miss(test, m), 4) for m in ("last_month", the)},
             "miss_august_september": {m: round(models.miss(second, m), 4) for m in ("last_month", "moved", the)}, "beat_both_simple_rules": choice["adds"], "ranges_held": round(every, 3)}
+
+
+OTHER_WEIGHTS = {"no_route_past": (1.0, 0.0), "half": (0.5, 0.0), "all": (1.0, 1.0), "none": (0.0, 0.0)}      # on the airline's difference and the route's surprise a year earlier
+
+
+def register_weights(r: Results, walks: dict[str, pd.DataFrame]) -> None:
+    """How August and September 2026 come out with other values for the two weights set by judgment (amendment 30)."""
+    for name, d in walks.items():
+        airline, past = OTHER_WEIGHTS[name]
+        v = models.miss(d[d.moved.notna()], grade.THE_MODEL)
+        r.add(f"clean.weights.{name}", v, fmt_pct(v, 2), "models.with_weights", f"August and September 2026 with {airline} on the airline's difference a year earlier and {past} on the route's, in place of {A.START_AIRLINE} and {A.START_PAST}")
+
+
+def register_no_index(r: Results, d: pd.DataFrame) -> None:
+    """The test with the two price indexes taken out (amendment 8)."""
+    for name, months in (("all", TEST), ("second", TEST[-2:])):
+        v = models.miss(d[d.month.isin(months)], grade.THE_MODEL)
+        r.add(f"clean.no_index.{name}", v, fmt_pct(v, 2), "models.walk", "the model's miss without the two price indexes")
 
 
 def register_reissues(r: Results) -> None:
@@ -218,7 +245,7 @@ def register_normal(r: Results, d: pd.DataFrame) -> pd.DataFrame:
     out = pd.DataFrame({"airline": v.airline, "rank": v["rank"], "rank_by_dollars": v.rank_by_dollars, "airport_1": v.a, "airport_2": v.b, "miles": v.miles.round().astype(int), "airlines_on_route": v.airlines.round().astype(int),
                         "passengers_estimated": v.passengers.round().astype(int), "fare": v.fare, "normal_fare": v.normal_fare, "gap": v.gap, "gap_0_21_days": v.gap_21AP, "gap_22_90_days": v.gap_2290,
                         "gap_91_or_more_days": v.gap_91UP, "gap_year_ago": v.gap_year_ago, "dollars_from_normal": v.dollars.round().astype(int), "worth_a_look": v["rank"] <= normal.LISTED})
-    out = out.round({"fare": 2, "normal_fare": 2} | {c: 3 for c in out if c.startswith("gap")})
+    out = out.round({"fare": 2, "normal_fare": 2} | {c: 5 for c in out if c.startswith("gap")})
     config.save_text(ROUTES, out.to_csv(index=False, lineterminator="\n"))
     config.save_text(BY_DOLLARS, out[out.rank_by_dollars <= TOP_DOLLARS].sort_values("rank_by_dollars").to_csv(index=False, lineterminator="\n"))
     return v
@@ -237,6 +264,9 @@ def register_windows(r: Results, fares: pd.DataFrame, flows: pd.DataFrame, t100:
     for a, x in late.iterrows():
         r.add(f"late.{a}.gap", float(x.gap), fmt_signed(x.gap, 0), "windows.gap", f"late fares against middle ones on the same {int(x.cells):,} routes and months")
         r.add(f"late.{a}.lower", float(x.lower), fmt_pct(x.lower, 0), "windows.gap", "share of routes and months where the late fare was lower")
+    kinds = windows.pairs(windows.ticket_kinds(flows[flows.airline.isin(set(NAMES) - {"G4"})]), "one_way")
+    for one, x in windows.by(kinds, "one_way").iterrows():
+        r.add(f"late.kind.{'one_way' if one else 'round_trip'}", float(x.gap), fmt_pct(x.gap, 0), "windows.gap", f"late fares against middle ones at those airlines, on this kind of ticket alone. {int(x.cells):,} routes and months")
     g = p[p.airline == "G4"]
     for m, x in windows.by(g, "month").iterrows():
         r.add(f"allegiant.{m}.gap", float(x.gap), fmt_signed(x.gap, 0), "windows.gap")
@@ -323,7 +353,7 @@ def register_simulation(r: Results, fares: pd.DataFrame, t100: pd.DataFrame) -> 
         buyers = simulate.set_buyers(out["seats"], out["fares"], out["mix"], sensitivity, out["full"])
         f = simulate.Flight(out["seats"], tuple(out["fares"]), buyers, sensitivity)
         s = simulate.solve(f)
-        got = simulate.play(f, {"fixed": simulate.as_table(f, s["fixed"]["fares"]), "ladder": simulate.as_table(f, s["ladder"]["fares"]), "seats": f.grid[s["seats"]["prices"]]}, FLIGHTS)
+        got = simulate.play(f, {"today": simulate.as_table(f, f.fares), "fixed": simulate.as_table(f, s["fixed"]["fares"]), "ladder": simulate.as_table(f, s["ladder"]["fares"]), "seats": f.grid[s["seats"]["prices"]]}, FLIGHTS)
         one = {"sensitivity": sensitivity, "buyers": buyers, "rules": {}}
         for rule in simulate.RULES:
             k, x, y = f"sim.{case}.{rule}", got["revenue"][rule], got["seats"][rule]
@@ -337,7 +367,7 @@ def register_simulation(r: Results, fares: pd.DataFrame, t100: pd.DataFrame) -> 
             if fares_:
                 r.add(f"{k}.fares", list(fares_), fmt_usd(fares_[0]) if rule == "fixed" else ", ".join(fmt_usd(v) for v in fares_), src, "early, middle and late")
             one["rules"][rule] = {"revenue": a["revenue"], "seats": a["seats"], "fares": fares_, "low": float(lo), "high": float(hi)}
-        for rule, base in (("ladder", "fixed"), ("seats", "ladder"), ("seats", "fixed")):
+        for rule, base in (("fixed", "today"), ("ladder", "today"), ("seats", "today"), ("ladder", "fixed"), ("seats", "ladder"), ("seats", "fixed")):
             gain = s[rule]["revenue"] / s[base]["revenue"] - 1
             r.add(f"sim.{case}.{rule}_over_{base}", gain, fmt_signed(gain), src, "simulated: average revenue")
         one["prices_sum"] = int(s["seats"]["prices"].sum())
@@ -409,6 +439,7 @@ def register_rivals(r: Results, fares: pd.DataFrame, flows: pd.DataFrame, t100: 
                 r.add(f"{k}.clear", e["low"] > 0 or e["high"] < 0, "yes" if e["low"] > 0 or e["high"] < 0 else "no", src, "the interval leaves out zero")
                 r.add(f"{k}.routes", e["routes"], fmt_int(e["routes"]), src, "routes that changed")
             else:
+                r.add(f"{k}.routes", e["routes"], fmt_int(e["routes"]), src, "routes this check could use")
                 r.add(f"{k}.together", e["low"] <= 0 <= e["high"], "yes" if e["low"] <= 0 <= e["high"] else "no", src, "the groups moved together before the change")
         else:
             path.setdefault(s, {}).setdefault(w, []).append({"at": int(o[1:]), "gap": round(pct(e["b"]), 5), "low": round(pct(e["low"]), 5), "high": round(pct(e["high"]), 5), "routes": e["routes"]})
@@ -461,7 +492,8 @@ def register_planner(r: Results, fares: pd.DataFrame) -> dict:
         comes, drift = one["noise"]["passengers"]["half"]
         need = {k: planner.routes_needed(k, 12, drop, comes, drift, 0.5) for k in ("split", "switch")}
         r.add(f"planner.{a}.routes", one["routes"], fmt_int(one["routes"]), src, "routes with at least 100 sampled passengers in a month, July to September 2026")
-        r.add(f"planner.{a}.drop", drop, fmt_pct(drop), src, f"fewer passengers expected from a $5 higher price, on an average fare of {fmt_usd(fare)}")
+        lost = 1 - float(np.exp(-drop))                                                               # `drop` is in logs, which is what the test measures
+        r.add(f"planner.{a}.drop", lost, fmt_pct(lost), src, f"fewer passengers expected from a $5 higher price, on an average fare of {fmt_usd(fare)}")
         r.add(f"planner.{a}.split", need["split"], fmt_int(need["split"]), src, "routes for a plain split, 12 weeks before and 12 during")
         r.add(f"planner.{a}.switch", need["switch"], fmt_int(need["switch"]), src, "routes for a switchback over 12 weeks")
         enough += need["split"] <= one["routes"]

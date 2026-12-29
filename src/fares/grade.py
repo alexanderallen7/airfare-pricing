@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
+from scipy import stats
 
 from . import ahead as A
 from .models import miss
@@ -40,6 +41,15 @@ def decide(d: pd.DataFrame, method: str = THE_MODEL) -> dict:
     adds = first["better"] and then["better"]
     simple = min(("last_month", "moved"), key=lambda r: miss(second, r))
     return {"last_month": first, "moved": then, "check": check, "adds": adds, "publish": method if adds else simple}
+
+
+def by_month(d: pd.DataFrame, method: str, rule: str) -> dict:
+    """The method's lead over the rule with each month as one observation, every month counting the same. Airlines move
+    together, so this is a stricter interval than `compare` gives. It's from Student's t."""
+    d = d[d[rule].notna()]
+    x = np.array([miss(g, rule) - miss(g, method) for _, g in d.groupby("month")])
+    reach = float(stats.t.ppf(0.975, len(x) - 1) * x.std(ddof=1) / np.sqrt(len(x)))
+    return {"lead": float(x.mean()), "low": float(x.mean() - reach), "high": float(x.mean() + reach), "each": dict(zip(sorted(d.month.unique()), map(float, x)))}
 
 
 def _bucket(d: pd.DataFrame) -> pd.Series:

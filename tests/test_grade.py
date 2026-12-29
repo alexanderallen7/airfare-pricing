@@ -61,3 +61,10 @@ def test_other_scores_by_hand():
     s = G.other_scores(d, "m")
     assert s["dollars"] == pytest.approx((20 * 100 + 10 * 300) / 400)
     assert s["within10"] == pytest.approx(0.75) and s["signed"] == pytest.approx((0.2 * 100 - 0.05 * 300) / 400)
+
+
+def test_the_lead_by_month_counts_every_month_the_same():
+    d = pd.DataFrame({"month": [1, 1, 2, 3], "airline": "AA", "pax": [100, 300, 9000, 100], "actual": 100.0, "model": [101.0, 101.0, 102.0, 103.0], "rule": [103.0, 103.0, 103.0, 106.0]})
+    x = G.by_month(d, "model", "rule")
+    assert [round(v, 9) for v in x["each"].values()] == [0.02, 0.01, 0.03] and x["lead"] == pytest.approx(0.02)
+    assert x["high"] - x["lead"] == pytest.approx(4.302652729911275 * 0.01 / 3 ** 0.5)
