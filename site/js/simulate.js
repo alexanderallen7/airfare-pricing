@@ -1,4 +1,4 @@
-// One flight selling out, under three ways to set the fare. The same code as src/fares/simulate.py, and tests/test_browser.py holds the two together.
+// One flight selling out, at today's average fares and under three ways to set them. The same code as src/fares/simulate.py, and tests/test_browser.py holds the two together.
 // This is a simulation: the demand in it is assumed.
 export const DAYS = [60, 69, 22];                                                  // on sale: 150 to 91 days ahead, 90 to 22, 21 to 0
 export const LEVELS = [[0.7, 0.25], [1.0, 0.5], [1.3, 0.25]];                      // slow, normal and busy flights, and their odds
@@ -174,5 +174,5 @@ export function setBuyers(seats, fares, mix, sensitivity, full) {
 export function solve(f) {
   const fixed = bestFixed(f), ladder = bestLadder(f), { prices } = bestBySeats(f);
   const exact = (fares) => { const x = byWindow(f, fares); return { fares, revenue: x.revenue, seats: x.seats }; };
-  return { fixed: exact(fixed), ladder: exact(ladder), seats: { prices, ...outcome(f, prices) } };
+  return { today: exact(f.fares), fixed: exact(fixed), ladder: exact(ladder), seats: { prices, ...outcome(f, prices) } };
 }

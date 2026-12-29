@@ -35,7 +35,7 @@ def test_the_same_random_flights(browser):
     want = saved["cases"]["middle"]
     f = S.Flight(saved["seats"], tuple(saved["fares"]), tuple(want["buyers"]), tuple(want["sensitivity"]))
     prices, _ = S.best_by_seats(f)
-    mine = S.play(f, {"fixed": S.as_table(f, want["rules"]["fixed"]["fares"]), "ladder": S.as_table(f, want["rules"]["ladder"]["fares"]), "seats": f.grid[prices]}, 300)
+    mine = S.play(f, {"today": S.as_table(f, f.fares), "fixed": S.as_table(f, want["rules"]["fixed"]["fares"]), "ladder": S.as_table(f, want["rules"]["ladder"]["fares"]), "seats": f.grid[prices]}, 300)
     for rule in S.RULES:
         got = browser["sim"]["middle"]["rules"][rule]
         assert got["flights"] == mine["revenue"][rule].tolist() and got["sold"] == mine["seats"][rule].tolist()

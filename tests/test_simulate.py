@@ -46,7 +46,7 @@ def test_the_ladder_search_finds_the_best_of_every_ladder():
 def test_random_flights_agree_with_the_exact_averages():
     f = flight()
     s = S.solve(f)
-    got = S.play(f, {"fixed": S.as_table(f, s["fixed"]["fares"]), "ladder": S.as_table(f, s["ladder"]["fares"]), "seats": f.grid[s["seats"]["prices"]]}, 6000)
+    got = S.play(f, {"today": S.as_table(f, f.fares), "fixed": S.as_table(f, s["fixed"]["fares"]), "ladder": S.as_table(f, s["ladder"]["fares"]), "seats": f.grid[s["seats"]["prices"]]}, 6000)
     for r in S.RULES:
         x = got["revenue"][r]
         assert abs(x.mean() - s[r]["revenue"]) < 4 * x.std() / len(x) ** 0.5, r

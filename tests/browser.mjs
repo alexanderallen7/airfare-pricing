@@ -8,10 +8,10 @@ const sim = read('simulation'), plan = read('planner'), out = { sim: {}, plan: {
 for (const [name, c] of Object.entries(sim.cases)) {
   const buyers = S.setBuyers(sim.seats, sim.fares, sim.mix, c.sensitivity, sim.full);
   const f = S.flight({ seats: sim.seats, fares: sim.fares, buyers, sensitivity: c.sensitivity }), s = S.solve(f);
-  const got = S.play(f, { fixed: S.windowRule(f, s.fixed.fares), ladder: S.windowRule(f, s.ladder.fares), seats: S.seatsRule(f, s.seats.prices) }, 300);
+  const got = S.play(f, { today: S.windowRule(f, s.today.fares), fixed: S.windowRule(f, s.fixed.fares), ladder: S.windowRule(f, s.ladder.fares), seats: S.seatsRule(f, s.seats.prices) }, 300);
   out.sim[name] = {
     buyers, prices_sum: s.seats.prices.reduce((t, row) => t + row.reduce((a, b) => a + b, 0), 0),
-    rules: Object.fromEntries(['fixed', 'ladder', 'seats'].map((r) => [r, { revenue: s[r].revenue, seats: s[r].seats, fares: s[r].fares ?? null, flights: [...got[r].revenue], sold: [...got[r].seats] }])),
+    rules: Object.fromEntries(['today', 'fixed', 'ladder', 'seats'].map((r) => [r, { revenue: s[r].revenue, seats: s[r].seats, fares: s[r].fares ?? null, flights: [...got[r].revenue], sold: [...got[r].seats] }])),
   };
 }
 const { dollars, weeks } = plan.example;

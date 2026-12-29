@@ -13,7 +13,7 @@ WINDOWS = (("early", 60), ("middle", 69), ("late", 22))                    # day
 LEVELS = ((0.7, 0.25), (1.0, 0.5), (1.3, 0.25))                                  # slow, normal and busy flights, and their odds
 GRID = np.arange(50.0, 901.0, 10.0)
 CASES = {"low": (0.787, 0.595), "middle": (1.3, 0.9), "high": (1.743, 1.428)}     # early and late buyers' sensitivity
-RULES = ("fixed", "ladder", "seats")
+RULES = ("today", "fixed", "ladder", "seats")          # today is the average fare paid in each window, and is not chosen by anything here
 
 
 @dataclass
@@ -221,7 +221,7 @@ def solve(f: Flight) -> dict:
     fixed, ladder = best_fixed(f), best_ladder(f)
     prices, _ = best_by_seats(f)
     out = {}
-    for name, fares in (("fixed", fixed), ("ladder", ladder)):
+    for name, fares in (("today", tuple(f.fares)), ("fixed", fixed), ("ladder", ladder)):
         revenue, sold, _ = by_window(f, fares)
         out[name] = {"fares": fares, "revenue": revenue, "seats": sold}
     revenue, sold = outcome(f, prices)
