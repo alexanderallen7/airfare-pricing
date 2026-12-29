@@ -3,7 +3,7 @@
     look        is the next month's ticket file out?
     grade       if it is, score the forecast that was waiting for it
     forecast    save the one for the month after, once its flight counts and price indexes are out too, and timestamp it
-    rewrite     the README, the results, the site's data and the site
+    rewrite     the README, the details, the results, the site's data and the site
 
 Each step is skipped if it's done, so running this twice changes nothing and a run that stopped halfway picks up
 where it left off. It commits as it goes, because a forecast's record names the commit it was made from.
@@ -22,7 +22,7 @@ from .results import Results
 
 METHOD_YEARS = 3                                    # years of the price indexes to read again
 LATE = 12                                           # days after a file or an input was due before this says something is wrong
-KEPT = ("releases", "inputs", "forecasts", "grades", "results", "RESULTS.md", "README.md")
+KEPT = ("releases", "inputs", "forecasts", "grades", "results", "RESULTS.md", "README.md", "docs/details.md", "docs/fares-light.svg", "docs/fares-dark.svg")
 
 
 def git(*args: str) -> str:

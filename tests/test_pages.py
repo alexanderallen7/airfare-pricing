@@ -14,9 +14,10 @@ def test_the_pages_match_the_registry():
         assert path.read_text(encoding="utf-8") == text, f"{path.name} is out of date: run python -m fares results"
 
 
-def test_no_result_is_typed_into_the_readme_by_hand():
+@pytest.mark.parametrize("page", cli.TEMPLATES, ids=lambda p: p.name)
+def test_no_result_is_typed_in_by_hand(page):
     """Outside the slots, a percentage, a dollar amount or a number with a comma or a decimal has to be on this list."""
-    typed = SLOT.sub("", cli.TEMPLATE.read_text(encoding="utf-8"))
+    typed = SLOT.sub("", cli.TEMPLATES[page].read_text(encoding="utf-8"))
     typed = re.sub(r"\(https?://[^)]*\)|```.*?```", "", typed, flags=re.S)
     allowed = {"$15", "$1", "$5", "0.7", "0.3", "0.5", "95%", "80%", "40%", "10%", "3.11", "2,000", "2.5"}      # definitions from the plan, not results
     found = set(re.findall(r"\$\d[\d,.]*\d|\$\d|\d[\d,.]*%|\d+,\d{3}|\d+\.\d+", typed))
@@ -24,8 +25,25 @@ def test_no_result_is_typed_into_the_readme_by_hand():
 
 
 def test_the_wording_rules():
+    for page in (*cli.TEMPLATES, config.ROOT / "sql" / "README.md"):
+        text = page.read_text(encoding="utf-8")
+        assert "\u2014" not in text and "goug" not in text.lower()
+
+
+def test_the_readme_stays_short_and_keeps_its_warning():
     text = cli.README.read_text(encoding="utf-8")
-    assert "\u2014" not in text and "goug" not in text.lower()
+    words = re.sub(r"```.*?```|<picture>.*?</picture>|\]\([^)]*\)", " ", text, flags=re.S)
+    assert 700 <= len(re.findall(r"[A-Za-z0-9$%][^\s|]*", words)) <= 1000
+    assert "The win over the harder rule isn't settled." in text
+
+
+@pytest.mark.parametrize("page", [*cli.TEMPLATES, config.ROOT / "sql" / "README.md"], ids=lambda p: p.name)
+def test_every_link_to_a_file_leads_to_one(page):
+    text = page.read_text(encoding="utf-8")
+    for link in re.findall(r"\]\(([^)#\s]+)|(?:src|srcset)=\"([^\"]+)\"", text):
+        link = link[0] or link[1]
+        if not link.startswith("http"):
+            assert (page.parent / link).exists(), f"{page.name} links to {link}"
 
 
 def test_the_registry_holds_the_whole_test():

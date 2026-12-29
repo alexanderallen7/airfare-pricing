@@ -12,9 +12,11 @@
   simulate                 sell one made-up flight three ways
   rivals                   compare fares where an airline came or left, and where Spirit stopped flying
   planner                  work out how many routes and weeks a price test needs
+  cases                    work out the facts for the three routes the site works through
   workbook                 write the Excel workbook, and compare its formulas with Python (needs desktop Excel)
   routes                   write every route's fares by month for the site, and compare booking windows on the same route
-  results                  write RESULTS.md and README.md from the registry
+  sql                      run the queries in sql/ and compare them with the registry
+  results                  write RESULTS.md, README.md and docs/details.md from the registry
   site                     build the website into _site
   update                   the monthly job: look for the next ticket file, grade, forecast the month after, rebuild the pages and site
   check                    check saved forecasts against their records, and the pages against the registry
@@ -30,11 +32,11 @@ from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 
 import pandas as pd
 
-from . import ahead, bts, config, demand, grade, grading, models, normal, outside, report, saved, sitedata, tables
+from . import ahead, bts, cases, config, demand, grade, grading, models, normal, outside, picture, report, saved, sitedata, tables
 from .results import Results, fill
 
-TEMPLATE = config.ROOT / "docs" / "README.template.md"
-README = config.ROOT / "README.md"
+README, DETAILS = config.ROOT / "README.md", config.ROOT / "docs" / "details.md"
+TEMPLATES = {README: config.ROOT / "docs" / "README.template.md", DETAILS: config.ROOT / "docs" / "details.template.md"}
 
 
 def known(table: str = "first") -> ahead.Known:
@@ -44,7 +46,9 @@ def known(table: str = "first") -> ahead.Known:
 
 
 def pages(r: Results) -> dict:
-    return {config.RESULTS_MD: r.markdown(), README: fill(TEMPLATE.read_text(encoding="utf-8").replace("[[ scores ]]", sitedata.scores_markdown()), r)}
+    """Every page the code writes outside the site, and what it should say now."""
+    text = {path: fill(source.read_text(encoding="utf-8").replace("[[ scores ]]", sitedata.scores_markdown()), r) for path, source in TEMPLATES.items()}
+    return {config.RESULTS_MD: r.markdown(), **text, **picture.both(r)}
 
 
 def fetch(a) -> None:
@@ -184,6 +188,29 @@ def plan(a) -> None:
     r.save()
 
 
+def three(a) -> None:
+    r = Results.load()
+    r.drop("three.")
+    cases.register(r, cases.everything())
+    r.save()
+
+
+def sql(a) -> None:
+    from . import queries
+    con, r, bad, n = queries.ready(queries.files()), Results.load(), [], 0
+    for name in queries.NAMES:
+        d = queries.run(con, name)
+        checked = queries.pairs(name, d, r)
+        bad, n = bad + queries.wrong(checked), n + len(checked)
+        print(f"\n{name}: {len(d):,} rows, {len(checked)} numbers compared with the registry\n{d.head(8).to_string(index=False)}")
+    if bad:
+        sys.exit("\n".join(["", "does not match:", *bad]))
+    r.drop("sql.")
+    r.add("sql.compared", n, f"{n:,}", "cli.sql", "numbers from the queries in sql/ compared with this registry, all the same")
+    r.save()
+    print(f"\nall {n} numbers match")
+
+
 def book(a) -> None:
     from . import exceltools, workbook
     d = pd.read_parquet(config.TABLES / "normal.parquet")
@@ -217,6 +244,7 @@ def by_route(a) -> None:
     sitedata.register_same_route(r, fares)
     counts = tables.load_counts(clean=True)
     kept = int(counts[counts.why == "kept"].tickets.sum())
+    r.add("tickets.kept_millions", round(kept / 1e6), f"{kept / 1e6:.0f} million", "cli.by_route", "the same, rounded")
     r.add("tickets.kept", kept, f"{kept:,}", "cli.by_route", "tickets in the clean table, every month so far")
     r.save()
 
@@ -269,7 +297,7 @@ def check(a) -> None:
 def main() -> None:
     p = argparse.ArgumentParser(prog="python -m fares", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(required=True)
-    for name, f in (("fetch", fetch), ("tables", build), ("test", test), ("forecast", forecast), ("grade", grades), ("stamp", stamps), ("rehearse", rehearse), ("normal", similar), ("demand", response), ("simulate", flight), ("rivals", comings), ("planner", plan), ("workbook", book), ("routes", by_route), ("results", results), ("site", site), ("update", monthly), ("check", check)):
+    for name, f in (("fetch", fetch), ("tables", build), ("test", test), ("forecast", forecast), ("grade", grades), ("stamp", stamps), ("rehearse", rehearse), ("normal", similar), ("demand", response), ("simulate", flight), ("rivals", comings), ("planner", plan), ("cases", three), ("workbook", book), ("routes", by_route), ("sql", sql), ("results", results), ("site", site), ("update", monthly), ("check", check)):
         s = sub.add_parser(name)
         s.set_defaults(run=f)
         if name == "fetch":
