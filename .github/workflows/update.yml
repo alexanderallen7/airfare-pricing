@@ -21,13 +21,12 @@ permissions:
   pages: write
   id-token: write
 
-concurrency:
-  group: update
-
 jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    concurrency:
+      group: update
     env:
       FARES_MEMORY: 4GB
       FARES_THREADS: "2"
