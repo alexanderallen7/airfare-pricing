@@ -4,3 +4,4 @@
 *.png binary
 *.xlsx binary
 *.ots binary
+*.sql linguist-detectable=true
