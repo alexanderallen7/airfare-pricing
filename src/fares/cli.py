@@ -8,6 +8,8 @@
   stamp                    timestamp every saved forecast that has no proof, and finish the proofs that are ready
   rehearse MONTH           make MONTH's forecast from what was public before it, and grade it, without saving either
   normal                   predict every fare from similar routes, write the review list and register its numbers
+  demand                   estimate how passengers respond to price, and say whether the answer can be used
+  simulate                 sell one made-up flight three ways
   results                  write RESULTS.md and README.md from the registry
   check                    check saved forecasts against their records, and the pages against the registry
 """
@@ -21,7 +23,7 @@ from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 
 import pandas as pd
 
-from . import ahead, bts, config, grade, grading, models, normal, outside, report, saved, tables
+from . import ahead, bts, config, demand, grade, grading, models, normal, outside, report, saved, tables
 from .results import Results, fill
 
 TEMPLATE = config.ROOT / "docs" / "README.template.md"
@@ -132,6 +134,23 @@ def similar(a) -> None:
     r.save()
 
 
+def response(a) -> None:
+    fares, flown = tables.load(clean=True), normal.one_code(outside.t100(2022))
+    seats, fuel = demand.seats_by_airline(outside.t100_by_operator(), demand.sold_by()), outside.wide().fuel
+    early = fares[fares.month <= 202512].assign(x=lambda d: d.fare * d.pax).groupby(["a", "b"])[["x", "pax"]].sum()
+    r = Results.load()
+    r.drop("demand.")
+    report.register_demand(r, demand.changes(fares, seats, fuel), demand.changes(fares, seats, fuel, 12), early.x / early.pax, flown)
+    r.save()
+
+
+def flight(a) -> None:
+    r = Results.load()
+    r.drop("sim.")
+    report.register_simulation(r, tables.load(clean=True), outside.t100(2025))
+    r.save()
+
+
 def results(a) -> None:
     r = Results.load()
     r.drop("forecast.")
@@ -159,7 +178,7 @@ def check(a) -> None:
 def main() -> None:
     p = argparse.ArgumentParser(prog="python -m fares", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(required=True)
-    for name, f in (("fetch", fetch), ("tables", build), ("test", test), ("forecast", forecast), ("grade", grades), ("stamp", stamps), ("rehearse", rehearse), ("normal", similar), ("results", results), ("check", check)):
+    for name, f in (("fetch", fetch), ("tables", build), ("test", test), ("forecast", forecast), ("grade", grades), ("stamp", stamps), ("rehearse", rehearse), ("normal", similar), ("demand", response), ("simulate", flight), ("results", results), ("check", check)):
         s = sub.add_parser(name)
         s.set_defaults(run=f)
         if name == "fetch":

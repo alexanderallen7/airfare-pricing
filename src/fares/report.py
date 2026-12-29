@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 
 from . import ahead as A
-from . import bts, config, grade, models, normal, saved, tables, windows
+from . import bts, config, demand, grade, models, normal, outside, saved, simulate, tables, windows
 from .results import Results, fmt_int, fmt_pct, fmt_points, fmt_signed, fmt_usd
 
 BUILDING = [202509, 202510, 202511, 202512]
@@ -16,6 +16,8 @@ WALKS = {"first": config.TABLES / "walk.parquet", "clean": config.TABLES / "walk
 ROUTES = config.ROOT / "results" / "routes_against_normal.csv"
 BY_DOLLARS = config.ROOT / "results" / "routes_by_dollars.csv"
 TOP_DOLLARS = 100
+SIMULATION = config.ROOT / "results" / "simulation.json"          # the settings and answers the browser is checked against
+FLIGHTS = 20000
 NAMES = {"AA": "American", "AS": "Alaska", "B6": "JetBlue", "DL": "Delta", "F9": "Frontier", "G4": "Allegiant", "MX": "Breeze", "NK": "Spirit", "SY": "Sun Country",
          "UA": "United", "WN": "Southwest", "XP": "Avelo"}
 PLACES = {"AUS": "Austin", "BRD": "Brainerd, Minn.", "FLL": "Fort Lauderdale", "GUM": "Guam", "HNL": "Honolulu", "HSV": "Huntsville", "IAD": "Washington Dulles", "ILM": "Wilmington, N.C.",
@@ -266,3 +268,79 @@ def register_grades(r: Results, grades: list[dict]) -> None:
             r.add(f"{k}.{name}", s["miss"][m], fmt_pct(s["miss"][m], 2), "grading.grade_one", f"first release of {g['month']}, {g['table']} table")
         r.add(f"{k}.graded", s["graded"], fmt_int(s["graded"]), "grading.grade_one")
         r.add(f"{k}.ranges_held", s["ranges_held"], fmt_pct(s["ranges_held"], 0), "grading.grade_one", "made to hold 80%")
+
+
+def register_demand(r: Results, month: pd.DataFrame, year: pd.DataFrame, share: pd.Series, flown: pd.DataFrame) -> None:
+    """The response to price: what each instrument gave, and why none of it is used."""
+    src = "demand.fit"
+    fmt = lambda v: f"{v:.2f}" if abs(v) < 100 else fmt_int(v)                                               # noqa: E731
+    f_text = lambda v: f"{v:.1f}" if v >= 0.1 else f"{v:.2f}"                                               # noqa: E731
+    used = 0
+    for w, name in demand.WINDOW.items():
+        d, y = month[month.win == w], year[year.win == w]
+        past = [demand.earlier_years(d, flown, k) for k in (1, 2)]
+        with_share = lambda q: q.assign(share=q.fuel * 1000 / share.reindex(pd.MultiIndex.from_frame(q[["a", "b"]])).to_numpy()).dropna(subset=["share"])      # noqa: E731
+        fits = {"plain": demand.fit(d, None), "fuel": demand.fit(d, ["fuel"]), "rivals": demand.fit(d, ["rivals"]), "both": demand.fit(d, ["fuel", "rivals"]),
+                "year": demand.fit(y, ["fuel"]), "share": demand.fit(with_share(d), ["share"])}
+        for kind, e in fits.items():
+            k = f"demand.{name}.{kind}"
+            r.add(k, float(e["b"]), fmt(e["b"]), src, f"percent change in passengers for a 1% higher fare. {e['rows']:,} changes on {e['routes']:,} routes")
+            r.add(f"{k}.interval", [float(e["low"]), float(e["high"])], f"{fmt(e['low'])} to {fmt(e['high'])}", src, "95%")
+            if "F" in e:
+                r.add(f"{k}.F", e["F"], f_text(e["F"]), src, "strength of the instrument. The plan asks for 10")
+        v = demand.verdict(w, fits["fuel"], past)
+        used += v["used"]
+        r.add(f"demand.{name}.used", v["used"], "yes" if v["used"] else "no", "demand.verdict", "; ".join(v["why"]))
+        r.add(f"demand.{name}.changes", fits["fuel"]["rows"], fmt_int(fits["fuel"]["rows"]), src, "changes from one month to the next")
+        for kind in ("year", "share"):
+            extra = demand.verdict(w, fits[kind], [])
+            r.add(f"demand.{name}.{kind}.used", extra["used"], "yes" if extra["used"] else "no", "demand.verdict", "added after the first result; " + "; ".join(extra["why"]))
+    r.add("demand.windows_used", used, fmt_int(used), "demand.verdict", "of three windows")
+    fuel = outside.wide().fuel
+    for m in (202601, 202604):
+        r.add(f"demand.fuel.{m}", float(fuel[m]), fmt_usd(fuel[m], 2), "outside.wide", "jet fuel, a gallon")
+
+
+def flight_settings(fares: pd.DataFrame, t100: pd.DataFrame) -> dict:
+    """The simulated flight, from the last twelve months: average plane, how full, average fare and mix of windows."""
+    last = sorted(fares.month.unique())[-12:]
+    f, t = fares[fares.month.isin(last)], t100[t100.month.isin(last)]
+    g = f.assign(x=f.fare * f.pax).groupby("win")[["x", "pax"]].sum().reindex(["91UP", "2290", "21AP"])
+    return {"months": [int(last[0]), int(last[-1])], "seats": int(round(t.seats.sum() / t.flights.sum())), "full": round(float(t.flown.sum() / t.seats.sum()), 4),
+            "fares": [round(float(x), 2) for x in g.x / g.pax], "mix": [round(float(x), 4) for x in g.pax / g.pax.sum()]}
+
+
+def register_simulation(r: Results, fares: pd.DataFrame, t100: pd.DataFrame) -> dict:
+    """Three ways to set the fare on one made-up flight, in the three cases of sensitivity."""
+    src, out = "simulate.solve", flight_settings(fares, t100)
+    r.add("sim.seats", out["seats"], fmt_int(out["seats"]), "report.flight_settings", f"average seats on a domestic flight, {out['months'][0]} to {out['months'][1]}")
+    r.add("sim.full", out["full"], fmt_pct(out["full"], 0), "report.flight_settings", "of seats filled on the average domestic flight")
+    for w, (name, _) in enumerate(simulate.WINDOWS):
+        r.add(f"sim.{name}.fare", out["fares"][w], fmt_usd(out["fares"][w]), "report.flight_settings", "average fare paid in the window")
+        r.add(f"sim.{name}.mix", out["mix"][w], fmt_pct(out["mix"][w], 0), "report.flight_settings", "share of passengers in the window")
+    out["cases"] = {}
+    for case, sensitivity in simulate.CASES.items():
+        buyers = simulate.set_buyers(out["seats"], out["fares"], out["mix"], sensitivity, out["full"])
+        f = simulate.Flight(out["seats"], tuple(out["fares"]), buyers, sensitivity)
+        s = simulate.solve(f)
+        got = simulate.play(f, {"fixed": simulate.as_table(f, s["fixed"]["fares"]), "ladder": simulate.as_table(f, s["ladder"]["fares"]), "seats": f.grid[s["seats"]["prices"]]}, FLIGHTS)
+        one = {"sensitivity": sensitivity, "buyers": buyers, "rules": {}}
+        for rule in simulate.RULES:
+            k, x, y = f"sim.{case}.{rule}", got["revenue"][rule], got["seats"][rule]
+            a = s[rule]
+            r.add(f"{k}.revenue", a["revenue"], fmt_usd(a["revenue"]), src, "simulated: average revenue from one flight")
+            r.add(f"{k}.full", a["seats"] / f.seats, fmt_pct(a["seats"] / f.seats, 0), src, "simulated: average share of seats sold")
+            lo, hi = np.quantile(x, [0.1, 0.9])
+            r.add(f"{k}.range", [float(lo), float(hi)], f"{fmt_usd(lo)} to {fmt_usd(hi)}", "simulate.play", f"simulated: the middle 80% of {FLIGHTS:,} flights")
+            r.add(f"{k}.sold_out", float((y == f.seats).mean()), fmt_pct((y == f.seats).mean(), 0), "simulate.play", "simulated: flights that sold every seat")
+            fares_ = a.get("fares")
+            if fares_:
+                r.add(f"{k}.fares", list(fares_), fmt_usd(fares_[0]) if rule == "fixed" else ", ".join(fmt_usd(v) for v in fares_), src, "early, middle and late")
+            one["rules"][rule] = {"revenue": a["revenue"], "seats": a["seats"], "fares": fares_, "low": float(lo), "high": float(hi)}
+        for rule, base in (("ladder", "fixed"), ("seats", "ladder"), ("seats", "fixed")):
+            gain = s[rule]["revenue"] / s[base]["revenue"] - 1
+            r.add(f"sim.{case}.{rule}_over_{base}", gain, fmt_signed(gain), src, "simulated: average revenue")
+        one["prices_sum"] = int(s["seats"]["prices"].sum())
+        out["cases"][case] = one
+    config.save_text(SIMULATION, json.dumps(out, indent=1) + "\n")
+    return out
