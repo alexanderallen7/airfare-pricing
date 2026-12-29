@@ -38,7 +38,41 @@ These are average misses in percent, weighted by passengers. The model's lead is
 - **Some airlines are harder.** The average miss was {{ airline.AA.model }} at American and {{ airline.G4.model }} at Allegiant.
 - **Two of the nine months weren't a surprise.** I had seen how the simple rules did in August and September before I wrote the plan. October is the first clean test.
 
-## How it works
+## What should a seat cost?
+
+**I also work out a normal fare for each route, from what similar routes cost.** A model predicts it from distance, month, the airlines on the route, seats, airport size and how much of the traffic is vacation travel. It never sees the route it's predicting. On {{ normal.routes }} airport pairs it missed by {{ normal.trees }} on average, against {{ normal.curve }} for a plain curve of fare against distance.
+
+The [full table](results/routes_against_normal.csv) compares {{ review.compared }} airline routes with their normal fares for July to September 2026, and marks the 25 furthest off at each airline as worth a look. This is the furthest one at each:
+
+| Airline | Route | Fare | Normal | Gap | Gap a year earlier |
+|---|---|---|---|---|---|
+| Alaska | {{ review.AS.first.route }} | {{ review.AS.first.fare }} | {{ review.AS.first.normal }} | {{ review.AS.first.gap }} | {{ review.AS.first.year_ago }} |
+| Allegiant | {{ review.G4.first.route }} | {{ review.G4.first.fare }} | {{ review.G4.first.normal }} | {{ review.G4.first.gap }} | {{ review.G4.first.year_ago }} |
+| American | {{ review.AA.first.route }} | {{ review.AA.first.fare }} | {{ review.AA.first.normal }} | {{ review.AA.first.gap }} | {{ review.AA.first.year_ago }} |
+| Avelo | {{ review.XP.first.route }} | {{ review.XP.first.fare }} | {{ review.XP.first.normal }} | {{ review.XP.first.gap }} | {{ review.XP.first.year_ago }} |
+| Breeze | {{ review.MX.first.route }} | {{ review.MX.first.fare }} | {{ review.MX.first.normal }} | {{ review.MX.first.gap }} | {{ review.MX.first.year_ago }} |
+| Delta | {{ review.DL.first.route }} | {{ review.DL.first.fare }} | {{ review.DL.first.normal }} | {{ review.DL.first.gap }} | {{ review.DL.first.year_ago }} |
+| Frontier | {{ review.F9.first.route }} | {{ review.F9.first.fare }} | {{ review.F9.first.normal }} | {{ review.F9.first.gap }} | {{ review.F9.first.year_ago }} |
+| JetBlue | {{ review.B6.first.route }} | {{ review.B6.first.fare }} | {{ review.B6.first.normal }} | {{ review.B6.first.gap }} | {{ review.B6.first.year_ago }} |
+| Southwest | {{ review.WN.first.route }} | {{ review.WN.first.fare }} | {{ review.WN.first.normal }} | {{ review.WN.first.gap }} | {{ review.WN.first.year_ago }} |
+| Sun Country | {{ review.SY.first.route }} | {{ review.SY.first.fare }} | {{ review.SY.first.normal }} | {{ review.SY.first.gap }} | {{ review.SY.first.year_ago }} |
+| United | {{ review.UA.first.route }} | {{ review.UA.first.fare }} | {{ review.UA.first.normal }} | {{ review.UA.first.gap }} | {{ review.UA.first.year_ago }} |
+
+**A big gap doesn't mean a price is wrong.** The file doesn't show the cabin, the day or the time of a flight. A route with a lot of first class seats will look high, and a new route on an opening sale will look low. {{ review.same_side }} of the marked routes that also flew a year earlier were on the same side of normal then, so these gaps tend to last.
+
+### Allegiant charges late buyers less
+
+At the other {{ late.others }} airlines I checked, people who bought in the last 21 days paid {{ late.others_low }} to {{ late.others_high }} more than people who bought 22 to 90 days ahead, on the same routes in the same months. At Allegiant they paid {{ late.G4.less }} less.
+
+It looks real. I checked the ways it could be a quirk of the data:
+
+- **Bags or bundles hidden in early tickets:** no. The tax fits a plain fare in all three windows.
+- **A different mix of routes or tickets:** no. Late was cheaper on {{ late.G4.lower }} of routes and months, for one-way tickets and round trips alike.
+- **Windows filed backwards:** no. La Crosse to Mesa went on sale [80 days before its first flight](https://ir.allegiantair.com/news/news-details/2025/Allegiant-Adds-30-New-Nonstop-Routes-Entering-Four-New-Markets/default.aspx), so few of that month's tickets could be early ones. {{ allegiant.new_route.late }} are filed as late and {{ allegiant.new_route.early }} as early.
+
+The gap almost closes in November and December ({{ allegiant.202511.gap }} and {{ allegiant.202512.gap }}) and is widest in August ({{ allegiant.202608.gap }}). I can't say why Allegiant prices this way. It isn't just a discount on empty planes, since the gap is wider on routes that fly fuller, though cheap late seats may be what fills them. Early buyers may also be picking the busiest days, and the file has no day of travel to check that with.
+
+## How the forecast works
 
 The change from last month is split in two. The first part is the airline's: what its fares did in that booking window a year earlier, and what the government's two airfare price indexes say about the month. Those indexes come out before the tickets do. The second part is the route's own, from a regression on ten inputs such as how full its flights ran at that time in past years.
 
@@ -47,7 +81,7 @@ I picked the regression over gradient boosting and a blend of the two from its s
 ## How the numbers are checked
 
 - I wrote the [plan](docs/plan.md) before any analysis code. It has the definitions, the rule for deciding whether the model adds anything, and a log of every change since, marked if I'd seen a result first.
-- One test replaces everything after a forecast's cutoff with random numbers and makes sure no forecast changes.
+- One test replaces everything after a forecast's cutoff with random numbers and makes sure no forecast changes. Another does that to a route's own fares and makes sure its normal fare doesn't move.
 - Every result on this page comes from [RESULTS.md](RESULTS.md), which the code writes. A test fails if they don't match.
 - The government reissues old months. For {{ reissues.months }} months I compared an earlier release with the newest one, and even in the month that changed most, fares moved by an average of {{ reissues.largest }}.
 
@@ -56,11 +90,12 @@ I picked the regression over gradient boosting and a blend of the two from its s
 - These are fares people paid, taxes included, without bag or seat fees. Nothing here predicts the price of one flight.
 - Only nonstop trips on one airline count: one-way tickets, and half of each round trip. Tickets under $15 each way are left out too ({{ data.awards_share }}), since they're probably award travel.
 - So are the {{ data.marked_share }} of tickets a field in the file marks, which are mostly very expensive. With them, the average fare would be {{ data.fare_with_marked }} and not {{ data.fare }}. After all the cuts, {{ data.kept_share }} of {{ data.tickets_millions }} tickets are left.
+- **The October forecast counts Frontier's flight passes as fares.** Its pass books a flight for a cent plus taxes. Those were {{ passes.frontier_late_share }} of its late tickets in September and pulled that average from {{ passes.frontier_late_fare_without }} down to {{ passes.frontier_late_fare_with }}. I found this after saving the forecast, so it stays as it is and gets graded the same way. The normal fares leave them out.
 - A forecast needs 100 sampled passengers in the last month, so small routes are missing.
 - Fifteen months of data is short. The model has seen most months of the year only once.
 - The test follows today's schedule, one month at a time, and uses the price indexes as they stand now. In early 2026 the tickets came out in batches, and some index values may have been revised since.
 
-The plan also covers what a seat should cost next to similar routes, how people respond to price, and what happened to fares when Spirit stopped flying. Those parts aren't done yet.
+The plan also covers how people respond to price and what happened to fares when Spirit stopped flying. Those parts aren't done yet.
 
 ## Run it
 

@@ -38,7 +38,41 @@ These are average misses in percent, weighted by passengers. The model's lead is
 - **Some airlines are harder.** The average miss was 6.9% at American and 19.9% at Allegiant.
 - **Two of the nine months weren't a surprise.** I had seen how the simple rules did in August and September before I wrote the plan. October is the first clean test.
 
-## How it works
+## What should a seat cost?
+
+**I also work out a normal fare for each route, from what similar routes cost.** A model predicts it from distance, month, the airlines on the route, seats, airport size and how much of the traffic is vacation travel. It never sees the route it's predicting. On 3,646 airport pairs it missed by 11.7% on average, against 16.6% for a plain curve of fare against distance.
+
+The [full table](results/routes_against_normal.csv) compares 4,538 airline routes with their normal fares for July to September 2026, and marks the 25 furthest off at each airline as worth a look. This is the furthest one at each:
+
+| Airline | Route | Fare | Normal | Gap | Gap a year earlier |
+|---|---|---|---|---|---|
+| Alaska | Honolulu to Pago Pago | $783 | $381 | +106% | +111% |
+| Allegiant | Fort Lauderdale to Huntsville | $29 | $80 | -64% | none |
+| American | New York JFK to Orange County | $681 | $407 | +67% | +66% |
+| Avelo | Wilmington, N.C. to Tampa | $63 | $102 | -39% | -9% |
+| Breeze | Washington Dulles to Ogdensburg, N.Y. | $45 | $102 | -56% | -65% |
+| Delta | Brainerd, Minn. to Minneapolis | $152 | $260 | -42% | -42% |
+| Frontier | Las Vegas to Ontario, Calif. | $136 | $86 | +58% | +12% |
+| JetBlue | San Juan to St. Croix | $118 | $259 | -55% | -70% |
+| Southwest | San Diego to Santa Rosa | $137 | $219 | -37% | none |
+| Sun Country | Austin to Minneapolis | $128 | $183 | -30% | -14% |
+| United | Guam to Honolulu | $1,513 | $737 | +105% | +126% |
+
+**A big gap doesn't mean a price is wrong.** The file doesn't show the cabin, the day or the time of a flight. A route with a lot of first class seats will look high, and a new route on an opening sale will look low. 89% of the marked routes that also flew a year earlier were on the same side of normal then, so these gaps tend to last.
+
+### Allegiant charges late buyers less
+
+At the other 11 airlines I checked, people who bought in the last 21 days paid 28% to 70% more than people who bought 22 to 90 days ahead, on the same routes in the same months. At Allegiant they paid 23% less.
+
+It looks real. I checked the ways it could be a quirk of the data:
+
+- **Bags or bundles hidden in early tickets:** no. The tax fits a plain fare in all three windows.
+- **A different mix of routes or tickets:** no. Late was cheaper on 89% of routes and months, for one-way tickets and round trips alike.
+- **Windows filed backwards:** no. La Crosse to Mesa went on sale [80 days before its first flight](https://ir.allegiantair.com/news/news-details/2025/Allegiant-Adds-30-New-Nonstop-Routes-Entering-Four-New-Markets/default.aspx), so few of that month's tickets could be early ones. 69% are filed as late and 3% as early.
+
+The gap almost closes in November and December (-5% and -4%) and is widest in August (-39%). I can't say why Allegiant prices this way. It isn't just a discount on empty planes, since the gap is wider on routes that fly fuller, though cheap late seats may be what fills them. Early buyers may also be picking the busiest days, and the file has no day of travel to check that with.
+
+## How the forecast works
 
 The change from last month is split in two. The first part is the airline's: what its fares did in that booking window a year earlier, and what the government's two airfare price indexes say about the month. Those indexes come out before the tickets do. The second part is the route's own, from a regression on ten inputs such as how full its flights ran at that time in past years.
 
@@ -47,7 +81,7 @@ I picked the regression over gradient boosting and a blend of the two from its s
 ## How the numbers are checked
 
 - I wrote the [plan](docs/plan.md) before any analysis code. It has the definitions, the rule for deciding whether the model adds anything, and a log of every change since, marked if I'd seen a result first.
-- One test replaces everything after a forecast's cutoff with random numbers and makes sure no forecast changes.
+- One test replaces everything after a forecast's cutoff with random numbers and makes sure no forecast changes. Another does that to a route's own fares and makes sure its normal fare doesn't move.
 - Every result on this page comes from [RESULTS.md](RESULTS.md), which the code writes. A test fails if they don't match.
 - The government reissues old months. For 6 months I compared an earlier release with the newest one, and even in the month that changed most, fares moved by an average of 0.06%.
 
@@ -56,11 +90,12 @@ I picked the regression over gradient boosting and a blend of the two from its s
 - These are fares people paid, taxes included, without bag or seat fees. Nothing here predicts the price of one flight.
 - Only nonstop trips on one airline count: one-way tickets, and half of each round trip. Tickets under $15 each way are left out too (6.7%), since they're probably award travel.
 - So are the 0.4% of tickets a field in the file marks, which are mostly very expensive. With them, the average fare would be $242 and not $237. After all the cuts, 64.2% of 194 million tickets are left.
+- **The October forecast counts Frontier's flight passes as fares.** Its pass books a flight for a cent plus taxes. Those were 20% of its late tickets in September and pulled that average from $159 down to $131. I found this after saving the forecast, so it stays as it is and gets graded the same way. The normal fares leave them out.
 - A forecast needs 100 sampled passengers in the last month, so small routes are missing.
 - Fifteen months of data is short. The model has seen most months of the year only once.
 - The test follows today's schedule, one month at a time, and uses the price indexes as they stand now. In early 2026 the tickets came out in batches, and some index values may have been revised since.
 
-The plan also covers what a seat should cost next to similar routes, how people respond to price, and what happened to fares when Spirit stopped flying. Those parts aren't done yet.
+The plan also covers how people respond to price and what happened to fares when Spirit stopped flying. Those parts aren't done yet.
 
 ## Run it
 

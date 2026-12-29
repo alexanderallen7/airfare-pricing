@@ -32,6 +32,43 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `airline.XP.last_month` | 16.7% | `report.register_test` |  |
 | `airline.XP.model` | 13.6% | `report.register_test` | 1,016 groups |
 
+## allegiant
+
+| Key | Shown as | Made by | Note |
+|---|---|---|---|
+| `allegiant.202507.gap` | -30% | `windows.gap` |  |
+| `allegiant.202508.gap` | -35% | `windows.gap` |  |
+| `allegiant.202509.gap` | -30% | `windows.gap` |  |
+| `allegiant.202510.gap` | -27% | `windows.gap` |  |
+| `allegiant.202511.gap` | -5% | `windows.gap` |  |
+| `allegiant.202512.gap` | -4% | `windows.gap` |  |
+| `allegiant.202601.gap` | -29% | `windows.gap` |  |
+| `allegiant.202602.gap` | -23% | `windows.gap` |  |
+| `allegiant.202603.gap` | -11% | `windows.gap` |  |
+| `allegiant.202604.gap` | -8% | `windows.gap` |  |
+| `allegiant.202605.gap` | -22% | `windows.gap` |  |
+| `allegiant.202606.gap` | -25% | `windows.gap` |  |
+| `allegiant.202607.gap` | -33% | `windows.gap` |  |
+| `allegiant.202608.gap` | -39% | `windows.gap` |  |
+| `allegiant.202609.gap` | -36% | `windows.gap` |  |
+| `allegiant.flat_tax.21AP` | $15.30 | `windows.flat_tax` | each way, middle of 3,559,013 tickets |
+| `allegiant.flat_tax.2290` | $15.30 | `windows.flat_tax` | each way, middle of 1,640,140 tickets |
+| `allegiant.flat_tax.91UP` | $15.40 | `windows.flat_tax` | each way, middle of 330,086 tickets |
+| `allegiant.full.0` | -14% | `windows.by_how_full` | 0% to 70% of seats filled, 507 routes and months |
+| `allegiant.full.70` | -14% | `windows.by_how_full` | 70% to 80% of seats filled, 1,240 routes and months |
+| `allegiant.full.80` | -21% | `windows.by_how_full` | 80% to 90% of seats filled, 3,205 routes and months |
+| `allegiant.full.90` | -31% | `windows.by_how_full` | 90% to 100% of seats filled, 1,323 routes and months |
+| `allegiant.new_route.early` | 3% | `windows.mix` |  |
+| `allegiant.new_route.late` | 69% | `windows.mix` | La Crosse to Mesa, February 2026. On sale 80 days before its first flight |
+| `allegiant.one_way.gap` | -24% | `windows.gap` |  |
+| `allegiant.round_trip.gap` | -21% | `windows.gap` |  |
+
+## clean
+
+| Key | Shown as | Made by | Note |
+|---|---|---|---|
+| `clean.kept` | 123,834,221 | `report.register_passes` | tickets in the clean table |
+
 ## data
 
 | Key | Shown as | Made by | Note |
@@ -97,6 +134,63 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `forecast.202610.saved_at` | 2026-12-28T18:29:25-06:00 | `saved.write` |  |
 | `forecast.202610.sha256` | 7c6bf9cba09ff9cc87b249212e318581f31ea39f4019ab5050d6930d425cb61e | `saved.write` |  |
 
+## late
+
+| Key | Shown as | Made by | Note |
+|---|---|---|---|
+| `late.AA.gap` | +43% | `windows.gap` | late fares against middle ones on the same 11,350 routes and months |
+| `late.AA.lower` | 1% | `windows.gap` | share of routes and months where the late fare was lower |
+| `late.AS.gap` | +46% | `windows.gap` | late fares against middle ones on the same 4,113 routes and months |
+| `late.AS.lower` | 1% | `windows.gap` | share of routes and months where the late fare was lower |
+| `late.B6.gap` | +42% | `windows.gap` | late fares against middle ones on the same 2,346 routes and months |
+| `late.B6.lower` | 2% | `windows.gap` | share of routes and months where the late fare was lower |
+| `late.DL.gap` | +52% | `windows.gap` | late fares against middle ones on the same 9,705 routes and months |
+| `late.DL.lower` | 1% | `windows.gap` | share of routes and months where the late fare was lower |
+| `late.F9.gap` | +46% | `windows.gap` | late fares against middle ones on the same 4,635 routes and months |
+| `late.F9.lower` | 6% | `windows.gap` | share of routes and months where the late fare was lower |
+| `late.G4.gap` | -23% | `windows.gap` | late fares against middle ones on the same 6,275 routes and months |
+| `late.G4.less` | 23% | `report.register_windows` |  |
+| `late.G4.lower` | 89% | `windows.gap` | share of routes and months where the late fare was lower |
+| `late.MX.gap` | +32% | `windows.gap` | late fares against middle ones on the same 3,537 routes and months |
+| `late.MX.lower` | 7% | `windows.gap` | share of routes and months where the late fare was lower |
+| `late.NK.gap` | +54% | `windows.gap` | late fares against middle ones on the same 1,916 routes and months |
+| `late.NK.lower` | 3% | `windows.gap` | share of routes and months where the late fare was lower |
+| `late.SY.gap` | +28% | `windows.gap` | late fares against middle ones on the same 677 routes and months |
+| `late.SY.lower` | 7% | `windows.gap` | share of routes and months where the late fare was lower |
+| `late.UA.gap` | +43% | `windows.gap` | late fares against middle ones on the same 8,565 routes and months |
+| `late.UA.lower` | 1% | `windows.gap` | share of routes and months where the late fare was lower |
+| `late.WN.gap` | +70% | `windows.gap` | late fares against middle ones on the same 11,235 routes and months |
+| `late.WN.lower` | 1% | `windows.gap` | share of routes and months where the late fare was lower |
+| `late.XP.gap` | +43% | `windows.gap` | late fares against middle ones on the same 866 routes and months |
+| `late.XP.lower` | 7% | `windows.gap` | share of routes and months where the late fare was lower |
+| `late.others` | 11 | `report.register_windows` | airlines other than Allegiant |
+| `late.others_high` | 70% | `report.register_windows` | the largest |
+| `late.others_low` | 28% | `report.register_windows` | the smallest of their gaps |
+
+## normal
+
+| Key | Shown as | Made by | Note |
+|---|---|---|---|
+| `normal.2025.curve` | 16.1% | `normal.miss` | July to December 2025, used to choose |
+| `normal.2025.regression` | 13.5% | `normal.miss` | July to December 2025, used to choose |
+| `normal.2025.trees` | 11.4% | `normal.miss` | July to December 2025, used to choose |
+| `normal.adds` | yes | `normal.compare` |  |
+| `normal.curve` | 16.6% | `normal.miss` | average miss on unseen routes, January to September 2026 |
+| `normal.gap` | 4.9 points | `normal.compare` | how much smaller the model's miss is than the curve's |
+| `normal.interval` | 4.4 to 5.5 points | `normal.compare` | 95% interval from redrawing whole routes |
+| `normal.regression` | 13.7% | `normal.miss` | average miss on unseen routes, January to September 2026 |
+| `normal.routes` | 3,646 | `normal.compare` | airport pairs |
+| `normal.trees` | 11.7% | `normal.miss` | average miss on unseen routes, January to September 2026 |
+
+## passes
+
+| Key | Shown as | Made by | Note |
+|---|---|---|---|
+| `passes.frontier_late_fare_with` | $131 | `report.register_passes` |  |
+| `passes.frontier_late_fare_without` | $159 | `report.register_passes` |  |
+| `passes.frontier_late_share` | 20% | `report.register_passes` | of Frontier's late tickets in 202609 |
+| `passes.tickets` | 603,124 | `report.register_passes` | the airline's own part is under $1 each way |
+
 ## ranges
 
 | Key | Shown as | Made by | Note |
@@ -126,6 +220,93 @@ The exact values are in [results/results.json](results/results.json) under the s
 | `reissues.202512` | 0.06% | `report.register_reissues` | release 1 against release 10, 10,744 groups |
 | `reissues.largest` | 0.06% | `report.register_reissues` | the largest of those months |
 | `reissues.months` | 6 | `report.register_reissues` |  |
+
+## review
+
+| Key | Shown as | Made by | Note |
+|---|---|---|---|
+| `review.AA.first.fare` | $681 | `normal.review` |  |
+| `review.AA.first.gap` | +67% | `normal.review` |  |
+| `review.AA.first.normal` | $407 | `normal.review` |  |
+| `review.AA.first.passengers` | 8,200 | `normal.review` | estimated, July to September 2026 |
+| `review.AA.first.route` | New York JFK to Orange County | `normal.review` | American, JFK and SNA |
+| `review.AA.first.year_ago` | +66% | `normal.review` | the gap in the same months of 2025 |
+| `review.AA.typical` | 6% | `report.register_normal` | half of the airline's routes are closer to normal than this |
+| `review.AS.first.fare` | $783 | `normal.review` |  |
+| `review.AS.first.gap` | +106% | `normal.review` |  |
+| `review.AS.first.normal` | $381 | `normal.review` |  |
+| `review.AS.first.passengers` | 6,400 | `normal.review` | estimated, July to September 2026 |
+| `review.AS.first.route` | Honolulu to Pago Pago | `normal.review` | Alaska, HNL and PPG |
+| `review.AS.first.year_ago` | +111% | `normal.review` | the gap in the same months of 2025 |
+| `review.AS.typical` | 7% | `report.register_normal` | half of the airline's routes are closer to normal than this |
+| `review.B6.first.fare` | $118 | `normal.review` |  |
+| `review.B6.first.gap` | -55% | `normal.review` |  |
+| `review.B6.first.normal` | $259 | `normal.review` |  |
+| `review.B6.first.passengers` | 5,000 | `normal.review` | estimated, July to September 2026 |
+| `review.B6.first.route` | San Juan to St. Croix | `normal.review` | JetBlue, SJU and STX |
+| `review.B6.first.year_ago` | -70% | `normal.review` | the gap in the same months of 2025 |
+| `review.B6.typical` | 8% | `report.register_normal` | half of the airline's routes are closer to normal than this |
+| `review.DL.first.fare` | $152 | `normal.review` |  |
+| `review.DL.first.gap` | -42% | `normal.review` |  |
+| `review.DL.first.normal` | $260 | `normal.review` |  |
+| `review.DL.first.passengers` | 800 | `normal.review` | estimated, July to September 2026 |
+| `review.DL.first.route` | Brainerd, Minn. to Minneapolis | `normal.review` | Delta, BRD and MSP |
+| `review.DL.first.year_ago` | -42% | `normal.review` | the gap in the same months of 2025 |
+| `review.DL.typical` | 8% | `report.register_normal` | half of the airline's routes are closer to normal than this |
+| `review.F9.first.fare` | $136 | `normal.review` |  |
+| `review.F9.first.gap` | +58% | `normal.review` |  |
+| `review.F9.first.normal` | $86 | `normal.review` |  |
+| `review.F9.first.passengers` | 10,600 | `normal.review` | estimated, July to September 2026 |
+| `review.F9.first.route` | Las Vegas to Ontario, Calif. | `normal.review` | Frontier, LAS and ONT |
+| `review.F9.first.year_ago` | +12% | `normal.review` | the gap in the same months of 2025 |
+| `review.F9.typical` | 9% | `report.register_normal` | half of the airline's routes are closer to normal than this |
+| `review.G4.first.fare` | $29 | `normal.review` |  |
+| `review.G4.first.gap` | -64% | `normal.review` |  |
+| `review.G4.first.normal` | $80 | `normal.review` |  |
+| `review.G4.first.passengers` | 1,400 | `normal.review` | estimated, July to September 2026 |
+| `review.G4.first.route` | Fort Lauderdale to Huntsville | `normal.review` | Allegiant, FLL and HSV |
+| `review.G4.first.year_ago` | none | `normal.review` | the gap in the same months of 2025 |
+| `review.G4.typical` | 16% | `report.register_normal` | half of the airline's routes are closer to normal than this |
+| `review.MX.first.fare` | $45 | `normal.review` |  |
+| `review.MX.first.gap` | -56% | `normal.review` |  |
+| `review.MX.first.normal` | $102 | `normal.review` |  |
+| `review.MX.first.passengers` | 4,700 | `normal.review` | estimated, July to September 2026 |
+| `review.MX.first.route` | Washington Dulles to Ogdensburg, N.Y. | `normal.review` | Breeze, IAD and OGS |
+| `review.MX.first.year_ago` | -65% | `normal.review` | the gap in the same months of 2025 |
+| `review.MX.typical` | 13% | `report.register_normal` | half of the airline's routes are closer to normal than this |
+| `review.SY.first.fare` | $128 | `normal.review` |  |
+| `review.SY.first.gap` | -30% | `normal.review` |  |
+| `review.SY.first.normal` | $183 | `normal.review` |  |
+| `review.SY.first.passengers` | 600 | `normal.review` | estimated, July to September 2026 |
+| `review.SY.first.route` | Austin to Minneapolis | `normal.review` | Sun Country, AUS and MSP |
+| `review.SY.first.year_ago` | -14% | `normal.review` | the gap in the same months of 2025 |
+| `review.SY.typical` | 7% | `report.register_normal` | half of the airline's routes are closer to normal than this |
+| `review.UA.first.fare` | $1,513 | `normal.review` |  |
+| `review.UA.first.gap` | +105% | `normal.review` |  |
+| `review.UA.first.normal` | $737 | `normal.review` |  |
+| `review.UA.first.passengers` | 5,100 | `normal.review` | estimated, July to September 2026 |
+| `review.UA.first.route` | Guam to Honolulu | `normal.review` | United, GUM and HNL |
+| `review.UA.first.year_ago` | +126% | `normal.review` | the gap in the same months of 2025 |
+| `review.UA.typical` | 6% | `report.register_normal` | half of the airline's routes are closer to normal than this |
+| `review.WN.first.fare` | $137 | `normal.review` |  |
+| `review.WN.first.gap` | -37% | `normal.review` |  |
+| `review.WN.first.normal` | $219 | `normal.review` |  |
+| `review.WN.first.passengers` | 10,200 | `normal.review` | estimated, July to September 2026 |
+| `review.WN.first.route` | San Diego to Santa Rosa | `normal.review` | Southwest, SAN and STS |
+| `review.WN.first.year_ago` | none | `normal.review` | the gap in the same months of 2025 |
+| `review.WN.typical` | 7% | `report.register_normal` | half of the airline's routes are closer to normal than this |
+| `review.XP.first.fare` | $63 | `normal.review` |  |
+| `review.XP.first.gap` | -39% | `normal.review` |  |
+| `review.XP.first.normal` | $102 | `normal.review` |  |
+| `review.XP.first.passengers` | 3,400 | `normal.review` | estimated, July to September 2026 |
+| `review.XP.first.route` | Wilmington, N.C. to Tampa | `normal.review` | Avelo, ILM and TPA |
+| `review.XP.first.year_ago` | -9% | `normal.review` | the gap in the same months of 2025 |
+| `review.XP.typical` | 12% | `report.register_normal` | half of the airline's routes are closer to normal than this |
+| `review.airlines` | 11 | `normal.review` |  |
+| `review.compared` | 4,538 | `normal.review` | airline and route, July to September 2026 |
+| `review.listed` | 275 | `normal.review` |  |
+| `review.no_year_ago` | 69 | `report.register_normal` | listed routes with too few passengers a year earlier, or none |
+| `review.same_side` | 89% | `report.register_normal` | listed routes on the same side of normal in the same months of 2025, of those with a number then |
 
 ## scores
 

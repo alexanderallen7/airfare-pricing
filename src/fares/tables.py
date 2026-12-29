@@ -49,6 +49,7 @@ def legs_sql(source: str, clean: bool = False) -> str:
            least({_airport('Apt_1', clean)}, {_airport('Apt_2', clean)}) as a, greatest({_airport('Apt_1', clean)}, {_airport('Apt_2', clean)}) as b,
            {_airport('Apt_1', clean)} as origin, trim(PurWinGrp) as win, NumPax as pax,
            case when {one} then TotalAmt else TotalAmt / 2 end as fare, {one} as one_way, Coupon_SegDist_1 as miles,
+           TaxAmt / CouponSeg as tax,
            case when not ({one} or ({trip})) then 'more than a one-way or a round trip on one airline'
                 when not ({blank.format('ViaApt_1')} and ({one} or {blank.format('ViaApt_2')})) then 'a stop on the way'
                 when TotalAmt is null then 'no amount'
@@ -127,3 +128,16 @@ def load_flows(releases: dict[int, Release] | None = None) -> pd.DataFrame:
 def load_counts(releases: dict[int, Release] | None = None, clean: bool = False) -> pd.DataFrame:
     releases = releases or on_record()
     return pd.concat([pd.read_parquet(paths(r, clean)[1]) for r in releases.values()], ignore_index=True)
+
+
+def save_cities(con) -> None:
+    """The metro area of every airport, by the government's own numbers."""
+    files = ",".join(f"'{r.path.as_posix()}'" for r in on_record().values())
+    con.execute(f"select trim(Apt_1) as p, mode(CityMktID_1)::int as city from read_parquet([{files}]) group by 1 order by 1").fetchdf().to_parquet(config.TABLES / "cities.parquet", index=False)
+
+
+def load_cities() -> pd.Series:
+    d = pd.read_parquet(config.TABLES / "cities.parquet").set_index("p").city
+    for old, new in SAME_AIRPORT.items():
+        d[new] = d.get(old, d.get(new))
+    return d

@@ -7,12 +7,18 @@ import numpy as np
 import pandas as pd
 
 from . import ahead as A
-from . import bts, config, grade, models, saved, tables
+from . import bts, config, grade, models, normal, saved, tables, windows
 from .results import Results, fmt_int, fmt_pct, fmt_points, fmt_signed, fmt_usd
 
 BUILDING = [202509, 202510, 202511, 202512]
 TEST = [202601 + i for i in range(9)]
 WALK = config.TABLES / "walk.parquet"
+ROUTES = config.ROOT / "results" / "routes_against_normal.csv"
+NAMES = {"AA": "American", "AS": "Alaska", "B6": "JetBlue", "DL": "Delta", "F9": "Frontier", "G4": "Allegiant", "MX": "Breeze", "NK": "Spirit", "SY": "Sun Country",
+         "UA": "United", "WN": "Southwest", "XP": "Avelo"}
+PLACES = {"AUS": "Austin", "BRD": "Brainerd, Minn.", "FLL": "Fort Lauderdale", "GUM": "Guam", "HNL": "Honolulu", "HSV": "Huntsville", "IAD": "Washington Dulles", "ILM": "Wilmington, N.C.",
+          "JFK": "New York JFK", "LAS": "Las Vegas", "MSP": "Minneapolis", "OGS": "Ogdensburg, N.Y.", "ONT": "Ontario, Calif.", "PPG": "Pago Pago", "SAN": "San Diego", "SJU": "San Juan",
+          "SNA": "Orange County", "STS": "Santa Rosa", "STX": "St. Croix", "TPA": "Tampa"}                    # the airports the README names
 
 
 def register_data(r: Results, counts: pd.DataFrame) -> None:
@@ -127,3 +133,88 @@ def register_forecast(r: Results, month: int) -> None:
         r.add(f"{k}.{key}.last_month", s["fare_last_month"], fmt_usd(s["fare_last_month"]), src, "weighted by last month's passengers")
         r.add(f"{k}.{key}.fare", s["forecast"], fmt_usd(s["forecast"]), src, "weighted by last month's passengers")
         r.add(f"{k}.{key}.change", s["change"], fmt_signed(s["change"]), src)
+
+
+def register_passes(r: Results, counts: pd.DataFrame, fares: pd.DataFrame, before: pd.DataFrame) -> None:
+    """The flight-pass tickets that the clean table leaves out, and what they did to Frontier's late fares."""
+    src, month = "report.register_passes", TEST[-1]
+    n = counts.groupby("why").tickets.sum()
+    r.add("passes.tickets", int(n["a flight pass"]), fmt_int(n["a flight pass"]), src, "the airline's own part is under $1 each way")
+    r.add("clean.kept", int(n["kept"]), fmt_int(n["kept"]), src, "tickets in the clean table")
+    late = lambda d: d[(d.airline == "F9") & (d.win == "21AP") & (d.month == month)]                            # noqa: E731
+    old, new = late(before), late(fares)
+    share = 1 - new.pax.sum() / old.pax.sum()
+    r.add("passes.frontier_late_share", float(share), fmt_pct(share, 0), src, f"of Frontier's late tickets in {month}")
+    for name, d in (("with", old), ("without", new)):
+        v = float(np.average(d.fare, weights=d.pax))
+        r.add(f"passes.frontier_late_fare_{name}", v, fmt_usd(v), src)
+
+
+def register_normal(r: Results, d: pd.DataFrame) -> pd.DataFrame:
+    """How well fares are predicted on routes the model has not seen, and the review list."""
+    src, the = "report.register_normal", normal.THE_MODEL
+    score = d[d.month.isin(normal.SCORE)]
+    for m in normal.METHODS:
+        r.add(f"normal.{m}", normal.miss(score, m), fmt_pct(normal.miss(score, m)), "normal.miss", "average miss on unseen routes, January to September 2026")
+        early = normal.miss(d[d.month.isin(normal.CHOOSE)], m)
+        r.add(f"normal.2025.{m}", early, fmt_pct(early), "normal.miss", "July to December 2025, used to choose")
+    c = normal.compare(d, the)
+    r.add("normal.gap", c["gap"], fmt_points(-c["gap"], 1), "normal.compare", "how much smaller the model's miss is than the curve's")
+    r.add("normal.interval", [c["low"], c["high"]], f"{fmt_points(-c['high'], 1)[:-7]} to {fmt_points(-c['low'], 1)}", "normal.compare", "95% interval from redrawing whole routes")
+    r.add("normal.adds", c["better"], "yes" if c["better"] else "no", "normal.compare")
+    r.add("normal.routes", c["routes"], fmt_int(c["routes"]), "normal.compare", "airport pairs")
+
+    v = normal.review(d, the)
+    listed = v[v["rank"] <= normal.LISTED]
+    r.add("review.compared", len(v), fmt_int(len(v)), "normal.review", "airline and route, July to September 2026")
+    r.add("review.listed", len(listed), fmt_int(len(listed)), "normal.review")
+    r.add("review.airlines", int(v.airline.nunique()), str(v.airline.nunique()), "normal.review")
+    typical = np.log1p(v.gap).abs().groupby(v.airline).median()
+    for a, x in typical.items():
+        r.add(f"review.{a}.typical", float(np.expm1(x)), fmt_pct(np.expm1(x), 0), src, "half of the airline's routes are closer to normal than this")
+    old = listed.dropna(subset=["gap_year_ago"])
+    same = float((np.sign(old.gap) == np.sign(old.gap_year_ago)).mean())
+    r.add("review.same_side", same, fmt_pct(same, 0), src, "listed routes on the same side of normal in the same months of 2025, of those with a number then")
+    r.add("review.no_year_ago", len(listed) - len(old), fmt_int(len(listed) - len(old)), src, "listed routes with too few passengers a year earlier, or none")
+    for t in v[v["rank"] == 1].itertuples():
+        k = f"review.{t.airline}.first"
+        r.add(f"{k}.route", f"{t.a}-{t.b}", f"{PLACES.get(t.a, t.a)} to {PLACES.get(t.b, t.b)}", "normal.review", f"{NAMES[t.airline]}, {t.a} and {t.b}")
+        r.add(f"{k}.fare", float(t.fare), fmt_usd(t.fare), "normal.review")
+        r.add(f"{k}.normal", float(t.normal_fare), fmt_usd(t.normal_fare), "normal.review")
+        r.add(f"{k}.gap", float(t.gap), fmt_signed(t.gap, 0), "normal.review")
+        r.add(f"{k}.passengers", float(t.passengers), fmt_int(round(t.passengers, -2)), "normal.review", "estimated, July to September 2026")
+        r.add(f"{k}.year_ago", None if pd.isna(t.gap_year_ago) else float(t.gap_year_ago), "none" if pd.isna(t.gap_year_ago) else fmt_signed(t.gap_year_ago, 0), "normal.review", "the gap in the same months of 2025")
+    out = pd.DataFrame({"airline": v.airline, "rank": v["rank"], "airport_1": v.a, "airport_2": v.b, "miles": v.miles.round().astype(int), "airlines_on_route": v.airlines.round().astype(int),
+                        "passengers_estimated": v.passengers.round().astype(int), "fare": v.fare, "normal_fare": v.normal_fare, "gap": v.gap, "gap_0_21_days": v.gap_21AP, "gap_22_90_days": v.gap_2290,
+                        "gap_91_or_more_days": v.gap_91UP, "gap_year_ago": v.gap_year_ago, "dollars_from_normal": v.dollars.round().astype(int), "worth_a_look": v["rank"] <= normal.LISTED})
+    config.save_text(ROUTES, out.round({"fare": 2, "normal_fare": 2} | {c: 3 for c in out if c.startswith("gap")}).to_csv(index=False, lineterminator="\n"))
+    return v
+
+
+def register_windows(r: Results, fares: pd.DataFrame, flows: pd.DataFrame, t100: pd.DataFrame, con) -> None:
+    """Late fares against middle ones at every airline, and the checks on Allegiant."""
+    src = "report.register_windows"
+    p = windows.pairs(fares[fares.airline.isin(NAMES)])
+    late = windows.by(p, "airline")
+    rest = late.gap.drop("G4")
+    r.add("late.others", len(rest), str(len(rest)), src, "airlines other than Allegiant")
+    r.add("late.others_low", float(rest.min()), fmt_pct(rest.min(), 0), src, "the smallest of their gaps")
+    r.add("late.others_high", float(rest.max()), fmt_pct(rest.max(), 0), src, "the largest")
+    r.add("late.G4.less", float(-late.gap["G4"]), fmt_pct(-late.gap["G4"], 0), src)
+    for a, x in late.iterrows():
+        r.add(f"late.{a}.gap", float(x.gap), fmt_signed(x.gap, 0), "windows.gap", f"late fares against middle ones on the same {int(x.cells):,} routes and months")
+        r.add(f"late.{a}.lower", float(x.lower), fmt_pct(x.lower, 0), "windows.gap", "share of routes and months where the late fare was lower")
+    g = p[p.airline == "G4"]
+    for m, x in windows.by(g, "month").iterrows():
+        r.add(f"allegiant.{m}.gap", float(x.gap), fmt_signed(x.gap, 0), "windows.gap")
+    kinds = windows.pairs(windows.ticket_kinds(flows[flows.airline == "G4"]), "one_way")
+    for one, x in windows.by(kinds, "one_way").iterrows():
+        r.add(f"allegiant.{'one_way' if one else 'round_trip'}.gap", float(x.gap), fmt_signed(x.gap, 0), "windows.gap")
+    full = windows.by_how_full(g, t100)
+    for name, x in full.iterrows():
+        r.add(f"allegiant.full.{name.split('%')[0]}", float(x.gap), fmt_signed(x.gap, 0), "windows.by_how_full", f"{name} of seats filled, {int(x.cells):,} routes and months")
+    for w, x in windows.flat_tax(con).iterrows():
+        r.add(f"allegiant.flat_tax.{w}", float(x.flat), fmt_usd(x.flat, 2), "windows.flat_tax", f"each way, middle of {int(x.tickets):,} tickets")
+    m = windows.mix(fares, "G4", "AZA", "LSE", 202602)
+    r.add("allegiant.new_route.late", float(m["21AP"]), fmt_pct(m["21AP"], 0), "windows.mix", "La Crosse to Mesa, February 2026. On sale 80 days before its first flight")
+    r.add("allegiant.new_route.early", float(m["91UP"]), fmt_pct(m["91UP"], 0), "windows.mix")

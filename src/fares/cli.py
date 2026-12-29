@@ -4,6 +4,7 @@
   tables                   build the fares table for every release on record
   test                     run the month-by-month test and register its numbers
   forecast MONTH RELEASE   save the forecast for MONTH (yyyymm), expected to be published on RELEASE (yyyy-mm-dd)
+  normal                   predict every fare from similar routes, write the review list and register its numbers
   results                  write RESULTS.md and README.md from the registry
   check                    check saved forecasts against their records, and the pages against the registry
 """
@@ -16,7 +17,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import pandas as pd
 
-from . import ahead, bts, config, grade, models, outside, report, saved, tables
+from . import ahead, bts, config, grade, models, normal, outside, report, saved, tables
 from .results import Results, fill
 
 TEMPLATE = config.ROOT / "docs" / "README.template.md"
@@ -41,6 +42,9 @@ def build(a) -> None:
     con = config.connect()
     for p in sorted(config.RELEASES.glob("DB1C*.json")):
         tables.ensure(bts.parse_name(p.stem + ".zip"), con)
+    for r in tables.on_record().values():
+        tables.ensure(r, con, clean=True)
+    tables.save_cities(con)
     print(len(tables.load()), "groups by month")
 
 
@@ -72,6 +76,18 @@ def forecast(a) -> None:
     print(d["groups"], "forecasts saved", d["saved_at"], d["sha256"])
 
 
+def similar(a) -> None:
+    fares, flows, t100 = tables.load(clean=True), tables.load_flows(), normal.one_code(outside.t100(2025))
+    d = normal.predict(normal.frame(fares, normal.traits(fares, flows, t100, tables.load_cities())))
+    d.to_parquet(config.TABLES / "normal.parquet", index=False)
+    r = Results.load()
+    r.drop("passes.", "clean.", "normal.", "review.", "late.", "allegiant.")
+    report.register_passes(r, tables.load_counts(clean=True), fares, tables.load())
+    report.register_normal(r, d)
+    report.register_windows(r, fares, flows, t100, config.connect())
+    r.save()
+
+
 def results(a) -> None:
     for path, text in pages(Results.load()).items():
         config.save_text(path, text)
@@ -89,7 +105,7 @@ def check(a) -> None:
 def main() -> None:
     p = argparse.ArgumentParser(prog="python -m fares", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(required=True)
-    for name, f in (("fetch", fetch), ("tables", build), ("test", test), ("forecast", forecast), ("results", results), ("check", check)):
+    for name, f in (("fetch", fetch), ("tables", build), ("test", test), ("forecast", forecast), ("normal", similar), ("results", results), ("check", check)):
         s = sub.add_parser(name)
         s.set_defaults(run=f)
         if name == "fetch":

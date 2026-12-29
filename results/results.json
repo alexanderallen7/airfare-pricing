@@ -143,6 +143,168 @@
   "text": "13.6%",
   "value": 0.1360454922086216
  },
+ "allegiant.202507.gap": {
+  "note": "",
+  "source": "windows.gap",
+  "text": "-30%",
+  "value": -0.30433469680162806
+ },
+ "allegiant.202508.gap": {
+  "note": "",
+  "source": "windows.gap",
+  "text": "-35%",
+  "value": -0.3522545012911765
+ },
+ "allegiant.202509.gap": {
+  "note": "",
+  "source": "windows.gap",
+  "text": "-30%",
+  "value": -0.304951077012625
+ },
+ "allegiant.202510.gap": {
+  "note": "",
+  "source": "windows.gap",
+  "text": "-27%",
+  "value": -0.2664443302413284
+ },
+ "allegiant.202511.gap": {
+  "note": "",
+  "source": "windows.gap",
+  "text": "-5%",
+  "value": -0.05420717082806792
+ },
+ "allegiant.202512.gap": {
+  "note": "",
+  "source": "windows.gap",
+  "text": "-4%",
+  "value": -0.03718187511094828
+ },
+ "allegiant.202601.gap": {
+  "note": "",
+  "source": "windows.gap",
+  "text": "-29%",
+  "value": -0.2876012916716135
+ },
+ "allegiant.202602.gap": {
+  "note": "",
+  "source": "windows.gap",
+  "text": "-23%",
+  "value": -0.22894645533000746
+ },
+ "allegiant.202603.gap": {
+  "note": "",
+  "source": "windows.gap",
+  "text": "-11%",
+  "value": -0.10918912210765852
+ },
+ "allegiant.202604.gap": {
+  "note": "",
+  "source": "windows.gap",
+  "text": "-8%",
+  "value": -0.08384568262117509
+ },
+ "allegiant.202605.gap": {
+  "note": "",
+  "source": "windows.gap",
+  "text": "-22%",
+  "value": -0.21971916534105607
+ },
+ "allegiant.202606.gap": {
+  "note": "",
+  "source": "windows.gap",
+  "text": "-25%",
+  "value": -0.25451993474094936
+ },
+ "allegiant.202607.gap": {
+  "note": "",
+  "source": "windows.gap",
+  "text": "-33%",
+  "value": -0.3344890889149963
+ },
+ "allegiant.202608.gap": {
+  "note": "",
+  "source": "windows.gap",
+  "text": "-39%",
+  "value": -0.3870711182253279
+ },
+ "allegiant.202609.gap": {
+  "note": "",
+  "source": "windows.gap",
+  "text": "-36%",
+  "value": -0.3626763541811677
+ },
+ "allegiant.flat_tax.21AP": {
+  "note": "each way, middle of 3,559,013 tickets",
+  "source": "windows.flat_tax",
+  "text": "$15.30",
+  "value": 15.302
+ },
+ "allegiant.flat_tax.2290": {
+  "note": "each way, middle of 1,640,140 tickets",
+  "source": "windows.flat_tax",
+  "text": "$15.30",
+  "value": 15.304500000000003
+ },
+ "allegiant.flat_tax.91UP": {
+  "note": "each way, middle of 330,086 tickets",
+  "source": "windows.flat_tax",
+  "text": "$15.40",
+  "value": 15.395500000000002
+ },
+ "allegiant.full.0": {
+  "note": "0% to 70% of seats filled, 507 routes and months",
+  "source": "windows.by_how_full",
+  "text": "-14%",
+  "value": -0.13963499039035954
+ },
+ "allegiant.full.70": {
+  "note": "70% to 80% of seats filled, 1,240 routes and months",
+  "source": "windows.by_how_full",
+  "text": "-14%",
+  "value": -0.13630202139593972
+ },
+ "allegiant.full.80": {
+  "note": "80% to 90% of seats filled, 3,205 routes and months",
+  "source": "windows.by_how_full",
+  "text": "-21%",
+  "value": -0.20775576737130352
+ },
+ "allegiant.full.90": {
+  "note": "90% to 100% of seats filled, 1,323 routes and months",
+  "source": "windows.by_how_full",
+  "text": "-31%",
+  "value": -0.3058874484499776
+ },
+ "allegiant.new_route.early": {
+  "note": "",
+  "source": "windows.mix",
+  "text": "3%",
+  "value": 0.03171247357293869
+ },
+ "allegiant.new_route.late": {
+  "note": "La Crosse to Mesa, February 2026. On sale 80 days before its first flight",
+  "source": "windows.mix",
+  "text": "69%",
+  "value": 0.6892177589852009
+ },
+ "allegiant.one_way.gap": {
+  "note": "",
+  "source": "windows.gap",
+  "text": "-24%",
+  "value": -0.23559348213606868
+ },
+ "allegiant.round_trip.gap": {
+  "note": "",
+  "source": "windows.gap",
+  "text": "-21%",
+  "value": -0.20556128264333762
+ },
+ "clean.kept": {
+  "note": "tickets in the clean table",
+  "source": "report.register_passes",
+  "text": "123,834,221",
+  "value": 123834221
+ },
  "data.awards": {
   "note": "under $15 each way",
   "source": "report.register_data",
@@ -452,6 +614,261 @@
   "text": "7c6bf9cba09ff9cc87b249212e318581f31ea39f4019ab5050d6930d425cb61e",
   "value": "7c6bf9cba09ff9cc87b249212e318581f31ea39f4019ab5050d6930d425cb61e"
  },
+ "late.AA.gap": {
+  "note": "late fares against middle ones on the same 11,350 routes and months",
+  "source": "windows.gap",
+  "text": "+43%",
+  "value": 0.4266241940742077
+ },
+ "late.AA.lower": {
+  "note": "share of routes and months where the late fare was lower",
+  "source": "windows.gap",
+  "text": "1%",
+  "value": 0.00828193832599119
+ },
+ "late.AS.gap": {
+  "note": "late fares against middle ones on the same 4,113 routes and months",
+  "source": "windows.gap",
+  "text": "+46%",
+  "value": 0.4583648349278071
+ },
+ "late.AS.lower": {
+  "note": "share of routes and months where the late fare was lower",
+  "source": "windows.gap",
+  "text": "1%",
+  "value": 0.012399708242159009
+ },
+ "late.B6.gap": {
+  "note": "late fares against middle ones on the same 2,346 routes and months",
+  "source": "windows.gap",
+  "text": "+42%",
+  "value": 0.4192285796071431
+ },
+ "late.B6.lower": {
+  "note": "share of routes and months where the late fare was lower",
+  "source": "windows.gap",
+  "text": "2%",
+  "value": 0.024296675191815855
+ },
+ "late.DL.gap": {
+  "note": "late fares against middle ones on the same 9,705 routes and months",
+  "source": "windows.gap",
+  "text": "+52%",
+  "value": 0.5244430429279925
+ },
+ "late.DL.lower": {
+  "note": "share of routes and months where the late fare was lower",
+  "source": "windows.gap",
+  "text": "1%",
+  "value": 0.0055641421947449764
+ },
+ "late.F9.gap": {
+  "note": "late fares against middle ones on the same 4,635 routes and months",
+  "source": "windows.gap",
+  "text": "+46%",
+  "value": 0.4591413657813128
+ },
+ "late.F9.lower": {
+  "note": "share of routes and months where the late fare was lower",
+  "source": "windows.gap",
+  "text": "6%",
+  "value": 0.060841423948220064
+ },
+ "late.G4.gap": {
+  "note": "late fares against middle ones on the same 6,275 routes and months",
+  "source": "windows.gap",
+  "text": "-23%",
+  "value": -0.22914843889715364
+ },
+ "late.G4.less": {
+  "note": "",
+  "source": "report.register_windows",
+  "text": "23%",
+  "value": 0.22914843889715364
+ },
+ "late.G4.lower": {
+  "note": "share of routes and months where the late fare was lower",
+  "source": "windows.gap",
+  "text": "89%",
+  "value": 0.8870119521912351
+ },
+ "late.MX.gap": {
+  "note": "late fares against middle ones on the same 3,537 routes and months",
+  "source": "windows.gap",
+  "text": "+32%",
+  "value": 0.3168171815621825
+ },
+ "late.MX.lower": {
+  "note": "share of routes and months where the late fare was lower",
+  "source": "windows.gap",
+  "text": "7%",
+  "value": 0.07237772123268306
+ },
+ "late.NK.gap": {
+  "note": "late fares against middle ones on the same 1,916 routes and months",
+  "source": "windows.gap",
+  "text": "+54%",
+  "value": 0.5401642610731683
+ },
+ "late.NK.lower": {
+  "note": "share of routes and months where the late fare was lower",
+  "source": "windows.gap",
+  "text": "3%",
+  "value": 0.029227557411273485
+ },
+ "late.SY.gap": {
+  "note": "late fares against middle ones on the same 677 routes and months",
+  "source": "windows.gap",
+  "text": "+28%",
+  "value": 0.27508958323261457
+ },
+ "late.SY.lower": {
+  "note": "share of routes and months where the late fare was lower",
+  "source": "windows.gap",
+  "text": "7%",
+  "value": 0.07090103397341212
+ },
+ "late.UA.gap": {
+  "note": "late fares against middle ones on the same 8,565 routes and months",
+  "source": "windows.gap",
+  "text": "+43%",
+  "value": 0.43137282134106725
+ },
+ "late.UA.lower": {
+  "note": "share of routes and months where the late fare was lower",
+  "source": "windows.gap",
+  "text": "1%",
+  "value": 0.010974897840046701
+ },
+ "late.WN.gap": {
+  "note": "late fares against middle ones on the same 11,235 routes and months",
+  "source": "windows.gap",
+  "text": "+70%",
+  "value": 0.6955814144979249
+ },
+ "late.WN.lower": {
+  "note": "share of routes and months where the late fare was lower",
+  "source": "windows.gap",
+  "text": "1%",
+  "value": 0.0053404539385847796
+ },
+ "late.XP.gap": {
+  "note": "late fares against middle ones on the same 866 routes and months",
+  "source": "windows.gap",
+  "text": "+43%",
+  "value": 0.43048686135258785
+ },
+ "late.XP.lower": {
+  "note": "share of routes and months where the late fare was lower",
+  "source": "windows.gap",
+  "text": "7%",
+  "value": 0.07274826789838337
+ },
+ "late.others": {
+  "note": "airlines other than Allegiant",
+  "source": "report.register_windows",
+  "text": "11",
+  "value": 11
+ },
+ "late.others_high": {
+  "note": "the largest",
+  "source": "report.register_windows",
+  "text": "70%",
+  "value": 0.6955814144979249
+ },
+ "late.others_low": {
+  "note": "the smallest of their gaps",
+  "source": "report.register_windows",
+  "text": "28%",
+  "value": 0.27508958323261457
+ },
+ "normal.2025.curve": {
+  "note": "July to December 2025, used to choose",
+  "source": "normal.miss",
+  "text": "16.1%",
+  "value": 0.16127656250740224
+ },
+ "normal.2025.regression": {
+  "note": "July to December 2025, used to choose",
+  "source": "normal.miss",
+  "text": "13.5%",
+  "value": 0.13523949166730204
+ },
+ "normal.2025.trees": {
+  "note": "July to December 2025, used to choose",
+  "source": "normal.miss",
+  "text": "11.4%",
+  "value": 0.11396058632200255
+ },
+ "normal.adds": {
+  "note": "",
+  "source": "normal.compare",
+  "text": "yes",
+  "value": true
+ },
+ "normal.curve": {
+  "note": "average miss on unseen routes, January to September 2026",
+  "source": "normal.miss",
+  "text": "16.6%",
+  "value": 0.16620386589295333
+ },
+ "normal.gap": {
+  "note": "how much smaller the model's miss is than the curve's",
+  "source": "normal.compare",
+  "text": "4.9 points",
+  "value": -0.04878507184071147
+ },
+ "normal.interval": {
+  "note": "95% interval from redrawing whole routes",
+  "source": "normal.compare",
+  "text": "4.4 to 5.5 points",
+  "value": [
+   -0.05468104441966938,
+   -0.043575012965932455
+  ]
+ },
+ "normal.regression": {
+  "note": "average miss on unseen routes, January to September 2026",
+  "source": "normal.miss",
+  "text": "13.7%",
+  "value": 0.1374713931999744
+ },
+ "normal.routes": {
+  "note": "airport pairs",
+  "source": "normal.compare",
+  "text": "3,646",
+  "value": 3646
+ },
+ "normal.trees": {
+  "note": "average miss on unseen routes, January to September 2026",
+  "source": "normal.miss",
+  "text": "11.7%",
+  "value": 0.11741879405224186
+ },
+ "passes.frontier_late_fare_with": {
+  "note": "",
+  "source": "report.register_passes",
+  "text": "$131",
+  "value": 131.1960393747138
+ },
+ "passes.frontier_late_fare_without": {
+  "note": "",
+  "source": "report.register_passes",
+  "text": "$159",
+  "value": 158.89649635365257
+ },
+ "passes.frontier_late_share": {
+  "note": "of Frontier's late tickets in 202609",
+  "source": "report.register_passes",
+  "text": "20%",
+  "value": 0.19522945143910964
+ },
+ "passes.tickets": {
+  "note": "the airline's own part is under $1 each way",
+  "source": "report.register_passes",
+  "text": "603,124",
+  "value": 603124
+ },
  "ranges.202601": {
   "note": "",
   "source": "grade.held",
@@ -571,6 +988,498 @@
   "source": "report.register_reissues",
   "text": "6",
   "value": 6
+ },
+ "review.AA.first.fare": {
+  "note": "",
+  "source": "normal.review",
+  "text": "$681",
+  "value": 681.0841887366822
+ },
+ "review.AA.first.gap": {
+  "note": "",
+  "source": "normal.review",
+  "text": "+67%",
+  "value": 0.6743949415119184
+ },
+ "review.AA.first.normal": {
+  "note": "",
+  "source": "normal.review",
+  "text": "$407",
+  "value": 406.7643611737669
+ },
+ "review.AA.first.passengers": {
+  "note": "estimated, July to September 2026",
+  "source": "normal.review",
+  "text": "8,200",
+  "value": 8212.5
+ },
+ "review.AA.first.route": {
+  "note": "American, JFK and SNA",
+  "source": "normal.review",
+  "text": "New York JFK to Orange County",
+  "value": "JFK-SNA"
+ },
+ "review.AA.first.year_ago": {
+  "note": "the gap in the same months of 2025",
+  "source": "normal.review",
+  "text": "+66%",
+  "value": 0.6552593958829935
+ },
+ "review.AA.typical": {
+  "note": "half of the airline's routes are closer to normal than this",
+  "source": "report.register_normal",
+  "text": "6%",
+  "value": 0.06397443013808823
+ },
+ "review.AS.first.fare": {
+  "note": "",
+  "source": "normal.review",
+  "text": "$783",
+  "value": 783.1789417781267
+ },
+ "review.AS.first.gap": {
+  "note": "",
+  "source": "normal.review",
+  "text": "+106%",
+  "value": 1.056212631135284
+ },
+ "review.AS.first.normal": {
+  "note": "",
+  "source": "normal.review",
+  "text": "$381",
+  "value": 380.8842188396221
+ },
+ "review.AS.first.passengers": {
+  "note": "estimated, July to September 2026",
+  "source": "normal.review",
+  "text": "6,400",
+  "value": 6355.0
+ },
+ "review.AS.first.route": {
+  "note": "Alaska, HNL and PPG",
+  "source": "normal.review",
+  "text": "Honolulu to Pago Pago",
+  "value": "HNL-PPG"
+ },
+ "review.AS.first.year_ago": {
+  "note": "the gap in the same months of 2025",
+  "source": "normal.review",
+  "text": "+111%",
+  "value": 1.1079283834180806
+ },
+ "review.AS.typical": {
+  "note": "half of the airline's routes are closer to normal than this",
+  "source": "report.register_normal",
+  "text": "7%",
+  "value": 0.06879484874341783
+ },
+ "review.B6.first.fare": {
+  "note": "",
+  "source": "normal.review",
+  "text": "$118",
+  "value": 117.6928656420426
+ },
+ "review.B6.first.gap": {
+  "note": "",
+  "source": "normal.review",
+  "text": "-55%",
+  "value": -0.5460695655249338
+ },
+ "review.B6.first.normal": {
+  "note": "",
+  "source": "normal.review",
+  "text": "$259",
+  "value": 259.2751150914674
+ },
+ "review.B6.first.passengers": {
+  "note": "estimated, July to September 2026",
+  "source": "normal.review",
+  "text": "5,000",
+  "value": 5042.5
+ },
+ "review.B6.first.route": {
+  "note": "JetBlue, SJU and STX",
+  "source": "normal.review",
+  "text": "San Juan to St. Croix",
+  "value": "SJU-STX"
+ },
+ "review.B6.first.year_ago": {
+  "note": "the gap in the same months of 2025",
+  "source": "normal.review",
+  "text": "-70%",
+  "value": -0.7006157033928374
+ },
+ "review.B6.typical": {
+  "note": "half of the airline's routes are closer to normal than this",
+  "source": "report.register_normal",
+  "text": "8%",
+  "value": 0.07801601649894511
+ },
+ "review.DL.first.fare": {
+  "note": "",
+  "source": "normal.review",
+  "text": "$152",
+  "value": 151.5091842900302
+ },
+ "review.DL.first.gap": {
+  "note": "",
+  "source": "normal.review",
+  "text": "-42%",
+  "value": -0.41619665961662333
+ },
+ "review.DL.first.normal": {
+  "note": "",
+  "source": "normal.review",
+  "text": "$260",
+  "value": 259.52092735635244
+ },
+ "review.DL.first.passengers": {
+  "note": "estimated, July to September 2026",
+  "source": "normal.review",
+  "text": "800",
+  "value": 827.5
+ },
+ "review.DL.first.route": {
+  "note": "Delta, BRD and MSP",
+  "source": "normal.review",
+  "text": "Brainerd, Minn. to Minneapolis",
+  "value": "BRD-MSP"
+ },
+ "review.DL.first.year_ago": {
+  "note": "the gap in the same months of 2025",
+  "source": "normal.review",
+  "text": "-42%",
+  "value": -0.4223931865430103
+ },
+ "review.DL.typical": {
+  "note": "half of the airline's routes are closer to normal than this",
+  "source": "report.register_normal",
+  "text": "8%",
+  "value": 0.07537007068289836
+ },
+ "review.F9.first.fare": {
+  "note": "",
+  "source": "normal.review",
+  "text": "$136",
+  "value": 135.96298516250587
+ },
+ "review.F9.first.gap": {
+  "note": "",
+  "source": "normal.review",
+  "text": "+58%",
+  "value": 0.5763440906792323
+ },
+ "review.F9.first.normal": {
+  "note": "",
+  "source": "normal.review",
+  "text": "$86",
+  "value": 86.25209810880864
+ },
+ "review.F9.first.passengers": {
+  "note": "estimated, July to September 2026",
+  "source": "normal.review",
+  "text": "10,600",
+  "value": 10615.0
+ },
+ "review.F9.first.route": {
+  "note": "Frontier, LAS and ONT",
+  "source": "normal.review",
+  "text": "Las Vegas to Ontario, Calif.",
+  "value": "LAS-ONT"
+ },
+ "review.F9.first.year_ago": {
+  "note": "the gap in the same months of 2025",
+  "source": "normal.review",
+  "text": "+12%",
+  "value": 0.11809550704024763
+ },
+ "review.F9.typical": {
+  "note": "half of the airline's routes are closer to normal than this",
+  "source": "report.register_normal",
+  "text": "9%",
+  "value": 0.09239543256148376
+ },
+ "review.G4.first.fare": {
+  "note": "",
+  "source": "normal.review",
+  "text": "$29",
+  "value": 29.156307129798904
+ },
+ "review.G4.first.gap": {
+  "note": "",
+  "source": "normal.review",
+  "text": "-64%",
+  "value": -0.6352718291685919
+ },
+ "review.G4.first.normal": {
+  "note": "",
+  "source": "normal.review",
+  "text": "$80",
+  "value": 79.93982768958121
+ },
+ "review.G4.first.passengers": {
+  "note": "estimated, July to September 2026",
+  "source": "normal.review",
+  "text": "1,400",
+  "value": 1367.5
+ },
+ "review.G4.first.route": {
+  "note": "Allegiant, FLL and HSV",
+  "source": "normal.review",
+  "text": "Fort Lauderdale to Huntsville",
+  "value": "FLL-HSV"
+ },
+ "review.G4.first.year_ago": {
+  "note": "the gap in the same months of 2025",
+  "source": "normal.review",
+  "text": "none",
+  "value": null
+ },
+ "review.G4.typical": {
+  "note": "half of the airline's routes are closer to normal than this",
+  "source": "report.register_normal",
+  "text": "16%",
+  "value": 0.16102235439356719
+ },
+ "review.MX.first.fare": {
+  "note": "",
+  "source": "normal.review",
+  "text": "$45",
+  "value": 44.749186906019006
+ },
+ "review.MX.first.gap": {
+  "note": "",
+  "source": "normal.review",
+  "text": "-56%",
+  "value": -0.5607474194749007
+ },
+ "review.MX.first.normal": {
+  "note": "",
+  "source": "normal.review",
+  "text": "$102",
+  "value": 101.87575187953163
+ },
+ "review.MX.first.passengers": {
+  "note": "estimated, July to September 2026",
+  "source": "normal.review",
+  "text": "4,700",
+  "value": 4735.0
+ },
+ "review.MX.first.route": {
+  "note": "Breeze, IAD and OGS",
+  "source": "normal.review",
+  "text": "Washington Dulles to Ogdensburg, N.Y.",
+  "value": "IAD-OGS"
+ },
+ "review.MX.first.year_ago": {
+  "note": "the gap in the same months of 2025",
+  "source": "normal.review",
+  "text": "-65%",
+  "value": -0.645298017198485
+ },
+ "review.MX.typical": {
+  "note": "half of the airline's routes are closer to normal than this",
+  "source": "report.register_normal",
+  "text": "13%",
+  "value": 0.12680997487491205
+ },
+ "review.SY.first.fare": {
+  "note": "",
+  "source": "normal.review",
+  "text": "$128",
+  "value": 128.27126556016603
+ },
+ "review.SY.first.gap": {
+  "note": "",
+  "source": "normal.review",
+  "text": "-30%",
+  "value": -0.29936094479486464
+ },
+ "review.SY.first.normal": {
+  "note": "",
+  "source": "normal.review",
+  "text": "$183",
+  "value": 183.0775270194014
+ },
+ "review.SY.first.passengers": {
+  "note": "estimated, July to September 2026",
+  "source": "normal.review",
+  "text": "600",
+  "value": 602.5
+ },
+ "review.SY.first.route": {
+  "note": "Sun Country, AUS and MSP",
+  "source": "normal.review",
+  "text": "Austin to Minneapolis",
+  "value": "AUS-MSP"
+ },
+ "review.SY.first.year_ago": {
+  "note": "the gap in the same months of 2025",
+  "source": "normal.review",
+  "text": "-14%",
+  "value": -0.1445165277470316
+ },
+ "review.SY.typical": {
+  "note": "half of the airline's routes are closer to normal than this",
+  "source": "report.register_normal",
+  "text": "7%",
+  "value": 0.06915726192664111
+ },
+ "review.UA.first.fare": {
+  "note": "",
+  "source": "normal.review",
+  "text": "$1,513",
+  "value": 1513.1079985155866
+ },
+ "review.UA.first.gap": {
+  "note": "",
+  "source": "normal.review",
+  "text": "+105%",
+  "value": 1.0533298027252251
+ },
+ "review.UA.first.normal": {
+  "note": "",
+  "source": "normal.review",
+  "text": "$737",
+  "value": 736.9045131022575
+ },
+ "review.UA.first.passengers": {
+  "note": "estimated, July to September 2026",
+  "source": "normal.review",
+  "text": "5,100",
+  "value": 5052.5
+ },
+ "review.UA.first.route": {
+  "note": "United, GUM and HNL",
+  "source": "normal.review",
+  "text": "Guam to Honolulu",
+  "value": "GUM-HNL"
+ },
+ "review.UA.first.year_ago": {
+  "note": "the gap in the same months of 2025",
+  "source": "normal.review",
+  "text": "+126%",
+  "value": 1.255377098791123
+ },
+ "review.UA.typical": {
+  "note": "half of the airline's routes are closer to normal than this",
+  "source": "report.register_normal",
+  "text": "6%",
+  "value": 0.06258711496468855
+ },
+ "review.WN.first.fare": {
+  "note": "",
+  "source": "normal.review",
+  "text": "$137",
+  "value": 137.12878899533277
+ },
+ "review.WN.first.gap": {
+  "note": "",
+  "source": "normal.review",
+  "text": "-37%",
+  "value": -0.3737690594745413
+ },
+ "review.WN.first.normal": {
+  "note": "",
+  "source": "normal.review",
+  "text": "$219",
+  "value": 218.97479048267812
+ },
+ "review.WN.first.passengers": {
+  "note": "estimated, July to September 2026",
+  "source": "normal.review",
+  "text": "10,200",
+  "value": 10177.5
+ },
+ "review.WN.first.route": {
+  "note": "Southwest, SAN and STS",
+  "source": "normal.review",
+  "text": "San Diego to Santa Rosa",
+  "value": "SAN-STS"
+ },
+ "review.WN.first.year_ago": {
+  "note": "the gap in the same months of 2025",
+  "source": "normal.review",
+  "text": "none",
+  "value": null
+ },
+ "review.WN.typical": {
+  "note": "half of the airline's routes are closer to normal than this",
+  "source": "report.register_normal",
+  "text": "7%",
+  "value": 0.07127995124812815
+ },
+ "review.XP.first.fare": {
+  "note": "",
+  "source": "normal.review",
+  "text": "$63",
+  "value": 62.70338805970147
+ },
+ "review.XP.first.gap": {
+  "note": "",
+  "source": "normal.review",
+  "text": "-39%",
+  "value": -0.3882326586214405
+ },
+ "review.XP.first.normal": {
+  "note": "",
+  "source": "normal.review",
+  "text": "$102",
+  "value": 102.49548123704243
+ },
+ "review.XP.first.passengers": {
+  "note": "estimated, July to September 2026",
+  "source": "normal.review",
+  "text": "3,400",
+  "value": 3350.0
+ },
+ "review.XP.first.route": {
+  "note": "Avelo, ILM and TPA",
+  "source": "normal.review",
+  "text": "Wilmington, N.C. to Tampa",
+  "value": "ILM-TPA"
+ },
+ "review.XP.first.year_ago": {
+  "note": "the gap in the same months of 2025",
+  "source": "normal.review",
+  "text": "-9%",
+  "value": -0.08732195628527184
+ },
+ "review.XP.typical": {
+  "note": "half of the airline's routes are closer to normal than this",
+  "source": "report.register_normal",
+  "text": "12%",
+  "value": 0.12298509440791884
+ },
+ "review.airlines": {
+  "note": "",
+  "source": "normal.review",
+  "text": "11",
+  "value": 11
+ },
+ "review.compared": {
+  "note": "airline and route, July to September 2026",
+  "source": "normal.review",
+  "text": "4,538",
+  "value": 4538
+ },
+ "review.listed": {
+  "note": "",
+  "source": "normal.review",
+  "text": "275",
+  "value": 275
+ },
+ "review.no_year_ago": {
+  "note": "listed routes with too few passengers a year earlier, or none",
+  "source": "report.register_normal",
+  "text": "69",
+  "value": 69
+ },
+ "review.same_side": {
+  "note": "listed routes on the same side of normal in the same months of 2025, of those with a number then",
+  "source": "report.register_normal",
+  "text": "89%",
+  "value": 0.8932038834951457
  },
  "scores.last_month.dollars": {
   "note": "average miss in dollars",

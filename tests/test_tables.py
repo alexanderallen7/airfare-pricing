@@ -53,6 +53,22 @@ def test_every_ticket_is_kept_or_has_a_reason(built):
                                            "more than a one-way or a round trip on one airline": 2, "an unknown booking window": 1}
 
 
+def test_the_clean_table_drops_flight_passes_and_joins_a_renamed_airport(tmp_path):
+    row = dict(RpYear=2026, RpMonth=9, CouponSeg=1, DollarCred=1, NumPax=1, PurWinGrp="21AP", Apt_3=None, MktCarrier_1="F9", MktCarrier_2=None, ViaApt_1=None, ViaApt_2=None, Coupon_SegDist_1=946)
+    rows = [row | t for t in (dict(TotalAmt=15.41, TaxAmt=15.40, Apt_1="ATL", Apt_2="PBI"),           # a flight pass: a cent and the tax
+                              dict(TotalAmt=100.0, TaxAmt=21.0, Apt_1="ATL", Apt_2="PBI"), dict(TotalAmt=200.0, TaxAmt=28.0, Apt_1="DJT", Apt_2="ATL"))]
+    df = pd.DataFrame(rows).astype({"RpYear": "int16", "RpMonth": "int8", "CouponSeg": "int8", "NumPax": "int32"} | {c: "string" for c in ("Apt_3", "MktCarrier_2", "ViaApt_1", "ViaApt_2")})
+    df.to_parquet(tmp_path / "t.parquet", index=False)
+    con = duckdb.connect()
+    first, _ = tables.build(tmp_path / "t.parquet", con)
+    assert sorted(zip(first.b, first.pax)) == [("DJT", 1), ("PBI", 2)]                 # the version saved forecasts are graded on is unchanged
+    clean, counts = tables.build(tmp_path / "t.parquet", con, clean=True)
+    assert len(clean) == 1 and (clean.b[0], clean.pax[0], clean.fare[0]) == ("DJT", 2, 150.0)
+    assert dict(zip(counts.why, counts.tickets)) == {"kept": 2, "a flight pass": 1}
+    flows = con.execute(tables.FLOWS).fetchdf()
+    assert sorted(flows.origin) == ["ATL", "DJT"] and flows.dollars.sum() == 300
+
+
 # The rows in each release, counted from the file itself. For September 2026 the CSV in the same zip gave the same count.
 ROWS = {"202507.REL15": 14_653_099, "202508.REL16": 13_703_239, "202509.REL17": 12_022_697, "202607.REL01": 14_292_653, "202608.REL02": 12_604_064, "202609.REL01": 12_037_388}
 
